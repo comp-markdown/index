@@ -2,7 +2,7 @@
 
 Every [CompMD](https://compmd.dev/) pack people can use, the built-ins, CompMD's own and anyone's, each version described from the pack itself: what it is, its components' params and docs, its examples, its demo and its picture. Tools read it at **[index.compmd.dev](https://index.compmd.dev/)**: the language server suggests packs from it, and [compmd.dev/components](https://compmd.dev/components/) shows it to people.
 
-It is an index, not a registry. Packs are npm packages, published to npm and fetched from there; the index holds no pack's code, only what it generates from each version. Its format is a companion of the spec, [*The CompMD pack index*](https://compmd.dev/spec/#index); why it is built this way is in [its design](https://github.com/comp-markdown/compmd/blob/main/docs/pack-index.md).
+It is an index, not a registry. Packs are npm packages, published to npm and fetched from there; the index holds no pack's code, only what it generates from each version. Its format is section 6 of the spec's companion, [*CompMD packs on a registry*](https://compmd.dev/spec/#registry-6-the-pack-index); why it is built this way is in [its design](https://github.com/comp-markdown/compmd/blob/main/docs/pack-index.md).
 
 ## List your pack
 
