@@ -35,4 +35,4 @@ A pull request that moves a pack's name from `packs` to `withdrawn`, with a reas
 
 The builder is a Node script here, run by GitHub Actions every hour, when the listing changes and by hand. It reads the listing and npm, writes an entry for each version that has none, and publishes the files to GitHub Pages. It runs no pack's code. There is no server.
 
-Licensed MIT. Each entry carries its own pack's licence.
+Licensed under the Apache License 2.0. Each entry carries its own pack's licence. Contributions are made under [CompMD's contributor licence agreement](https://github.com/comp-markdown/compmd/blob/main/CLA.md).
