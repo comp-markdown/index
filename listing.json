@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "packs": [
+    { "name": "@comp-markdown/badge", "listed": "2026-12-01", "by": "the first listing" },
+    { "name": "@comp-markdown/calendar", "listed": "2026-12-01", "by": "the first listing" },
+    { "name": "@comp-markdown/card", "listed": "2026-12-01", "by": "the first listing" },
+    { "name": "@comp-markdown/chart", "listed": "2026-12-01", "by": "the first listing" },
+    { "name": "@comp-markdown/columns", "listed": "2026-12-01", "by": "the first listing" },
+    { "name": "@comp-markdown/data-table", "listed": "2026-12-01", "by": "the first listing" },
+    { "name": "@comp-markdown/figure", "listed": "2026-12-01", "by": "the first listing" },
+    { "name": "@comp-markdown/gallery", "listed": "2026-12-01", "by": "the first listing" },
+    { "name": "@comp-markdown/link-card", "listed": "2026-12-01", "by": "the first listing" },
+    { "name": "@comp-markdown/mermaid", "listed": "2026-12-01", "by": "the first listing" },
+    { "name": "@comp-markdown/rating", "listed": "2026-12-01", "by": "the first listing" },
+    { "name": "@comp-markdown/sticky-note", "listed": "2026-12-01", "by": "the first listing" },
+    { "name": "@comp-markdown/timeline", "listed": "2026-12-01", "by": "the first listing" },
+    { "name": "@comp-markdown/weather", "listed": "2026-12-01", "by": "the first listing" },
+    { "name": "@comp-markdown/wireframe", "listed": "2026-12-01", "by": "the first listing" },
+    { "name": "@comp-markdown/word-cloud", "listed": "2026-12-01", "by": "the first listing" }
+  ],
+  "withdrawn": []
+}
