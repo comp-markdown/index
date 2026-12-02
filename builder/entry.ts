@@ -1,0 +1,211 @@
+// An entry: what the index says of one version of one pack (the registry companion, section 6.4; docs/pack-index.md,
+// decision 9), made from its checked files. Its document is processed as a processor validates it, which runs no
+// component (decision 5).
+
+import { componentsOf, process, type ListedComponent, type PackRelease, type ParseRoot, type Request, type Signature } from "@compmd/processor";
+import type { CheckedFiles } from "./checked-files.ts";
+import type { PublishedVersion } from "./npm-versions.ts";
+import { pictureProblem } from "./picture.ts";
+
+/** A component an entry describes. */
+export interface EntryComponent {
+  name: string;
+  kind: "compmd" | "code" | "host";
+  language?: string;
+  signature?: Signature;
+}
+
+/** An entry, as `packs/<scope>/<name>/<version>.json` holds it. */
+export interface Entry {
+  format: 1;
+  name: string;
+  version: string;
+  /** For a built-in (CMD-506's entries), which has none of the registry's keys. */
+  builtIn?: true;
+  integrity?: string;
+  published?: string;
+  unpackedSize?: number;
+  description?: string;
+  license?: string;
+  repository?: string;
+  homepage?: string;
+  keywords?: string[];
+  category?: string;
+  languages?: string[];
+  peerDependencies?: Record<string, string>;
+  components: EntryComponent[];
+  fonts?: string[];
+  readme?: string;
+  demo?: { path: string; files: string[] };
+  preview?: string;
+  withdrawn?: { reason: string; at: string };
+}
+
+/** An entry, the files it names, by their paths in the pack, and what was left out of it, for the report. */
+export interface Made {
+  entry: Entry;
+  files: Record<string, string | Uint8Array>;
+  notes: string[];
+}
+
+interface Manifest {
+  name?: unknown;
+  version?: unknown;
+  description?: unknown;
+  license?: unknown;
+  repository?: unknown;
+  homepage?: unknown;
+  keywords?: unknown;
+  peerDependencies?: unknown;
+  compmd?: string | CompmdObject;
+}
+
+/** The `compmd` field's object form (the registry companion, section 2). */
+interface CompmdObject {
+  document?: unknown;
+  category?: unknown;
+  languages?: unknown;
+  demo?: unknown;
+  preview?: unknown;
+}
+
+/** The `compmd` field as its object: its string form names the document alone. */
+const compmdOf = (field: Manifest["compmd"]): CompmdObject | undefined => (typeof field === "string" ? { document: field } : typeof field === "object" && field !== null ? field : undefined);
+
+/** A path the manifest names, as the pack's files are keyed: `./index.comp.md` is `index.comp.md`. */
+const inPack = (path: string): string => path.replace(/^\.\//, "");
+
+const stringOr = (value: unknown): string | undefined => (typeof value === "string" && value !== "" ? value : undefined);
+const stringsOr = (value: unknown): string[] | undefined => (Array.isArray(value) && value.every((item) => typeof item === "string") ? value : undefined);
+
+/** A `repository` field as a URL: `git+https://github.com/kit/charts.git` is `https://github.com/kit/charts`. */
+export function repositoryUrl(repository: unknown): string | undefined {
+  const url = stringOr(typeof repository === "object" && repository !== null ? (repository as { url?: unknown }).url : repository);
+  if (url === undefined) return undefined;
+  const github = /^github:(.+)$/.exec(url) ?? /^([\w.-]+\/[\w.-]+)$/.exec(url);
+  if (github) return `https://github.com/${github[1] ?? ""}`;
+  return url.replace(/^git\+/, "").replace(/^git:\/\//, "https://").replace(/\.git$/, "");
+}
+
+/** What implements a component, as an entry says it: the processor's kinds, `compmd`, `processor` or a language. */
+function componentOf({ name, kind, signature }: ListedComponent): EntryComponent {
+  const described = signature === undefined ? {} : { signature };
+  if (kind === "compmd") return { name, kind: "compmd", ...described };
+  if (kind === "processor" || kind === "host") return { name, kind: "host", ...described };
+  return { name, kind: "code", language: kind, ...described };
+}
+
+/** What the document's frontmatter exports: its component names, or every one (`*`), and its fonts. */
+function exportsOf(parse: ParseRoot): { names: string[] | "*"; fonts: string[] } {
+  const frontmatter = parse.children.find((node) => node.type === "yaml" || node.type === "toml") as { parsed?: { md?: { export?: { names?: unknown; fonts?: unknown } } } } | undefined;
+  const exported = frontmatter?.parsed?.md?.export;
+  return { names: exported?.names === "*" ? "*" : (stringsOr(exported?.names) ?? []), fonts: stringsOr(exported?.fonts) ?? [] };
+}
+
+/** The F diagnostics of `processed`, each as a line. */
+const failures = (diagnostics: { code: string; message: string; file?: string; range: { start: { line: number } } }[]): string[] =>
+  diagnostics.filter(({ code }) => code.startsWith("F")).map(({ code, message, file, range }) => `${code} ${file ?? ""}:${String(range.start.line)} ${message}`);
+
+/** The text of each `compmd` example in `nodes` (spec §7.8), at any depth: a document of its own, with its own reads. */
+function examplesIn(nodes: readonly unknown[]): string[] {
+  return nodes.flatMap((node) => {
+    const { type, lang, value, children } = node as { type?: string; lang?: string; value?: unknown; children?: unknown[] };
+    const own = type === "code" && lang === "compmd" && typeof value === "string" ? [value] : [];
+    return [...own, ...examplesIn(children ?? [])];
+  });
+}
+
+/**
+ * The files of the pack the document `request` names reads besides itself: the documents it imports and its data, and
+ * those its examples read, each example read as a document in its place. Only files in the pack.
+ */
+function demoReads(request: Request): string[] {
+  const inPackFiles = new Set(Object.keys(request.files ?? {}));
+  const readsOf = (text: string): string[] => {
+    const document = { ...request, files: { ...request.files, [request.path]: text } };
+    const documents = componentsOf(document).groups.flatMap(({ file }) => (file !== undefined ? [file] : []));
+    const processed = process(document);
+    const data = processed.cacheKeys.map(({ key }) => key);
+    const nested = examplesIn(processed.parse.children).flatMap(readsOf);
+    return [...documents, ...data, ...nested];
+  };
+  return [...new Set(readsOf(request.files?.[request.path] ?? ""))].filter((path) => path !== request.path && inPackFiles.has(path));
+}
+
+/**
+ * The entry of `published`, a version of `name`, from its checked files.
+ *
+ * @throws Error when it can't have one: its `package.json` names another pack or version or has no `compmd` field,
+ *   its document is missing or has an F diagnostic.
+ */
+export function makeEntry(name: string, published: PublishedVersion, checked: CheckedFiles, now: string): Made {
+  const { text, binary, packs } = checked;
+  const manifest = JSON.parse(text["package.json"] ?? "{}") as Manifest;
+  if (manifest.name !== name || manifest.version !== published.version) throw new Error(`its package.json is ${String(manifest.name)} ${String(manifest.version)}`);
+  const compmd = compmdOf(manifest.compmd);
+  if (compmd === undefined) throw new Error("its package.json has no compmd field");
+  const document = stringOr(compmd.document) === undefined ? undefined : inPack(compmd.document as string);
+  if (document === undefined || text[document] === undefined) throw new Error(`its document, ${String(compmd.document)}, isn't in the pack`);
+
+  const request: Request = { path: document, files: text, packs: packs as Record<string, PackRelease[]>, now, mode: "strict" };
+  const processed = process(request);
+  const failed = failures(processed.diagnostics);
+  if (failed.length > 0) throw new Error(`its document doesn't process: ${failed.join("; ")}`);
+  const exported = exportsOf(processed.parse);
+  // What it exports may be its own definitions or what it imports from its files (a built module with a signature
+  // fence), never the processor's.
+  const named = componentsOf(request).groups.flatMap((group) => (group.provided ? [] : group.components));
+  const exportedOnes = named.filter((component, index) => (exported.names === "*" || exported.names.includes(component.name)) && named.findIndex(({ name }) => name === component.name) === index);
+  const components = exportedOnes.map(componentOf);
+
+  const notes: string[] = [];
+  const files: Record<string, string | Uint8Array> = {};
+  let demo: Entry["demo"];
+  const demoPath = stringOr(compmd.demo) === undefined ? undefined : inPack(compmd.demo as string);
+  if (demoPath !== undefined && text[demoPath] === undefined) notes.push(`its demo, ${demoPath}, isn't a text file of the pack: left out`);
+  else if (demoPath !== undefined) {
+    const reads = demoReads({ path: demoPath, files: text, packs: packs as Record<string, PackRelease[]>, now });
+    demo = { path: demoPath, files: [demoPath, ...reads] };
+    for (const path of demo.files) files[path] = text[path] ?? "";
+  }
+  let preview: string | undefined;
+  const previewPath = stringOr(compmd.preview) === undefined ? undefined : inPack(compmd.preview as string);
+  if (previewPath !== undefined) {
+    // A file that reads as text is among the text files, and is no picture either.
+    const asText = text[previewPath];
+    const bytes = binary[previewPath] ?? (asText === undefined ? undefined : new TextEncoder().encode(asText));
+    const problem = pictureProblem(bytes);
+    if (problem === undefined && bytes !== undefined) {
+      preview = previewPath;
+      files[previewPath] = bytes;
+    } else notes.push(`its picture, ${previewPath}, is left out: ${problem ?? ""}`);
+  }
+
+  const entry: Entry = {
+    format: 1,
+    name,
+    version: published.version,
+    ...optional("integrity", published.integrity),
+    ...optional("published", published.published),
+    ...optional("unpackedSize", published.unpackedSize),
+    ...optional("description", stringOr(manifest.description)),
+    ...optional("license", stringOr(manifest.license)),
+    ...optional("repository", repositoryUrl(manifest.repository)),
+    ...optional("homepage", stringOr(manifest.homepage)),
+    ...optional("keywords", stringsOr(manifest.keywords)),
+    ...optional("category", stringOr(compmd.category)),
+    ...optional("languages", stringsOr(compmd.languages)),
+    ...optional("peerDependencies", typeof manifest.peerDependencies === "object" && manifest.peerDependencies !== null ? (manifest.peerDependencies as Record<string, string>) : undefined),
+    components,
+    ...optional("fonts", exported.fonts.length > 0 ? exported.fonts : undefined),
+    ...optional("readme", text["README.md"]),
+    ...optional("demo", demo),
+    ...optional("preview", preview),
+  };
+  return { entry, files, notes };
+}
+
+/** `{[key]: value}`, or nothing when `value` is `undefined`: an entry has no key with nothing to say. */
+function optional<K extends string, V>(key: K, value: V | undefined): { [P in K]?: V } {
+  return (value === undefined ? {} : { [key]: value }) as { [P in K]?: V };
+}

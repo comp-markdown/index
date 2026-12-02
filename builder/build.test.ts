@@ -1,0 +1,225 @@
+import assert from "node:assert/strict";
+import { mkdtempSync, readdirSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { after, before, describe, it } from "node:test";
+import { initSync } from "@compmd/processor";
+import { buildIndex, reportText } from "./build.ts";
+import type { Source } from "./checked-files.ts";
+import type { Entry } from "./entry.ts";
+import type { Listing } from "./listing.ts";
+import { testRegistry, type Served, type TestRegistry } from "./test-registry.ts";
+
+initSync({ module: readFileSync(new URL(import.meta.resolve("@compmd/processor/compmd_wasm_bg.wasm"))) });
+
+const NOW = "2026-12-02T09:00:00.000Z";
+/** The first bytes of a PNG, which is all the builder looks at. */
+const PNG = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13]);
+
+/** A pack of one `compmd` definition, `badge`, with a demo whose example reads `data/stops.csv`. */
+function badge(version: string, extra: Record<string, string | Uint8Array> = {}): Served {
+  const manifest = {
+    name: "@kit/badge",
+    version,
+    description: "A small label.\nWith a second line.",
+    license: "MIT",
+    repository: { type: "git", url: "git+https://github.com/kit/badge.git" },
+    keywords: ["compmd", "compmd-pack"],
+    compmd: { document: "./index.comp.md", category: "text", demo: "./demo.comp.md", preview: "./preview.png" },
+  };
+  const document = [
+    "---",
+    "md:",
+    "  export:",
+    '    pack: "@kit/badge"',
+    `    version: "${version}"`,
+    "    names: [badge]",
+    "---",
+    "",
+    "```compmd component=badge",
+    "doc: A small label.",
+    "params:",
+    "  tone:",
+    "    type: string?",
+    "    doc: Its colour.",
+    "---",
+    "**{{md.fallback}}**",
+    "```",
+    "",
+  ].join("\n");
+  const demo = [
+    "---",
+    "md:",
+    "  import:",
+    '    - from: "@kit/badge@1"',
+    "      names: [badge]",
+    "---",
+    "",
+    ":badge[New]",
+    "",
+    "````compmd {render=both}",
+    "---",
+    "md:",
+    "  import:",
+    '    - from: "@kit/badge@1"',
+    "      names: [badge]",
+    "  data:",
+    "    - from: ./data/stops.csv",
+    "      as: stops",
+    "---",
+    "",
+    ":badge[{{md.data.stops[0].name}}]",
+    "````",
+    "",
+  ].join("\n");
+  return { files: { "package.json": JSON.stringify(manifest), "index.comp.md": document, "demo.comp.md": demo, "data/stops.csv": "name\nQuay\n", "README.md": "# Badge\n", "preview.png": PNG, ...extra } };
+}
+
+/**
+ * A pack whose `compmd` field is its string form, naming the document alone, which exports its own `plain` and a
+ * built module's `dial`, imported from its file with a signature fence.
+ */
+const plain: Served = {
+  files: {
+    "package.json": JSON.stringify({ name: "@kit/plain", version: "1.0.0", compmd: "./plain.comp.md" }),
+    "plain.comp.md": [
+      "---",
+      "md:",
+      "  import:",
+      "    - from: ./dist/dial.js",
+      "      names: [dial]",
+      "  export:",
+      '    pack: "@kit/plain"',
+      '    version: "1.0.0"',
+      "    names: [plain, dial]",
+      "---",
+      "",
+      "```compmd component=plain",
+      "---",
+      "Plain.",
+      "```",
+      "",
+      "```compmd component=dial signature",
+      "doc: A dial.",
+      "params:",
+      "  value:",
+      "    type: number",
+      "```",
+      "",
+    ].join("\n"),
+    "dist/dial.js": "export default function dial() {}\n",
+  },
+};
+
+/** A pack whose document uses a component nothing gives: F002. */
+const unprocessable: Served = {
+  files: {
+    "package.json": JSON.stringify({ name: "@kit/bad", version: "1.0.0", compmd: { document: "./index.comp.md" } }),
+    "index.comp.md": '---\nmd:\n  export:\n    pack: "@kit/bad"\n    version: "1.0.0"\n    names: [bad]\n---\n\n```compmd component=bad\n---\n:: nothing-gives-this\n```\n',
+  },
+};
+
+const CATALOG = {
+  "@kit/badge": { "1.0.0": badge("1.0.0"), "1.1.0": badge("1.1.0", { "preview.png": "not a picture" }) },
+  "@kit/broken": { "1.0.0": { ...badge("1.0.0"), corrupt: true } },
+  "@kit/bad": { "1.0.0": unprocessable },
+  "@kit/plain": { "1.0.0": plain },
+  "@kit/old": { "1.0.0": { ...badge("1.0.0"), deprecated: "Use @kit/badge." } },
+};
+
+const LISTED: Listing = { packs: ["@kit/badge", "@kit/broken", "@kit/bad", "@kit/old", "@kit/plain"].map((name) => ({ name })), withdrawn: [] };
+
+let registry: TestRegistry;
+let source: Source;
+before(async () => {
+  registry = await testRegistry(CATALOG);
+  source = { registry: registry.url, fetch: globalThis.fetch.bind(globalThis), maxPackSize: 10_000_000, now: NOW };
+});
+after(() => registry.close());
+
+const freshRoot = () => mkdtempSync(join(tmpdir(), "index-"));
+const readJson = <T>(root: string, path: string): T => JSON.parse(readFileSync(join(root, path), "utf8")) as T;
+
+describe("buildIndex", () => {
+  it("writes an entry for each listed version, with its demo's files and picture, and the lists", async () => {
+    const root = freshRoot();
+    const report = await buildIndex(root, LISTED, source);
+    assert.deepEqual(report.built, ["@kit/badge@1.0.0", "@kit/badge@1.1.0", "@kit/plain@1.0.0"]);
+    assert.deepEqual(
+      readJson<Entry>(root, "packs/@kit/plain/1.0.0.json").components.map(({ name, kind, language, signature }) => [name, kind, language, signature?.doc]),
+      [
+        ["plain", "compmd", undefined, undefined],
+        ["dial", "code", "js", "A dial."],
+      ],
+    );
+
+    const entry = readJson<Entry>(root, "packs/@kit/badge/1.0.0.json");
+    assert.equal(entry.format, 1);
+    assert.equal(entry.published, "2026-12-01T00:00:00.000Z");
+    assert.match(entry.integrity ?? "", /^sha512-/);
+    assert.equal(entry.repository, "https://github.com/kit/badge");
+    assert.equal(entry.category, "text");
+    assert.equal(entry.readme, "# Badge\n");
+    assert.deepEqual(
+      entry.components.map(({ name, kind, signature }) => [name, kind, signature?.doc, signature?.params.map(({ name: param }) => param)]),
+      [["badge", "compmd", "A small label.", ["tone"]]],
+    );
+    assert.deepEqual(entry.demo, { path: "demo.comp.md", files: ["demo.comp.md", "data/stops.csv"] });
+    assert.equal(entry.preview, "preview.png");
+    assert.equal(readFileSync(join(root, "packs/@kit/badge/1.0.0/data/stops.csv"), "utf8"), "name\nQuay\n");
+    assert.deepEqual([...readFileSync(join(root, "packs/@kit/badge/1.0.0/preview.png"))], [...PNG]);
+
+    assert.equal(readJson<Entry>(root, "packs/@kit/badge/1.1.0.json").preview, undefined);
+    assert.deepEqual(report.notes, [{ version: "@kit/badge@1.1.0", note: "its picture, preview.png, is left out: it isn't a PNG, WebP or JPEG file" }]);
+
+    assert.deepEqual(readJson(root, "packs.json"), {
+      format: 1,
+      generated: NOW,
+      packs: [
+        { name: "@kit/badge", category: "text", summary: "A small label.", components: ["badge"], versions: ["1.1.0", "1.0.0"] },
+        { name: "@kit/plain", components: ["plain", "dial"], versions: ["1.0.0"] },
+      ],
+    });
+    assert.deepEqual(readJson(root, "names.json"), { format: 1, names: { badge: ["@kit/badge"], dial: ["@kit/plain"], plain: ["@kit/plain"] } });
+  });
+
+  it("builds no entry for a version that fails a check or doesn't process, and says why; nor for a deprecated one", async () => {
+    const root = freshRoot();
+    const report = await buildIndex(root, LISTED, source);
+    assert.deepEqual(
+      report.failed.map(({ version }) => version),
+      ["@kit/broken@1.0.0", "@kit/bad@1.0.0"],
+    );
+    assert.match(report.failed[0]?.reason ?? "", /integrity/i);
+    assert.match(report.failed[1]?.reason ?? "", /F002/);
+    assert.deepEqual(readdirSync(join(root, "packs/@kit")).sort(), ["badge", "plain"]);
+    assert.match(reportText(report), /3 built, 2 failed, 0 withdrawn/);
+  });
+
+  it("writes an entry once: a second run builds nothing and writes the same files", async () => {
+    const root = freshRoot();
+    await buildIndex(root, LISTED, source);
+    const first = readFileSync(join(root, "packs/@kit/badge/1.0.0.json"), "utf8");
+    const again = await buildIndex(root, LISTED, source);
+    assert.deepEqual(again.built, []);
+    assert.equal(readFileSync(join(root, "packs/@kit/badge/1.0.0.json"), "utf8"), first);
+  });
+
+  it("marks a withdrawn pack's entries, keeps them, and leaves it out of the lists, which stay, empty", async () => {
+    const root = freshRoot();
+    await buildIndex(root, LISTED, source);
+    const report = await buildIndex(root, { packs: [], withdrawn: [{ name: "@kit/badge", reason: "Its author asked." }] }, { ...source, now: "2026-12-03T00:00:00.000Z" });
+    assert.deepEqual(report.withdrawn.map(({ version }) => version).sort(), ["@kit/badge@1.0.0", "@kit/badge@1.1.0", "@kit/plain@1.0.0"]);
+    assert.deepEqual(readJson<Entry>(root, "packs/@kit/badge/1.0.0.json").withdrawn, { reason: "Its author asked.", at: "2026-12-03T00:00:00.000Z" });
+    assert.equal(readJson<Entry>(root, "packs/@kit/plain/1.0.0.json").withdrawn?.reason, "it is no longer listed");
+    assert.deepEqual(readJson(root, "packs.json"), { format: 1, generated: "2026-12-03T00:00:00.000Z", packs: [] });
+    assert.deepEqual(readJson(root, "names.json"), { format: 1, names: {} });
+  });
+
+  it("with nothing listed writes both lists, with no items", async () => {
+    const root = freshRoot();
+    await buildIndex(root, { packs: [], withdrawn: [] }, source);
+    assert.deepEqual(readJson(root, "packs.json"), { format: 1, generated: NOW, packs: [] });
+    assert.deepEqual(readJson(root, "names.json"), { format: 1, names: {} });
+  });
+});

@@ -1,3 +1,4 @@
 node_modules/
+.test-out/
 # What the builder writes, which the workflow publishes to Pages.
 out/

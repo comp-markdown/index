@@ -1,0 +1,22 @@
+{
+  "private": true,
+  "description": "The CompMD pack index's builder: reads the listing and npm, writes the index's files (docs/pack-index.md in comp-markdown/compmd).",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build-index": "node builder/main.ts site/v1",
+    "test": "node --test builder/*.test.ts",
+    "lint": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@compmd/processor": "^0.15.0",
+    "@compmd/registry": "^0.15.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "typescript": "^6.0.3"
+  }
+}

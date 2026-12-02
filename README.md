@@ -35,4 +35,14 @@ A pull request that moves a pack's name from `packs` to `withdrawn`, with a reas
 
 The builder is a Node script here, run by GitHub Actions every hour, when the listing changes and by hand. It reads the listing and npm, writes an entry for each version that has none, and publishes the files to GitHub Pages. It runs no pack's code. There is no server.
 
+It is `builder/`, with Node 24 (`npm install` first):
+
+```sh
+npm run build-index   # the index under site/v1, from listing.json and npm; prints its report
+npm test              # against a registry served from the test
+npm run lint          # the type check
+```
+
+Each run writes an entry for each listed version that has none, checked as a host checks a pack (its tarball against its integrity and the 10 MB cap), with its demo's files and picture; marks withdrawn the entries of a pack that left the listing and of a version npm deprecated or no longer has; and writes `packs.json` and `names.json` again. A version it can't build (no `compmd` field, a document with an F diagnostic) has no entry, is in the report, and is tried again next run.
+
 Licensed under the Apache License 2.0. Each entry carries its own pack's licence. Contributions are made under [CompMD's contributor licence agreement](https://github.com/comp-markdown/compmd/blob/main/CLA.md).
