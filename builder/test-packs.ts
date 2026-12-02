@@ -1,0 +1,125 @@
+// The packs the builder's tests serve (`test-registry.ts`): a pack each way an entry can be made or refused.
+
+import type { Served } from "./test-registry.ts";
+
+/** When the tests' builds run. */
+export const NOW = "2026-12-02T09:00:00.000Z";
+
+/** The first bytes of a PNG, which is all the builder looks at. */
+export const PNG = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13]);
+
+/** What a test changes of `badge`: its files, its `package.json`'s fields, its demo's text. */
+export interface BadgeChanges {
+  files?: Record<string, string | Uint8Array>;
+  manifest?: Record<string, unknown>;
+  demo?: string;
+}
+
+/**
+ * A pack of one `compmd` definition, `badge` (`@kit/badge` unless `manifest` names another), with a demo whose example
+ * reads `data/stops.csv`.
+ */
+export function badge(version: string, changes: BadgeChanges = {}): Served {
+  const manifest = {
+    name: "@kit/badge",
+    version,
+    description: "A small label.\nWith a second line.",
+    license: "MIT",
+    repository: { type: "git", url: "git+https://github.com/kit/badge.git" },
+    keywords: ["compmd", "compmd-pack"],
+    compmd: { document: "./index.comp.md", category: "text", demo: "./demo.comp.md", preview: "./preview.png" },
+    ...changes.manifest,
+  };
+  const document = [
+    "---",
+    "md:",
+    "  export:",
+    `    pack: "${manifest.name}"`,
+    `    version: "${version}"`,
+    "    names: [badge]",
+    "---",
+    "",
+    "```compmd component=badge",
+    "doc: A small label.",
+    "params:",
+    "  tone:",
+    "    type: string?",
+    "    doc: Its colour.",
+    "---",
+    "**{{md.fallback}}**",
+    "```",
+    "",
+  ].join("\n");
+  const demo = [
+    "---",
+    "md:",
+    "  import:",
+    `    - from: "${manifest.name}@1"`,
+    "      names: [badge]",
+    "---",
+    "",
+    ":badge[New]",
+    "",
+    "````compmd {render=both}",
+    "---",
+    "md:",
+    "  import:",
+    `    - from: "${manifest.name}@1"`,
+    "      names: [badge]",
+    "  data:",
+    "    - from: ./data/stops.csv",
+    "      as: stops",
+    "---",
+    "",
+    ":badge[{{md.data.stops[0].name}}]",
+    "````",
+    "",
+  ].join("\n");
+  return {
+    files: { "package.json": JSON.stringify(manifest), "index.comp.md": document, "demo.comp.md": changes.demo ?? demo, "data/stops.csv": "name\nQuay\n", "README.md": "# Badge\n", "preview.png": PNG, ...changes.files },
+  };
+}
+
+/**
+ * A pack whose `compmd` field is its string form, naming the document alone, which exports its own `plain` and a
+ * built module's `dial`, imported from its file with a signature fence.
+ */
+export const plain: Served = {
+  files: {
+    "package.json": JSON.stringify({ name: "@kit/plain", version: "1.0.0", compmd: "./plain.comp.md" }),
+    "plain.comp.md": [
+      "---",
+      "md:",
+      "  import:",
+      "    - from: ./dist/dial.js",
+      "      names: [dial]",
+      "  export:",
+      '    pack: "@kit/plain"',
+      '    version: "1.0.0"',
+      "    names: [plain, dial]",
+      "---",
+      "",
+      "```compmd component=plain",
+      "---",
+      "Plain.",
+      "```",
+      "",
+      "```compmd component=dial signature",
+      "doc: A dial.",
+      "params:",
+      "  value:",
+      "    type: number",
+      "```",
+      "",
+    ].join("\n"),
+    "dist/dial.js": "export default function dial() {}\n",
+  },
+};
+
+/** A pack whose document uses a component nothing gives: F002. */
+export const unprocessable: Served = {
+  files: {
+    "package.json": JSON.stringify({ name: "@kit/bad", version: "1.0.0", compmd: { document: "./index.comp.md" } }),
+    "index.comp.md": '---\nmd:\n  export:\n    pack: "@kit/bad"\n    version: "1.0.0"\n    names: [bad]\n---\n\n```compmd component=bad\n---\n:: nothing-gives-this\n```\n',
+  },
+};

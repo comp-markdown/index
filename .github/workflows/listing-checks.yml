@@ -1,0 +1,50 @@
+# A listing pull request's checks (docs/pack-index.md in comp-markdown/compmd, decision 10): its change to
+# listing.json, and each pack it adds, checked by main's builder; one comment, updated at each push, and a check that
+# fails on any error. A maintainer reviews it after.
+#
+# It runs on `pull_request_target`, with a token that can comment on a fork's pull request, so it runs nothing of the
+# pull request: it checks out main, installs main's lockfile, and reads the pull request's listing.json as data.
+name: Listing checks
+
+on:
+  pull_request_target:
+    branches: [main]
+    paths: [listing.json]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: listing-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: The pull request's listing, as data
+        env:
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          git fetch --no-tags --depth=1 origin "pull/$NUMBER/head"
+          git show FETCH_HEAD:listing.json > pull-listing.json
+      - name: Check it
+        id: check
+        continue-on-error: true
+        run: node builder/check-main.ts listing.json pull-listing.json comment.md
+      - name: Say what it found
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file comment.md --edit-last --create-if-none
+      - name: Fail on an error
+        if: steps.check.outcome == 'failure'
+        run: exit 1

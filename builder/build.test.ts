@@ -8,119 +8,13 @@ import { buildIndex, reportText } from "./build.ts";
 import type { Source } from "./checked-files.ts";
 import type { Entry } from "./entry.ts";
 import type { Listing } from "./listing.ts";
-import { testRegistry, type Served, type TestRegistry } from "./test-registry.ts";
+import { badge, NOW, plain, PNG, unprocessable } from "./test-packs.ts";
+import { testRegistry, type TestRegistry } from "./test-registry.ts";
 
 initSync({ module: readFileSync(new URL(import.meta.resolve("@compmd/processor/compmd_wasm_bg.wasm"))) });
 
-const NOW = "2026-12-02T09:00:00.000Z";
-/** The first bytes of a PNG, which is all the builder looks at. */
-const PNG = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13]);
-
-/** A pack of one `compmd` definition, `badge`, with a demo whose example reads `data/stops.csv`. */
-function badge(version: string, extra: Record<string, string | Uint8Array> = {}): Served {
-  const manifest = {
-    name: "@kit/badge",
-    version,
-    description: "A small label.\nWith a second line.",
-    license: "MIT",
-    repository: { type: "git", url: "git+https://github.com/kit/badge.git" },
-    keywords: ["compmd", "compmd-pack"],
-    compmd: { document: "./index.comp.md", category: "text", demo: "./demo.comp.md", preview: "./preview.png" },
-  };
-  const document = [
-    "---",
-    "md:",
-    "  export:",
-    '    pack: "@kit/badge"',
-    `    version: "${version}"`,
-    "    names: [badge]",
-    "---",
-    "",
-    "```compmd component=badge",
-    "doc: A small label.",
-    "params:",
-    "  tone:",
-    "    type: string?",
-    "    doc: Its colour.",
-    "---",
-    "**{{md.fallback}}**",
-    "```",
-    "",
-  ].join("\n");
-  const demo = [
-    "---",
-    "md:",
-    "  import:",
-    '    - from: "@kit/badge@1"',
-    "      names: [badge]",
-    "---",
-    "",
-    ":badge[New]",
-    "",
-    "````compmd {render=both}",
-    "---",
-    "md:",
-    "  import:",
-    '    - from: "@kit/badge@1"',
-    "      names: [badge]",
-    "  data:",
-    "    - from: ./data/stops.csv",
-    "      as: stops",
-    "---",
-    "",
-    ":badge[{{md.data.stops[0].name}}]",
-    "````",
-    "",
-  ].join("\n");
-  return { files: { "package.json": JSON.stringify(manifest), "index.comp.md": document, "demo.comp.md": demo, "data/stops.csv": "name\nQuay\n", "README.md": "# Badge\n", "preview.png": PNG, ...extra } };
-}
-
-/**
- * A pack whose `compmd` field is its string form, naming the document alone, which exports its own `plain` and a
- * built module's `dial`, imported from its file with a signature fence.
- */
-const plain: Served = {
-  files: {
-    "package.json": JSON.stringify({ name: "@kit/plain", version: "1.0.0", compmd: "./plain.comp.md" }),
-    "plain.comp.md": [
-      "---",
-      "md:",
-      "  import:",
-      "    - from: ./dist/dial.js",
-      "      names: [dial]",
-      "  export:",
-      '    pack: "@kit/plain"',
-      '    version: "1.0.0"',
-      "    names: [plain, dial]",
-      "---",
-      "",
-      "```compmd component=plain",
-      "---",
-      "Plain.",
-      "```",
-      "",
-      "```compmd component=dial signature",
-      "doc: A dial.",
-      "params:",
-      "  value:",
-      "    type: number",
-      "```",
-      "",
-    ].join("\n"),
-    "dist/dial.js": "export default function dial() {}\n",
-  },
-};
-
-/** A pack whose document uses a component nothing gives: F002. */
-const unprocessable: Served = {
-  files: {
-    "package.json": JSON.stringify({ name: "@kit/bad", version: "1.0.0", compmd: { document: "./index.comp.md" } }),
-    "index.comp.md": '---\nmd:\n  export:\n    pack: "@kit/bad"\n    version: "1.0.0"\n    names: [bad]\n---\n\n```compmd component=bad\n---\n:: nothing-gives-this\n```\n',
-  },
-};
-
 const CATALOG = {
-  "@kit/badge": { "1.0.0": badge("1.0.0"), "1.1.0": badge("1.1.0", { "preview.png": "not a picture" }) },
+  "@kit/badge": { "1.0.0": badge("1.0.0"), "1.1.0": badge("1.1.0", { files: { "preview.png": "not a picture" } }) },
   "@kit/broken": { "1.0.0": { ...badge("1.0.0"), corrupt: true } },
   "@kit/bad": { "1.0.0": unprocessable },
   "@kit/plain": { "1.0.0": plain },

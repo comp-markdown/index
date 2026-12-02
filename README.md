@@ -14,7 +14,7 @@ Once it is merged, every version of the pack, and each one you publish later, ge
 
 ## What is checked
 
-**By the pull request's workflow**, which comments with what it finds and fails on any error:
+**By the pull request's workflow** (`.github/workflows/listing-checks.yml`, `node builder/check-main.ts`), which comments with what it finds, updating its comment at each push, and fails on any error. It runs `main`'s builder and reads the pull request's `listing.json` as data, so nothing of the pull request runs:
 
 - the change only adds or removes names in `listing.json`, in its format and in name order;
 - each added pack is on npm, isn't listed already, and has the `compmd` field and the `compmd-pack` keyword;

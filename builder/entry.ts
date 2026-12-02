@@ -46,6 +46,8 @@ export interface Made {
   entry: Entry;
   files: Record<string, string | Uint8Array>;
   notes: string[];
+  /** The demo's F diagnostics, processed with the pack: what a listing's check refuses (decision 10). */
+  demoFailures: string[];
 }
 
 interface Manifest {
@@ -161,12 +163,14 @@ export function makeEntry(name: string, published: PublishedVersion, checked: Ch
   const notes: string[] = [];
   const files: Record<string, string | Uint8Array> = {};
   let demo: Entry["demo"];
+  let demoFailures: string[] = [];
   const demoPath = stringOr(compmd.demo) === undefined ? undefined : inPack(compmd.demo as string);
   if (demoPath !== undefined && text[demoPath] === undefined) notes.push(`its demo, ${demoPath}, isn't a text file of the pack: left out`);
   else if (demoPath !== undefined) {
-    const reads = demoReads({ path: demoPath, files: text, packs: packs as Record<string, PackRelease[]>, now });
-    demo = { path: demoPath, files: [demoPath, ...reads] };
+    const demoRequest: Request = { path: demoPath, files: text, packs: packs as Record<string, PackRelease[]>, now };
+    demo = { path: demoPath, files: [demoPath, ...demoReads(demoRequest)] };
     for (const path of demo.files) files[path] = text[path] ?? "";
+    demoFailures = failures(process({ ...demoRequest, mode: "strict" }).diagnostics);
   }
   let preview: string | undefined;
   const previewPath = stringOr(compmd.preview) === undefined ? undefined : inPack(compmd.preview as string);
@@ -202,7 +206,7 @@ export function makeEntry(name: string, published: PublishedVersion, checked: Ch
     ...optional("demo", demo),
     ...optional("preview", preview),
   };
-  return { entry, files, notes };
+  return { entry, files, notes, demoFailures };
 }
 
 /** `{[key]: value}`, or nothing when `value` is `undefined`: an entry has no key with nothing to say. */
