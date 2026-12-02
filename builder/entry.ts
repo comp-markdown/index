@@ -13,6 +13,13 @@ export interface EntryComponent {
   kind: "compmd" | "code" | "host";
   language?: string;
   signature?: Signature;
+  /**
+   * This index's own keys, which the companion doesn't define (a client ignores them), the built-ins' for now: its
+   * category, when it differs from its pack's; the component it is meaningful only inside; words a search finds it by.
+   */
+  category?: string;
+  parent?: string;
+  keywords?: string[];
 }
 
 /** An entry, as `packs/<scope>/<name>/<version>.json` holds it. */

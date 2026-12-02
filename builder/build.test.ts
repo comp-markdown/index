@@ -139,6 +139,14 @@ describe("buildIndex", () => {
     assert.equal(readFileSync(join(root, "packs/@compmd/core/9.9.9/data/ports.yaml"), "utf8").startsWith("- name: Lisbon"), true);
     assert.deepEqual(Object.keys(basics.previews ?? {}).sort(), ["foldable", "steps", "tab", "tabs"]);
 
+    // Each component's category, parent and keywords, from builtins/*/components.json.
+    const component = (entry: Entry, name: string) => entry.components.find((found) => found.name === name);
+    assert.equal(component(core, "box")?.category, "layout");
+    assert.equal(component(core, "if")?.category, "logic");
+    assert.equal(component(core, "value")?.category, "data");
+    assert.ok(component(core, "grid")?.keywords?.includes("design"));
+    assert.equal(component(basics, "tab")?.parent, "tabs");
+
     const packs = readJson<{ packs: { name: string; builtIn?: boolean }[] }>(root, "packs.json").packs;
     assert.deepEqual(packs.map(({ name, builtIn }) => [name, builtIn]), [
       ["@compmd/basics", true],

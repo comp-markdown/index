@@ -1,0 +1,14 @@
+{
+  "box": { "category": "layout", "keywords": ["border", "padding", "background", "card", "panel", "design"] },
+  "row": { "category": "layout", "keywords": ["columns", "side by side", "horizontal", "flex", "design"] },
+  "stack": { "category": "layout", "keywords": ["vertical", "list", "spacing", "flex", "design"] },
+  "grid": { "category": "layout", "keywords": ["columns", "cards", "responsive", "gallery", "design"] },
+  "if": { "category": "logic", "keywords": ["condition", "show", "hide", "when"] },
+  "each": { "category": "logic", "keywords": ["loop", "repeat", "list", "for", "data"] },
+  "value": { "category": "data", "keywords": ["computed", "expression", "number", "format", "text"] },
+  "text-input": { "category": "logic", "keywords": ["input", "form", "field", "type", "reader"] },
+  "number-input": { "category": "logic", "keywords": ["input", "form", "field", "number", "reader"] },
+  "date-input": { "category": "logic", "keywords": ["input", "form", "calendar", "day", "reader"] },
+  "select-input": { "category": "logic", "keywords": ["input", "form", "choice", "dropdown", "reader"] },
+  "toggle-input": { "category": "logic", "keywords": ["input", "form", "checkbox", "switch", "reader"] }
+}

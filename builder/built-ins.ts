@@ -65,6 +65,9 @@ function builtInOf(name: string, description: string, components: ListedComponen
   const made: Made = { entry, files: {}, notes: [], demoFailures: [] };
   if (folder === undefined) return made;
   const { text, binary } = filesIn(folder);
+  // Each component's category, parent and keywords (decided in CR-286), until signatures give them (CMD-533).
+  const described = JSON.parse(text["components.json"] ?? "{}") as Record<string, { category?: string; parent?: string; keywords?: string[] }>;
+  entry.components = entry.components.map((component) => ({ ...component, ...described[component.name] }));
   if (text["demo.comp.md"] !== undefined) {
     const request: Request = { path: "demo.comp.md", files: text, ambient: [BASICS], now };
     entry.demo = { path: "demo.comp.md", files: ["demo.comp.md", ...demoReads(request)] };
