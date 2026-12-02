@@ -599,5 +599,27 @@
         ]
       }
     }
-  ]
+  ],
+  "demo": {
+    "path": "demo.comp.md",
+    "files": [
+      "demo.comp.md",
+      "data/ports.yaml"
+    ]
+  },
+  "preview": "preview.png",
+  "previews": {
+    "box": "previews/box.png",
+    "date-input": "previews/date-input.png",
+    "each": "previews/each.png",
+    "grid": "previews/grid.png",
+    "if": "previews/if.png",
+    "number-input": "previews/number-input.png",
+    "row": "previews/row.png",
+    "select-input": "previews/select-input.png",
+    "stack": "previews/stack.png",
+    "text-input": "previews/text-input.png",
+    "toggle-input": "previews/toggle-input.png",
+    "value": "previews/value.png"
+  }
 }

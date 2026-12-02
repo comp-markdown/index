@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-02T17:02:00.865Z",
+  "generated": "2026-12-02T18:24:53.463Z",
   "packs": [
     {
       "name": "@compmd/basics",
@@ -12,6 +12,7 @@
         "tab",
         "tabs"
       ],
+      "preview": "packs/@compmd/basics/0.15.0/preview.png",
       "versions": [
         "0.15.0"
       ]
@@ -34,6 +35,7 @@
         "toggle-input",
         "value"
       ],
+      "preview": "packs/@compmd/core/0.15.0/preview.png",
       "versions": [
         "0.15.0"
       ]
