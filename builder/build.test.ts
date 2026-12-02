@@ -27,7 +27,7 @@ let registry: TestRegistry;
 let source: Source;
 before(async () => {
   registry = await testRegistry(CATALOG);
-  source = { registry: registry.url, fetch: globalThis.fetch.bind(globalThis), maxPackSize: 10_000_000, now: NOW };
+  source = { registry: registry.url, fetch: globalThis.fetch.bind(globalThis), maxPackSize: 10_000_000, now: NOW, builtIns: false };
 });
 after(() => registry.close());
 
@@ -115,5 +115,30 @@ describe("buildIndex", () => {
     await buildIndex(root, { packs: [], withdrawn: [] }, source);
     assert.deepEqual(readJson(root, "packs.json"), { format: 1, generated: NOW, packs: [] });
     assert.deepEqual(readJson(root, "names.json"), { format: 1, names: {} });
+  });
+
+  it("writes the built-ins' entries once for each processor version, built in, listed first", async () => {
+    const root = freshRoot();
+    const withBuiltIns: Source = { registry: source.registry, fetch: source.fetch, maxPackSize: source.maxPackSize, now: NOW, processorVersion: "9.9.9" };
+    const report = await buildIndex(root, { packs: [{ name: "@kit/badge" }], withdrawn: [] }, withBuiltIns);
+    assert.deepEqual(report.built, ["@kit/badge@1.0.0", "@kit/badge@1.1.0", "@compmd/core@9.9.9", "@compmd/basics@9.9.9"]);
+
+    const core = readJson<Entry>(root, "packs/@compmd/core/9.9.9.json");
+    assert.equal(core.builtIn, true);
+    assert.equal(core.integrity, undefined);
+    for (const name of ["box", "grid", "if", "each"]) assert.ok(core.components.some((component) => component.name === name), `core gives ${name}`);
+    const basics = readJson<Entry>(root, "packs/@compmd/basics/9.9.9.json");
+    assert.deepEqual(basics.components.map(({ name }) => name).sort(), ["foldable", "steps", "tab", "tabs"]);
+
+    const packs = readJson<{ packs: { name: string; builtIn?: boolean }[] }>(root, "packs.json").packs;
+    assert.deepEqual(packs.map(({ name, builtIn }) => [name, builtIn]), [
+      ["@compmd/basics", true],
+      ["@compmd/core", true],
+      ["@kit/badge", undefined],
+    ]);
+    assert.deepEqual(readJson<{ names: Record<string, string[]> }>(root, "names.json").names.tabs, ["@compmd/basics"]);
+
+    const again = await buildIndex(root, { packs: [{ name: "@kit/badge" }], withdrawn: [] }, withBuiltIns);
+    assert.deepEqual(again.built, []);
   });
 });

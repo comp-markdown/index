@@ -4,6 +4,7 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { checkedFiles, type Source } from "./checked-files.ts";
+import { builtInEntries, processorVersion } from "./built-ins.ts";
 import { makeEntry, type Entry } from "./entry.ts";
 import type { Listing } from "./listing.ts";
 import { namesList, packsList } from "./lists.ts";
@@ -103,6 +104,16 @@ export async function buildIndex(root: string, listing: Listing, source: Source)
         report.failed.push({ version: id, reason: (error as Error).message });
       }
     }
+  }
+
+  // The built-ins, once for each processor version (decision 6).
+  const builtIns = source.builtIns === false ? [] : builtInEntries(source.processorVersion ?? processorVersion(), source.now);
+  for (const builtIn of builtIns) {
+    const id = `${builtIn.name}@${builtIn.version}`;
+    if (entries.has(id)) continue;
+    write(root, entryPath(builtIn), json(builtIn));
+    entries.set(id, builtIn);
+    report.built.push(id);
   }
 
   const all = [...entries.values()];

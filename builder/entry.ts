@@ -90,7 +90,7 @@ export function repositoryUrl(repository: unknown): string | undefined {
 }
 
 /** What implements a component, as an entry says it: the processor's kinds, `compmd`, `processor` or a language. */
-function componentOf({ name, kind, signature }: ListedComponent): EntryComponent {
+export function componentOf({ name, kind, signature }: ListedComponent): EntryComponent {
   const described = signature === undefined ? {} : { signature };
   if (kind === "compmd") return { name, kind: "compmd", ...described };
   if (kind === "processor" || kind === "host") return { name, kind: "host", ...described };

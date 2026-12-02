@@ -24,6 +24,10 @@ export interface Source {
   maxPackSize: number;
   /** When the build runs, RFC 3339. */
   now: string;
+  /** The built-ins' version; the `@compmd/processor` the builder runs when not given (a test's). */
+  processorVersion?: string;
+  /** `false` to leave the built-ins out, for a test of listed packs alone. */
+  builtIns?: false;
 }
 
 /** The document that imports everything `name` exports at exactly `version`, so the resolver fetches that version. */
