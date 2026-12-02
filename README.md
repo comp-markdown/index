@@ -45,4 +45,6 @@ npm run lint          # the type check
 
 Each run writes an entry for each listed version that has none, checked as a host checks a pack (its tarball against its integrity and the 10 MB cap), with its demo's files and picture; marks withdrawn the entries of a pack that left the listing and of a version npm deprecated or no longer has; and writes `packs.json` and `names.json` again. A version it can't build (no `compmd` field, a document with an F diagnostic) has no entry, is in the report, and is tried again next run.
 
+The workflow, `.github/workflows/pages.yml`, runs it hourly, when the listing, the builder or the pages change, and by hand. What it published is kept on the branch `published`, which each run starts from, adds to and publishes, with the builder's report as the run's summary; the pages (`site/`) come from `main`.
+
 Licensed under the Apache License 2.0. Each entry carries its own pack's licence. Contributions are made under [CompMD's contributor licence agreement](https://github.com/comp-markdown/compmd/blob/main/CLA.md).
