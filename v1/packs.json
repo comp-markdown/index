@@ -1,7 +1,43 @@
 {
   "format": 1,
-  "generated": "2026-12-02T16:59:54.802Z",
+  "generated": "2026-12-02T17:02:00.865Z",
   "packs": [
+    {
+      "name": "@compmd/basics",
+      "builtIn": true,
+      "summary": "The components a sandbox ships, which the processor builds in: tabs, a section that folds, and steps.",
+      "components": [
+        "foldable",
+        "steps",
+        "tab",
+        "tabs"
+      ],
+      "versions": [
+        "0.15.0"
+      ]
+    },
+    {
+      "name": "@compmd/core",
+      "builtIn": true,
+      "summary": "The processor's own components, which every document can name: boxes and layout, conditions and lists, values and inputs.",
+      "components": [
+        "box",
+        "date-input",
+        "each",
+        "grid",
+        "if",
+        "number-input",
+        "row",
+        "select-input",
+        "stack",
+        "text-input",
+        "toggle-input",
+        "value"
+      ],
+      "versions": [
+        "0.15.0"
+      ]
+    },
     {
       "name": "@comp-markdown/badge",
       "category": "text",

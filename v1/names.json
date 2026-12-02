@@ -4,6 +4,9 @@
     "badge": [
       "@comp-markdown/badge"
     ],
+    "box": [
+      "@compmd/core"
+    ],
     "calendar": [
       "@comp-markdown/calendar"
     ],
@@ -19,14 +22,29 @@
     "data-table": [
       "@comp-markdown/data-table"
     ],
+    "date-input": [
+      "@compmd/core"
+    ],
+    "each": [
+      "@compmd/core"
+    ],
     "event": [
       "@comp-markdown/timeline"
     ],
     "figure": [
       "@comp-markdown/figure"
     ],
+    "foldable": [
+      "@compmd/basics"
+    ],
     "gallery": [
       "@comp-markdown/gallery"
+    ],
+    "grid": [
+      "@compmd/core"
+    ],
+    "if": [
+      "@compmd/core"
     ],
     "link-card": [
       "@comp-markdown/link-card"
@@ -34,14 +52,44 @@
     "mermaid": [
       "@comp-markdown/mermaid"
     ],
+    "number-input": [
+      "@compmd/core"
+    ],
     "rating": [
       "@comp-markdown/rating"
+    ],
+    "row": [
+      "@compmd/core"
+    ],
+    "select-input": [
+      "@compmd/core"
+    ],
+    "stack": [
+      "@compmd/core"
+    ],
+    "steps": [
+      "@compmd/basics"
     ],
     "sticky-note": [
       "@comp-markdown/sticky-note"
     ],
+    "tab": [
+      "@compmd/basics"
+    ],
+    "tabs": [
+      "@compmd/basics"
+    ],
+    "text-input": [
+      "@compmd/core"
+    ],
     "timeline": [
       "@comp-markdown/timeline"
+    ],
+    "toggle-input": [
+      "@compmd/core"
+    ],
+    "value": [
+      "@compmd/core"
     ],
     "weather": [
       "@comp-markdown/weather"
