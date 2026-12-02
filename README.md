@@ -47,4 +47,4 @@ Each run writes an entry for each listed version that has none, checked as a hos
 
 The workflow, `.github/workflows/pages.yml`, runs it hourly, when the listing, the builder or the pages change, and by hand. What it published is kept on the branch `published`, which each run starts from, adds to and publishes, with the builder's report as the run's summary; the pages (`site/`) come from `main`.
 
-Licensed under the Apache License 2.0. Each entry carries its own pack's licence. Contributions are made under [CompMD's contributor licence agreement](https://github.com/comp-markdown/compmd/blob/main/CLA.md).
+Licensed under the Apache License 2.0. Each entry carries its own pack's licence. Contributions come in under the same licence, each commit signed off with the [Developer Certificate of Origin](https://developercertificate.org/): [CompMD's `CONTRIBUTING.md`](https://github.com/comp-markdown/compmd/blob/main/CONTRIBUTING.md#the-licence-and-signing-off) says how.
