@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "name": "@comp-markdown/timeline",
+  "version": "0.1.0",
+  "integrity": "sha512-y4kiFZL7FKEvlGYddTHS+1oFrmOvNVpJeDVv44BOeB6FkKg+dN1NLwbgdwnR+SPm+i8nkCYIGyOfejEzm4UDvg==",
+  "published": "2026-11-24T01:05:11.326Z",
+  "unpackedSize": 6546,
+  "description": "A CompMD pack: timeline, dates and what happened along a line, written as a list. A compmd definition, with no code.",
+  "license": "MIT",
+  "repository": "https://github.com/comp-markdown/compmd",
+  "homepage": "https://compmd.dev/",
+  "keywords": [
+    "compmd",
+    "compmd-pack",
+    "timeline"
+  ],
+  "components": [
+    {
+      "name": "event",
+      "kind": "compmd",
+      "signature": {
+        "params": [
+          {
+            "name": "date",
+            "type": "string",
+            "optional": false,
+            "default": null,
+            "doc": "When it happened, as you write it"
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "What happened, in bold under the date"
+          },
+          {
+            "name": "tone",
+            "type": {
+              "enum": [
+                "subtle",
+                "accent"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "subtle"
+            },
+            "doc": "The dot's colour, accent for the current or most important event"
+          }
+        ],
+        "slots": [
+          "default"
+        ],
+        "headings": "relative"
+      }
+    },
+    {
+      "name": "timeline",
+      "kind": "compmd",
+      "signature": {
+        "params": [],
+        "slots": [
+          "default"
+        ],
+        "headings": "relative"
+      }
+    }
+  ],
+  "readme": "# @comp-markdown/timeline\n\nA [CompMD](https://compmd.dev/) pack with two components, `timeline` and its `event`s: dates and what happened, along a line, for a harbour's history in a post, a project's milestones in notes, a trip day by day. It is a `compmd` definition, so it has no code: every CompMD processor renders it, with no sandbox and nothing to load. It is item 8 of [the first components](https://github.com/comp-markdown/compmd/blob/main/docs/first-components.md).\n\n## Use it in a document\n\n```md\n---\nmd:\n  import:\n    - from: \"@comp-markdown/timeline@0\"\n      names: [timeline, event]\n---\n\n::: timeline\n::: event {date=1897 title=\"The harbour wall\"}\nBuilt in a single summer, of granite from the quarry.\n::: /event\n\n::: event {date=2024 title=\"The lamps come back\" tone=accent}\nAll forty of them, restored.\n::: /event\n::: /timeline\n```\n\n- **Each `event`** has a dot on the line, its `date` small and muted, its `title` in bold (an event may leave it out), then what you write in it: paragraphs, links, a list. The date is written as you write it: `1897`, `May 3`, `Day 2`.\n- **`tone=accent`** fills an event's dot with the accent colour, for the current or most important one.\n- **From data,** an `each` inside the timeline writes the events: `::: event {date=(m.date) title=(m.title)}` around `{{m.what}}`.\n- **A quick timeline** is a list with no events, `- **1897**: the harbour wall is built.`, the list's markers on the line.\n- **The line** is the timeline's start border: `{border-inline-start=subtle}` for a fainter one. Its room, `padding-inline-start`, is what places the dots, so leave it as it is.\n- **On paper** it prints as it shows.\n- **In a plain Markdown reader,** and on GitHub, a timeline is its events' text, each date, title and text in order.\n\n## Try it\n\nFrom the repository (`pnpm install` at its root first):\n\n```sh\npnpm --dir compmd-packs/timeline dev     # the test page: demo.comp.md, each use as an example\npnpm --dir compmd-packs/timeline test    # the publish check, and the timeline's expanded tree\npnpm --dir compmd-packs/timeline lint    # the type check of the tests\n```\n\n## Licence\n\nMIT.\n\n## Releases\n\nThe pack has its own version, in `compmd-packs/versions.json`, released with `cargo make release-packs` (`RELEASING.md`).\n\n- **0.1.0:** the first version.\n"
+}

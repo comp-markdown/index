@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "name": "@comp-markdown/sticky-note",
+  "version": "0.3.0",
+  "integrity": "sha512-51EvJhVW0ZSVpednabMRVKnF7CSdSuvYQkWCHk6sArVNvBg07pK1R+YfL6ugPkadVeZm5LdeMBX7bO8vDyQ6eg==",
+  "published": "2026-11-30T04:37:39.839Z",
+  "unpackedSize": 7386,
+  "description": "A CompMD pack: sticky-note, a yellow note pinned on the page, tilted, with a corner turned up and a shadow, placed with inset-* where it should sit. A compmd definition, with no code.",
+  "license": "MIT",
+  "repository": "https://github.com/comp-markdown/compmd",
+  "homepage": "https://compmd.dev/",
+  "keywords": [
+    "compmd",
+    "compmd-pack",
+    "note",
+    "sticky-note"
+  ],
+  "components": [
+    {
+      "name": "sticky-note",
+      "kind": "compmd",
+      "signature": {
+        "params": [],
+        "slots": [
+          {
+            "name": "default",
+            "doc": "The note."
+          }
+        ],
+        "headings": "relative",
+        "doc": "A note pinned on the page: a yellow box with a red pin, tilted a little, with its corner turned up, for a\nreminder beside a walk's directions or a tip in a recipe. Without a position it sits where it is written;\n`inset-*` pins it in its nearest box.\n",
+        "examples": [
+          "::: sticky-note\nBring the tide table: the quay floods at high water.\n::: /sticky-note\n"
+        ]
+      }
+    }
+  ],
+  "readme": "# @comp-markdown/sticky-note\n\nA [CompMD](https://compmd.dev/) pack with one component, `sticky-note`: a yellow note pinned on the page, tilted a little, with its corner turned up and a shadow, for a reminder beside a walk's directions, a tip in a recipe, a correction in a newsletter. It is a `compmd` definition, so it has no code: every CompMD processor renders it, with no sandbox and nothing to load. It is item 7 of [the first components](https://github.com/comp-markdown/compmd/blob/main/docs/first-components.md).\n\n## Use it in a document\n\n```md\n---\nmd:\n  import:\n    - from: \"@comp-markdown/sticky-note@0\"\n      names: [sticky-note]\n---\n\n::: sticky-note {sm:inset-inline-end=1rem sm:inset-block-start=4rem}\nBring the tide table: the quay floods at high water.\n::: /sticky-note\n```\n\n- **The note** is what you write in it.\n- **Where it sits:** without a position, where it is written. `inset-*` pins it in its nearest box, over what is there (spec §9.2); the box is as tall as what stays in its flow. Written from `sm` up, as above, it is pinned where its box is wide and in the flow on a phone.\n- **Its box** is 14rem wide, never wider than its column, classic yellow (`#fff176`) with dark text (`#3b3000`) on light and dark pages alike, tilted `-2deg`, with a shadow. A use changes it as any box's: `{rotate=3deg background=subtle color=accent width=10rem}`.\n- **Its pin and corner:** a red pin at its top, and its bottom end corner turned up, each a box of its own placed in the note, with no text, so a screen reader reads the note alone. The corner follows the text's direction.\n- **On paper** it prints as it shows.\n- **In a plain Markdown reader,** and on GitHub, a note is its text.\n\n## Try it\n\nFrom the repository (`pnpm install` at its root first):\n\n```sh\npnpm --dir compmd-packs/sticky-note dev     # the test page: demo.comp.md, each use as an example\npnpm --dir compmd-packs/sticky-note test    # the publish check, the expanded tree, and the page in Chrome and WebKit\npnpm --dir compmd-packs/sticky-note lint    # the type check of the tests\n```\n\n## Licence\n\nMIT.\n\n## Releases\n\nThe pack has its own version, in `compmd-packs/versions.json`, released with `cargo make release-packs` (`RELEASING.md`).\n\n- **0.3.0:** documented in its signature: a `doc` on each component, param and slot, and examples, which an editor's hover, completion and signature help show, and a pack's build checks.\n- **0.2.0:** classic yellow with dark text by default, in place of the page's accent tint, which a theme may make see-through; a red pin at its top and a turned-up corner.\n- **0.1.0:** the first version.\n"
+}

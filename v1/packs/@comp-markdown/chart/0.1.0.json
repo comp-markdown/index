@@ -1,0 +1,172 @@
+{
+  "format": 1,
+  "name": "@comp-markdown/chart",
+  "version": "0.1.0",
+  "integrity": "sha512-dU9tUHo60fsfkPyhplQl7xfxwGllph5H7KLf2NEXdVyri5i2sU9oV7+LoTRHyzmnuLoD11WoeFGnK8duCA5jhQ==",
+  "published": "2026-12-02T08:01:46.896Z",
+  "unpackedSize": 378993,
+  "description": "A CompMD pack: chart, bar, line, area, scatter, histogram, heatmap, box, pie and donut charts over data rows, drawn as SVG by Observable Plot in the host's strict sandbox.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/comp-markdown/compmd",
+  "homepage": "https://compmd.dev/",
+  "keywords": [
+    "compmd",
+    "compmd-pack",
+    "chart",
+    "observable-plot"
+  ],
+  "category": "data",
+  "components": [
+    {
+      "name": "chart",
+      "kind": "code",
+      "language": "js",
+      "signature": {
+        "params": [
+          {
+            "name": "type",
+            "type": {
+              "enum": [
+                "bar",
+                "line",
+                "area",
+                "scatter",
+                "histogram",
+                "heatmap",
+                "box",
+                "pie",
+                "donut"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "bar"
+            },
+            "doc": "The kind of chart. A bubble chart is `scatter` with `size`."
+          },
+          {
+            "name": "rows",
+            "type": "array",
+            "optional": false,
+            "default": null,
+            "doc": "The records, each a row of the chart's data, such as a CSV file's rows from `md.data`."
+          },
+          {
+            "name": "x",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "The field along the bottom; a histogram counts its values, a pie's slices are its categories without `series`."
+          },
+          {
+            "name": "y",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "The field up the side; a box chart's values, a pie's amounts without `value`."
+          },
+          {
+            "name": "series",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "A field that splits the rows into series, each its own colour in the legend; a pie's slices."
+          },
+          {
+            "name": "stack",
+            "type": {
+              "enum": [
+                "grouped",
+                "stacked",
+                "normalized"
+              ]
+            },
+            "optional": true,
+            "default": null,
+            "doc": "How bars and areas of several series are drawn, when `series` splits them; `stacked` unless set."
+          },
+          {
+            "name": "size",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "A field for each dot's size, which makes a scatter chart a bubble chart."
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "A field for a heatmap's cells, or a pie's slices."
+          },
+          {
+            "name": "horizontal",
+            "type": "boolean",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": false
+            },
+            "doc": "Bars and boxes across instead of up."
+          },
+          {
+            "name": "xlabel",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "The title of `x`'s axis; the field's name otherwise."
+          },
+          {
+            "name": "ylabel",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "The title of `y`'s axis; the field's name otherwise."
+          },
+          {
+            "name": "legend",
+            "type": {
+              "enum": [
+                "auto",
+                "none"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "auto"
+            },
+            "doc": "`auto` shows a legend when the chart has `series` (or a heatmap's `value`); `none` shows none."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "A longer text alternative than the label, for a screen reader."
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "doc": "A chart of data rows, drawn as SVG: `bar`, `line`, `area`, `scatter`, `histogram`, `heatmap`, `box`, `pie` or\n`donut`. `x`, `y`, `series`, `size` and `value` name fields of the rows. It fills its box, 20rem tall unless a use\nsays otherwise. The text in `[…]` is its title for a screen reader, and what a reader without it sees.\n",
+        "examples": [
+          ":: chart[Books read by month] {type=bar x=month y=books rows=[{\"month\": \"Jan\", \"books\": 3}, {\"month\": \"Feb\", \"books\": 5}, {\"month\": \"Mar\", \"books\": 2}]}\n",
+          ":: chart[Visitors by week] {type=line x=week y=visitors series=site rows=[{\"week\": 1, \"visitors\": 120, \"site\": \"blog\"}, {\"week\": 2, \"visitors\": 180, \"site\": \"blog\"}, {\"week\": 1, \"visitors\": 60, \"site\": \"docs\"}, {\"week\": 2, \"visitors\": 95, \"site\": \"docs\"}]}\n"
+        ]
+      }
+    }
+  ],
+  "readme": "# @comp-markdown/chart\n\nA [CompMD](https://compmd.dev/) pack with one component, `chart`: a chart of a document's data rows, bar, line, area, scatter, histogram, heatmap, box, pie or donut. It is drawn as SVG by [Observable Plot](https://observablehq.com/plot/) (ISC), pie and donut by d3-shape, bundled in, in the host's strict sandbox. It is item 10 of [the first components](https://github.com/comp-markdown/compmd/blob/main/docs/first-components.md).\n\n## Use it in a document\n\n```md\n---\nmd:\n  import:\n    - from: \"@comp-markdown/chart@0\"\n      names: [chart]\n  data:\n    - from: ./sales.csv\n      as: sales\n      schema: {month: string, region: string, amount: number}\n---\n\n:: chart[Sales by month] {type=bar rows=(md.data.sales) x=month y=amount series=region}\n```\n\n| Param | Value |\n|---|---|\n| `type` | `bar` (the default), `line`, `area`, `scatter`, `histogram`, `heatmap`, `box`, `pie`, `donut`; a bubble chart is `scatter` with `size` |\n| `rows` | the records: a data import's rows (`md.data`), or written out as JSON |\n| `x`, `y` | the fields along the bottom and up the side; a histogram takes `x` alone, a heatmap `x`, `y` and `value` |\n| `series` | a field splitting the rows into series, each its own colour in the legend; a pie's slices |\n| `stack` | `grouped`, `stacked` or `normalized`, for bars and areas of several series; `stacked` unless set |\n| `size` | a field for each dot's size |\n| `value` | a field for a heatmap's cells, or a pie's slices |\n| `horizontal` | bars and boxes across instead of up |\n| `xlabel`, `ylabel` | the axes' titles; the fields' names otherwise |\n| `legend` | `auto` (the default) or `none` |\n| `description` | a longer text alternative than the label |\n\n- **The text in `[…]`** is the chart's title for a screen reader, and what a reader without the component sees.\n- **Categories keep the data's order:** months come Jan, Feb, Mar, as the rows give them.\n- **Its box** is the column's width and 20rem tall unless a use says otherwise (`height`, `aspect-ratio`); the chart fills it, and draws again when it changes size.\n- **On paper** it prints as drawn, and its text follows the page's colours.\n- **A use that leaves out a field its kind needs** (a bar chart's `y`) shows its text, and the host reports what is missing.\n- **In a plain Markdown reader,** and on GitHub, a chart is its text.\n\nThe series param is `series`, not `color`: `color` is a common param, the box's text colour, which a component never gets.\n\n## Try it\n\nFrom the repository (`pnpm install` at its root first):\n\n```sh\npnpm --dir compmd-packs/chart dev     # the test page: demo.comp.md, each kind as an example, its data in data/\npnpm --dir compmd-packs/chart test    # the publish check, the component's tests, and the page in Chrome and WebKit\npnpm --dir compmd-packs/chart lint    # eslint and the type check\n```\n\n## Licence\n\nApache 2.0. Observable Plot and d3 are ISC; their licences are in `dist/LICENSES.md`.\n\n## Releases\n\nThe pack has its own version, in `compmd-packs/versions.json`, released with `cargo make release-packs` (`RELEASING.md`).\n\n- **0.1.0:** the first version.\n",
+  "demo": {
+    "path": "demo.comp.md",
+    "files": [
+      "demo.comp.md",
+      "data/sales.csv",
+      "data/cities.csv",
+      "data/commutes.csv",
+      "data/visits.csv"
+    ]
+  },
+  "preview": "preview.png"
+}

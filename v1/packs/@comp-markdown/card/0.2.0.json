@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "name": "@comp-markdown/card",
+  "version": "0.2.0",
+  "integrity": "sha512-wJjGhHv//rVz+b6xJWY/dBnCK9UjnPqFjjTHJjum+8beki3p4YOXQOANyPO70+DHxhNN/xqpl2+jyitTSAgrRQ==",
+  "published": "2026-11-30T04:37:51.030Z",
+  "unpackedSize": 6638,
+  "description": "A CompMD pack: card, a box with an image on top, then its text, then a footer. A compmd definition, with no code.",
+  "license": "MIT",
+  "repository": "https://github.com/comp-markdown/compmd",
+  "homepage": "https://compmd.dev/",
+  "keywords": [
+    "compmd",
+    "compmd-pack",
+    "card"
+  ],
+  "components": [
+    {
+      "name": "card",
+      "kind": "compmd",
+      "signature": {
+        "params": [],
+        "slots": [
+          {
+            "name": "default",
+            "doc": "The card's text, its title a heading at the level your document needs."
+          },
+          {
+            "name": "image",
+            "doc": "An image, written as Markdown, so its path is your document's and its alt text says what it shows."
+          },
+          {
+            "name": "footer",
+            "doc": "A line under the text, such as a link to read on."
+          }
+        ],
+        "headings": "relative",
+        "doc": "A box with an image on top, then what you write in it, then a footer: a post's teaser, a recipe, a place to\nvisit. Cards in a `grid` make a row of them that wraps.\n",
+        "examples": [
+          "::: card\n### The harbour at dusk\n\nA walk along the old quay, an hour before the boats come in.\n\n:: #image\n![Boats at the quay, the lamps just lit](harbour.svg)\n\n:: #footer\n[Back to the top](#the-harbour-at-dusk)\n::: /card\n"
+        ]
+      }
+    }
+  ],
+  "readme": "# @comp-markdown/card\n\nA [CompMD](https://compmd.dev/) pack with one component, `card`: a box with an image on top, then what you write in it, then a footer, for a post's teaser, a recipe or a place to visit. It is a `compmd` definition, so it has no code: every CompMD processor renders it, with no sandbox and nothing to load. It is the first of [the first components](https://github.com/comp-markdown/compmd/blob/main/docs/first-components.md) (item 4).\n\n## Use it in a document\n\n```md\n---\nmd:\n  import:\n    - from: \"@comp-markdown/card@0\"\n      names: [card]\n---\n\n::: grid {min=14rem gap=m}\n::: card\n### The harbour at dusk\n\nA walk along the old quay, an hour before the boats come in.\n\n:: #image\n![Boats at the quay, the lamps just lit](harbour.jpg)\n\n:: #footer\n[Read the walk](harbour.comp.md)\n::: /card\n::: /grid\n```\n\n- **The image is a slot,** `:: #image`, not a param: it is your document's own image, written as Markdown, so its path is relative to your document and its alt text says what it shows. A card without an image leaves it out.\n- **The title is your heading,** at the level your document needs; a card adds none.\n- **The footer,** `:: #footer`, is for a link or a date; a card without one leaves it out.\n- **Its box** has a subtle border, rounded corners and some padding. A use changes them as any box's: `::: card {background=subtle border=none}`, `width`, `padding`.\n- **In a plain Markdown reader,** and on GitHub, a card is its text, then its image, then its footer.\n\n## Try it\n\nFrom the repository (`pnpm install` at its root first):\n\n```sh\npnpm --dir compmd-packs/card dev     # the test page: demo.comp.md, three cards in a grid, with a light and dark switch\npnpm --dir compmd-packs/card test    # the publish check, and the card's expanded tree and plain reading\npnpm --dir compmd-packs/card lint    # the type check of the tests\n```\n\n## Licence\n\nMIT.\n\n## Releases\n\nThe pack has its own version, in `compmd-packs/versions.json`, released with `cargo make release-packs` (`RELEASING.md`).\n\n- **0.2.0:** documented in its signature: a `doc` on each component, param and slot, and examples, which an editor's hover, completion and signature help show, and a pack's build checks.\n- **0.1.0:** the first version.\n"
+}

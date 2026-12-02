@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "name": "@comp-markdown/link-card",
+  "version": "0.3.0",
+  "integrity": "sha512-/4t2n1fA5yiNYPkyqJPnFjbgW9kTz20RUnzRobVcVUKvW3ySV7mZ729eyUlE233JWPC7QrbHBwZTjlj7tIG5Hw==",
+  "published": "2026-12-02T08:03:11.832Z",
+  "unpackedSize": 60919,
+  "description": "A CompMD pack: link-card, a card that is a link, its title, a line under it, and a click anywhere on it follows the link. A compmd definition, with no code.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/comp-markdown/compmd",
+  "homepage": "https://compmd.dev/",
+  "keywords": [
+    "compmd",
+    "compmd-pack",
+    "card",
+    "link"
+  ],
+  "category": "layout",
+  "components": [
+    {
+      "name": "link-card",
+      "kind": "compmd",
+      "signature": {
+        "params": [
+          {
+            "name": "href",
+            "type": "string",
+            "optional": false,
+            "default": null,
+            "doc": "Where it leads, a path from the document that uses the card, or a URL."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "The line under the title."
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "doc": "A card that is a link: a title, a line about where it goes, and a click anywhere on it follows the link. For a\npost's \"read next\" or a newsletter's stories. The title is the text in `[…]`, and the link's text.\n",
+        "examples": [
+          ":: link-card[The harbour at dusk] {href=\"https://example.com/walks/harbour\" description=\"A walk along the old quay, an hour before the boats come in.\"}\n"
+        ]
+      }
+    }
+  ],
+  "readme": "# @comp-markdown/link-card\n\nA [CompMD](https://compmd.dev/) pack with one component, `link-card`: a card that is a link, its title and a line under it, and a click anywhere on it follows the link. For a post's \"read next\", a newsletter's stories, a trip's walks. It is a `compmd` definition on [`card`](../card/), so it has no code: every CompMD processor renders it, with no sandbox and nothing to load. It is item 4 of [the first components](https://github.com/comp-markdown/compmd/blob/main/docs/first-components.md).\n\n## Use it in a document\n\n```md\n---\nmd:\n  import:\n    - from: \"@comp-markdown/link-card@0\"\n      names: [link-card]\n---\n\n:: link-card[The harbour at dusk] {href=\"harbour.comp.md\" description=\"A walk along the old quay, an hour before the boats come in.\"}\n```\n\n- **The title** is the text in `[…]`, and the link's text: a screen reader names the link by it. It is a heading one level below the heading above the card.\n- **`href` is your document's:** `harbour.comp.md` is next to the document that uses the card, wherever the card comes from.\n- **`description`** is the line under the title; a use may leave it out.\n- **The whole card** takes the click, as its box has `stretch-link`.\n- **Its box** is a card's, a subtle border, rounded corners and some padding. A use changes it as any box's: `{width=20rem}`, `background`. Link cards in a `grid` make a row that wraps.\n- **More than a line,** an image or formatted text: write a `card` with `stretch-link`, which any box takes. `::: card {stretch-link}`, its title written as a link, `### [The harbour at dusk](harbour.comp.md)`, and anything after it; the title takes the clicks, the other links stay links.\n- **In a plain Markdown reader,** and on GitHub, a link card is its line as written, its title in it.\n\n## Try it\n\nFrom the repository (`pnpm install` at its root first):\n\n```sh\npnpm --dir compmd-packs/link-card dev     # the test page: demo.comp.md, each use as an example\npnpm --dir compmd-packs/link-card test    # the publish check, and the link card's expanded tree\npnpm --dir compmd-packs/link-card lint    # the type check of the tests\n```\n\n## Licence\n\nApache 2.0.\n\n## Releases\n\nThe pack has its own version, in `compmd-packs/versions.json`, released with `cargo make release-packs` (`RELEASING.md`).\n\n- **0.3.0:** for sites, editors and the pack index that show packs: its `compmd` object names its category, its demo and its picture, and it publishes them, with the files its demo reads. Licensed under the Apache License 2.0 from this version (MIT before). Nothing else changed.\n- **0.2.0:** documented in its signature: a `doc` on each component, param and slot, and examples, which an editor's hover, completion and signature help show, and a pack's build checks.\n- **0.1.0:** the first version.\n",
+  "demo": {
+    "path": "demo.comp.md",
+    "files": [
+      "demo.comp.md"
+    ]
+  },
+  "preview": "preview.png"
+}

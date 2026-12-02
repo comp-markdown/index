@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "name": "@comp-markdown/rating",
+  "version": "0.2.0",
+  "integrity": "sha512-yw3LQuj0zd7RDBuYiQ9N80oYoWp7GFIBlPTHk+dwQWtrA8xowClPvA68IUx88IavznWNqR7BT9t4DqlPby+9xg==",
+  "published": "2026-11-30T04:37:42.117Z",
+  "unpackedSize": 7733,
+  "description": "A CompMD pack: rating, a value as stars, half stars included, read-only, drawn as SVG in the host's strict sandbox.",
+  "license": "MIT",
+  "repository": "https://github.com/comp-markdown/compmd",
+  "homepage": "https://compmd.dev/",
+  "keywords": [
+    "compmd",
+    "compmd-pack",
+    "rating",
+    "stars"
+  ],
+  "components": [
+    {
+      "name": "rating",
+      "kind": "code",
+      "language": "js",
+      "signature": {
+        "params": [
+          {
+            "name": "value",
+            "type": "number",
+            "optional": false,
+            "default": null,
+            "doc": "The rating, shown to the nearest half star, between 0 and `of`."
+          },
+          {
+            "name": "of",
+            "type": "number",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": 5
+            },
+            "doc": "The most stars."
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "doc": "A rating as stars, half stars included: a review's score, a recipe's difficulty. It shows a value; it isn't an\ninput. The text in `[…]` is the stars' text alternative, and what a reader without the component sees.\n",
+        "examples": [
+          "The cheese was :rating[three and a half of five]{value=3.5 width=5rem} at best.\n"
+        ]
+      }
+    }
+  ],
+  "readme": "# @comp-markdown/rating\n\nA [CompMD](https://compmd.dev/) pack with one component, `rating`: a value shown as stars, half stars included, for a review's score, a recipe's difficulty or a book's place on a reading list. It shows a value; it isn't an input. The stars are drawn as SVG in the host's strict sandbox. It is item 9 of [the first components](https://github.com/comp-markdown/compmd/blob/main/docs/first-components.md).\n\n## Use it in a document\n\n```md\n---\nmd:\n  import:\n    - from: \"@comp-markdown/rating@0\"\n      names: [rating]\n---\n\n:: rating[Four of five stars] {value=4}\n\nThe cheese was :rating[three and a half of five]{value=3.5 width=5rem} at best.\n```\n\n- **`value`** is shown to the nearest half star, between 0 and `of`.\n- **`of`** is how many stars there are, 5 unless a use says otherwise, 20 at most.\n- **The text in `[…]`** is what a reader without the component sees, and the stars' text alternative. Without one, they say \"Rated 4 of 5\".\n- **Its box** is 7.5rem wide unless a use says otherwise (`width`, `height`); the stars fit it.\n- **On paper** the stars print as drawn, and they follow the page's colours.\n- **In a plain Markdown reader,** and on GitHub, a rating is its text.\n\n## Try it\n\nFrom the repository (`pnpm install` at its root first):\n\n```sh\npnpm --dir compmd-packs/rating dev     # the test page: demo.comp.md, each param as an example\npnpm --dir compmd-packs/rating test    # the publish check, and the page in Chrome and WebKit\npnpm --dir compmd-packs/rating lint    # the type check\n```\n\n## Licence\n\nMIT.\n\n## Releases\n\nThe pack has its own version, in `compmd-packs/versions.json`, released with `cargo make release-packs` (`RELEASING.md`).\n\n- **0.2.0:** documented in its signature: a `doc` on each component, param and slot, and examples, which an editor's hover, completion and signature help show, and a pack's build checks.\n- **0.1.0:** the first version.\n"
+}

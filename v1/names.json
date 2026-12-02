@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "names": {
+    "badge": [
+      "@comp-markdown/badge"
+    ],
+    "calendar": [
+      "@comp-markdown/calendar"
+    ],
+    "card": [
+      "@comp-markdown/card"
+    ],
+    "chart": [
+      "@comp-markdown/chart"
+    ],
+    "columns": [
+      "@comp-markdown/columns"
+    ],
+    "data-table": [
+      "@comp-markdown/data-table"
+    ],
+    "event": [
+      "@comp-markdown/timeline"
+    ],
+    "figure": [
+      "@comp-markdown/figure"
+    ],
+    "gallery": [
+      "@comp-markdown/gallery"
+    ],
+    "link-card": [
+      "@comp-markdown/link-card"
+    ],
+    "mermaid": [
+      "@comp-markdown/mermaid"
+    ],
+    "rating": [
+      "@comp-markdown/rating"
+    ],
+    "sticky-note": [
+      "@comp-markdown/sticky-note"
+    ],
+    "timeline": [
+      "@comp-markdown/timeline"
+    ],
+    "weather": [
+      "@comp-markdown/weather"
+    ],
+    "wireframe": [
+      "@comp-markdown/wireframe"
+    ],
+    "word-cloud": [
+      "@comp-markdown/word-cloud"
+    ]
+  }
+}

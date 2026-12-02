@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "name": "@comp-markdown/weather",
+  "version": "0.1.0",
+  "integrity": "sha512-wV6eYuofYCEuIc2xH2UzMXjfaFqhyGukz8Vs0x1Bk5OxRyaik/KFKmVLFy73ikL7+l51MYUzYi4BekTJvNiJ4w==",
+  "published": "2026-12-02T08:04:33.632Z",
+  "unpackedSize": 144356,
+  "description": "A CompMD pack: weather, a forecast from data rows of any source, its days in the document's language with Meteocons icons, drawn in the host's strict sandbox.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/comp-markdown/compmd",
+  "homepage": "https://compmd.dev/",
+  "keywords": [
+    "compmd",
+    "compmd-pack",
+    "weather",
+    "forecast"
+  ],
+  "category": "data",
+  "components": [
+    {
+      "name": "weather",
+      "kind": "code",
+      "language": "js",
+      "signature": {
+        "params": [
+          {
+            "name": "view",
+            "type": {
+              "enum": [
+                "now",
+                "today",
+                "daily",
+                "hourly"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "daily"
+            },
+            "doc": "What it shows; the weather now, small; today, large, with its details; a day a column; an hour a column."
+          },
+          {
+            "name": "source",
+            "type": {
+              "enum": [
+                "rows",
+                "open-meteo",
+                "nws",
+                "bright-sky"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "rows"
+            },
+            "doc": "Where `forecast` comes from; `rows` reads `rows`, a row a day."
+          },
+          {
+            "name": "rows",
+            "type": "array",
+            "optional": true,
+            "default": null,
+            "doc": "With the `rows` source, the days, a row each, such as a CSV file's rows from `md.data`."
+          },
+          {
+            "name": "forecast",
+            "type": "object",
+            "optional": true,
+            "default": null,
+            "doc": "With a service's `source`, its response as the document imports it."
+          },
+          {
+            "name": "date",
+            "type": "string",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "date"
+            },
+            "doc": "With the `rows` source, the field of a day's date, an ISO date (`2026-12-01`)."
+          },
+          {
+            "name": "condition",
+            "type": "string",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "condition"
+            },
+            "doc": "With the `rows` source, the field of a day's weather, a condition's name or a WMO weather code."
+          },
+          {
+            "name": "high",
+            "type": "string",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "high"
+            },
+            "doc": "With the `rows` source, the field of a day's highest temperature."
+          },
+          {
+            "name": "low",
+            "type": "string",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "low"
+            },
+            "doc": "With the `rows` source, the field of a day's lowest temperature."
+          },
+          {
+            "name": "time",
+            "type": "string",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "time"
+            },
+            "doc": "With the `rows` source, the field of an hour's time, an ISO date and time (`2026-12-01T13:00`)."
+          },
+          {
+            "name": "temperature",
+            "type": "string",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "temperature"
+            },
+            "doc": "With the `rows` source, the field of an hour's temperature, or the temperature now."
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "°C"
+            },
+            "doc": "With the `rows` source, what follows each temperature; a service's response says its own."
+          },
+          {
+            "name": "days",
+            "type": "number",
+            "optional": true,
+            "default": null,
+            "doc": "The daily view's days, how many; all of them unless set."
+          },
+          {
+            "name": "hours",
+            "type": "number",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": 12
+            },
+            "doc": "The hourly view's hours, how many, from the hour now."
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "doc": "The weather in one of four views (`view`): now, small; today, large, with its details; a day a column; an hour a\ncolumn; in the document's language. Its data is `rows` from any source, or a service's response as imported, in\n`forecast` (`source` names it).\n",
+        "examples": [
+          ":: weather[Two days: cloudy, then rain] {rows=[{\"date\": \"2026-12-01\", \"condition\": \"overcast\", \"high\": 6, \"low\": 2}, {\"date\": \"2026-12-02\", \"condition\": \"rain\", \"high\": 5, \"low\": 2}]}\n"
+        ]
+      }
+    }
+  ],
+  "readme": "# @comp-markdown/weather\n\nA [CompMD](https://compmd.dev/) pack with one component, `weather`: the weather from data rows of any source, or from a weather service's forecast as a document imports it, in one of four views, in the document's language, with animated icons for the weather ([Meteocons](https://github.com/basmilius/weather-icons), MIT, in the pack). It runs in the host's strict sandbox and reaches nothing itself. It is item 12 of [the first components](https://github.com/comp-markdown/compmd/blob/main/docs/first-components.md).\n\n## Use it in a document\n\n```md\n---\nmd:\n  import:\n    - from: \"@comp-markdown/weather@0\"\n      names: [weather]\n  data:\n    - from: ./forecast.csv\n      as: forecast\n---\n\n:: weather[Berlin: grey, then rain, around 5°C] {rows=(md.data.forecast) date=day condition=weather high=max low=min}\n```\n\n- **`view`** is what it shows: `now`, small (an icon, the temperature now, today's high and low); `today`, large (a large icon and its details: feels like, wind with an arrow the way it blows, humidity, the chance of rain, sunrise and sunset, labelled in the document's language, English where the pack doesn't know it); `daily`, the default (a day a column); `hourly` (an hour a column from the hour now, its chance of rain, `hours` of them, 12 by default). A detail the data doesn't give is left out; a view whose data it doesn't hold fails, saying what to import.\n- **`rows`**: a row with a `date` is a day, one with a `time` an hour, and the first row is the weather now. **`date`**, **`condition`**, **`high`**, **`low`**, **`time`** and **`temperature`** name their fields; each is its own name by default. The now's details are in fields of their own names: `feels-like`, `wind` (a number in km/h, or text with its unit, `12 mph`), `wind-direction` (degrees), `humidity`, `rain-chance` (percentages), `sunrise`, `sunset`. Numbers may be text, as a CSV file's are.\n- **A day's condition** is one of `clear`, `cloudy`, `overcast`, `fog`, `drizzle`, `sleet`, `rain`, `snow`, `showers`, `snow-showers`, `thunder` and `hail`, or a WMO weather code (WMO code table 4677), which many sources give. A source with its own codes maps them to one of these in the document.\n- **`unit`** follows each temperature, `°C` by default; **`days`** shows the first few.\n- **`source`** says what the data is: `rows` by default, or a service's forecast in **`forecast`** (below).\n- **The text in `[…]`** says the forecast in words: a screen reader's name for it, and what a reader without the component sees.\n- **The days' names and numbers** are in the document's language (`md.lang`), or a use's own `lang`.\n- **Inputs and the frontmatter** pick what it shows, as anywhere in a document: a select input of places choosing among forecasts imported once, `forecast=(md.input.place == \"berlin\" ? md.data.berlin : md.data.paris)`, or a date from the frontmatter, which a date input may change, keeping the rows from that day: `rows=(md.data.forecast.filter(r, r.day >= md.input.from))`. The demo has both.\n- **On paper** it prints as drawn; its text and muted text follow the host's theme (`--compmd-text-muted`).\n\n## Where a forecast comes from\n\nAny source whose data a document can import (spec §8.6): a file the site writes, a service's JSON, a host's own source. The component reaches nothing itself: the document imports the data, the reader is asked once to allow a remote origin, and until then, as in a plain Markdown reader, the text in `[…]` shows. Credit the source as its terms ask, in the document's own text.\n\n- **`rows`**, the default: from a CSV file or any data, its fields named in the use.\n- **`open-meteo`:** [Open-Meteo](https://open-meteo.com/), anywhere, with no key, its units the response's: `daily=weather_code,temperature_2m_max,temperature_2m_min` for the daily view (with `sunrise,sunset,precipitation_probability_max` for today's details), `hourly=weather_code,temperature_2m,precipitation_probability,is_day` for the hourly one, `current=weather_code,temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_direction_10m,is_day` for now and today. Its data is CC BY 4.0; its free API is for non-commercial use, and a commercial site needs [one of its plans](https://open-meteo.com/en/pricing).\n- **`nws`:** the US National Weather Service, for a place in the United States: a gridpoint's forecast (`https://api.weather.gov/gridpoints/<office>/<x>,<y>/forecast`), each day's high with the low of the night after; its hourly forecast (`…/forecast/hourly`), hours, the days they make and the weather now; or a station's latest observation (`/stations/<station>/observations/latest`), the weather now.\n- **`bright-sky`:** the Deutscher Wetterdienst's data through [Bright Sky](https://brightsky.dev/): `/weather?lat=…&lon=…&date=…&tz=…`, an hour a record, gathered into days, its first hour the weather now; or `/current_weather?lat=…&lon=…`, the weather now.\n\n```md\n---\nmd:\n  data:\n    - from: https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=3\n      as: berlin\n      cache: 1h\n---\n\n:: weather[Berlin: grey, then rain] {source=open-meteo forecast=(md.data.berlin)}\n\nForecast: [Open-Meteo](https://open-meteo.com/), CC BY 4.0.\n```\n\nA response the source can't read fails with what the document should import. Another service is a new file in `src/sources/`.\n\n## Try it\n\nFrom the repository (`pnpm install` at its root first):\n\n```sh\npnpm --dir compmd-packs/weather dev     # the test page: demo.comp.md, its data in data/\npnpm --dir compmd-packs/weather test    # the publish check, the component's tests, and the page in Chrome and WebKit\npnpm --dir compmd-packs/weather lint    # eslint and the type check\n```\n\n## Licence\n\nApache 2.0. The Meteocons icons are MIT, by Bas Milius; their licence is in `dist/LICENSES.md`.\n\n## Releases\n\nThe pack has its own version, in `compmd-packs/versions.json`, released with `cargo make release-packs` (`RELEASING.md`).\n\n- **0.1.0:** the first version.\n",
+  "demo": {
+    "path": "demo.comp.md",
+    "files": [
+      "demo.comp.md",
+      "data/now.csv",
+      "data/forecast.csv",
+      "data/hours.csv"
+    ]
+  },
+  "preview": "preview.png"
+}

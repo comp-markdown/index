@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "name": "@comp-markdown/columns",
+  "version": "0.2.0",
+  "integrity": "sha512-/DdSXZJ3oVuP99KIKZKHOug3K4szLx1s3zGbgkbJFIb0P6uVO/IZc1nhtWITLB87oNWTBV/M+sCpOcGMcRxTUw==",
+  "published": "2026-11-30T04:37:50.057Z",
+  "unpackedSize": 6912,
+  "description": "A CompMD pack: columns, two or three columns side by side, one of them wider by split, stacking on a phone. A compmd definition, with no code.",
+  "license": "MIT",
+  "repository": "https://github.com/comp-markdown/compmd",
+  "homepage": "https://compmd.dev/",
+  "keywords": [
+    "compmd",
+    "compmd-pack",
+    "columns",
+    "layout"
+  ],
+  "components": [
+    {
+      "name": "columns",
+      "kind": "compmd",
+      "signature": {
+        "params": [
+          {
+            "name": "split",
+            "type": {
+              "enum": [
+                "even",
+                "wide-start",
+                "wide-middle",
+                "wide-end"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "even"
+            },
+            "doc": "Which column is wider, twice the others; `wide-middle` with three."
+          },
+          {
+            "name": "gap",
+            "type": "space",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "m"
+            },
+            "doc": "The space between the columns, and between them stacked."
+          }
+        ],
+        "slots": [
+          {
+            "name": "default",
+            "doc": "The first column, at the start of the text's direction."
+          },
+          {
+            "name": "middle",
+            "doc": "A middle column, for three."
+          },
+          {
+            "name": "end",
+            "doc": "The last column."
+          }
+        ],
+        "headings": "relative",
+        "doc": "Two or three columns side by side: a recipe's ingredients beside its method, a newsletter's two stories. They\nare side by side from the `sm` breakpoint up and stack in order below it, as a plain Markdown reader shows them.\n",
+        "examples": [
+          "::: columns {split=wide-end}\n**Ingredients**\n\n- 4 apples\n- 100 g butter\n\n:: #end\n**Method**\n\nPeel and slice the apples, then bake them with the butter for half an hour.\n::: /columns\n"
+        ]
+      }
+    }
+  ],
+  "readme": "# @comp-markdown/columns\n\nA [CompMD](https://compmd.dev/) pack with one component, `columns`: two or three columns side by side, for a recipe's ingredients beside its method, a newsletter's two stories, a story between two notes. It is a `compmd` definition, so it has no code: every CompMD processor renders it, with no sandbox and nothing to load. It is item 4b of [the first components](https://github.com/comp-markdown/compmd/blob/main/docs/first-components.md).\n\n## Use it in a document\n\n```md\n---\nmd:\n  import:\n    - from: \"@comp-markdown/columns@0\"\n      names: [columns]\n---\n\n::: columns {split=wide-end}\n## Ingredients\n\n- 4 apples\n- 100 g butter\n\n:: #end\n## Method\n\nPeel and slice the apples, then...\n::: /columns\n```\n\n- **The columns:** what you write first is the first column; `:: #middle` starts a middle one and `:: #end` the last. A column holds any blocks, with no `box` around them.\n- **`split`** sets the widths: `even` (the default), `wide-start` or `wide-end` (that column twice the others), or `wide-middle` with three.\n- **Side by side from `sm` up,** 480 px of their box, and stacked in order below it, on a phone.\n- **`gap`** is the space between them, `m` unless a use says otherwise: `{gap=l}`.\n- **Start and end** follow the text's direction: in an Arabic document (`md.lang: ar`) the first column is on the right, as it is for `{lang=ar dir=rtl}` on columns in Arabic in another language's page.\n- **Their box** is a grid. A use changes it as any box's: `{padding=m border=subtle}`.\n- **In a plain Markdown reader,** and on GitHub, the columns are their text, one after the other.\n\n## Try it\n\nFrom the repository (`pnpm install` at its root first):\n\n```sh\npnpm --dir compmd-packs/columns dev     # the test page: demo.comp.md, each use as an example\npnpm --dir compmd-packs/columns test    # the publish check, the expanded tree, and the page in Chrome and WebKit\npnpm --dir compmd-packs/columns lint    # the type check of the tests\n```\n\n## Licence\n\nMIT.\n\n## Releases\n\nThe pack has its own version, in `compmd-packs/versions.json`, released with `cargo make release-packs` (`RELEASING.md`).\n\n- **0.2.0:** documented in its signature: a `doc` on each component, param and slot, and examples, which an editor's hover, completion and signature help show, and a pack's build checks.\n- **0.1.0:** the first version.\n"
+}

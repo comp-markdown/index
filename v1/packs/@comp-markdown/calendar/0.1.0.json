@@ -1,0 +1,98 @@
+{
+  "format": 1,
+  "name": "@comp-markdown/calendar",
+  "version": "0.1.0",
+  "integrity": "sha512-i06ihGq0oUBxt/ojpXc1XGvs1z2vxMmwsB2NltP/kgb/qeSy/EQRCgip9NM3f2e5SZnte2HI5NlMDN5KiPm4ig==",
+  "published": "2026-12-02T08:01:12.280Z",
+  "unpackedSize": 70885,
+  "description": "A CompMD pack: calendar, a month or several with the days of events marked and the events listed, from data rows, in the document's language, in the host's strict sandbox; its fallback is the author's list of the events.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/comp-markdown/compmd",
+  "homepage": "https://compmd.dev/",
+  "keywords": [
+    "compmd",
+    "compmd-pack",
+    "calendar",
+    "events"
+  ],
+  "category": "data",
+  "components": [
+    {
+      "name": "calendar",
+      "kind": "code",
+      "language": "js",
+      "signature": {
+        "params": [
+          {
+            "name": "rows",
+            "type": "array",
+            "optional": false,
+            "default": null,
+            "doc": "The events, each a record, such as a CSV file's rows from `md.data`."
+          },
+          {
+            "name": "date",
+            "type": "string",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "date"
+            },
+            "doc": "The field of an event's day, an ISO date (2026-03-14)."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "title"
+            },
+            "doc": "The field of an event's title."
+          },
+          {
+            "name": "end",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "The field of an event's last day, inclusive, for an event over several days."
+          },
+          {
+            "name": "month",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "The first month shown, as 2026-03; the first event's month by default."
+          },
+          {
+            "name": "months",
+            "type": "number",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": 1
+            },
+            "doc": "How many months, side by side."
+          }
+        ],
+        "slots": [
+          "default"
+        ],
+        "headings": "relative",
+        "doc": "A month, or several, with the days of events marked and the events listed by date, from data rows. A container: its\nbody is the author's list of the events, for a reader without the component; the component draws from `rows`.\n",
+        "examples": [
+          "::: calendar {rows=[{\"date\": \"2026-03-14\", \"title\": \"Opening night\"}, {\"date\": \"2026-03-28\", \"title\": \"Spring walk\"}]}\n- 14 March: Opening night\n- 28 March: Spring walk\n::: /calendar\n"
+        ]
+      }
+    }
+  ],
+  "readme": "# @comp-markdown/calendar\n\nA [CompMD](https://compmd.dev/) pack with one component, `calendar`: a month, or several side by side, with the days of events marked and the events listed under them by date, from data rows, in the document's language. It runs in the host's strict sandbox, its own code over the browser's `Intl`, with nothing bundled in. It is item 11 of [the first components](https://github.com/comp-markdown/compmd/blob/main/docs/first-components.md).\n\n## Use it in a document\n\n```md\n---\nmd:\n  import:\n    - from: \"@comp-markdown/calendar@0\"\n      names: [calendar]\n  data:\n    - from: ./season.csv\n      as: season\n---\n\n::: calendar {rows=(md.data.season) date=day title=topic end=last month=2026-03 months=2}\n- 14 March: Opening night\n- 28 to 29 March: Spring walk on the coast path\n- 11 April: Harbour clean-up\n::: /calendar\n```\n\n- **`rows`** are the events, a row each. **`date`** and **`title`** name the fields of an event's day, an ISO date (`2026-03-14`), and its title; each is its own name by default (`date`, `title`). **`end`** names the field of an event's last day, for one over several days.\n- **`month`** is the first month shown (`2026-03`), the first event's month by default; **`months`** how many, side by side, wrapping on a narrow page.\n- **The body** is what a reader without the component sees: write the events as a list. The component draws from `rows` and doesn't show it.\n- **Day and month names**, and the day a week starts on, are the document's language's (`md.lang`), or a use's own `lang`.\n- **A row without a date**, or ending before it starts, fails the use with which row, and the body shows: a calendar that left an event out would say something false.\n- **Its look is the host's:** event days in the theme's accent (`--compmd-accent`, `--compmd-surface-accent`, `--compmd-text-accent`), rounded by `--compmd-radius-full`, weekday names in `--compmd-text-muted` over `--compmd-border-subtle`, in the host's font (spec §9.4, §9.5). A host's theme, a hand-drawn one too, is the calendar's; with none, the spec's defaults.\n- **On paper** each month prints whole.\n\n## Try it\n\nFrom the repository (`pnpm install` at its root first):\n\n```sh\npnpm --dir compmd-packs/calendar dev     # the test page: demo.comp.md, its events in data/\npnpm --dir compmd-packs/calendar test    # the publish check, the component's tests, and the page in Chrome and WebKit\npnpm --dir compmd-packs/calendar lint    # eslint and the type check\n```\n\n## Licence\n\nApache 2.0.\n\n## Releases\n\nThe pack has its own version, in `compmd-packs/versions.json`, released with `cargo make release-packs` (`RELEASING.md`).\n\n- **0.1.0:** the first version.\n",
+  "demo": {
+    "path": "demo.comp.md",
+    "files": [
+      "demo.comp.md",
+      "data/season.csv"
+    ]
+  },
+  "preview": "preview.png"
+}

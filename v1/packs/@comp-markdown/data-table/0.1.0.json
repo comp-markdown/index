@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "name": "@comp-markdown/data-table",
+  "version": "0.1.0",
+  "integrity": "sha512-GeaEQg01GG/HKzT7OEjVY5Hvcdolk8AXAuaK1z6RgKEcCrNG6mreGohVCkGQItnELyuyY3daEz4BjUHUqw5KBg==",
+  "published": "2026-12-02T08:02:21.179Z",
+  "unpackedSize": 130376,
+  "description": "A CompMD pack: data-table, a table of data rows the reader sorts and searches, with Grid.js bundled in, in the host's strict sandbox; its fallback is the author's Markdown table.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/comp-markdown/compmd",
+  "homepage": "https://compmd.dev/",
+  "keywords": [
+    "compmd",
+    "compmd-pack",
+    "table",
+    "data-table",
+    "gridjs"
+  ],
+  "category": "data",
+  "components": [
+    {
+      "name": "data-table",
+      "kind": "code",
+      "language": "js",
+      "signature": {
+        "params": [
+          {
+            "name": "rows",
+            "type": "array",
+            "optional": false,
+            "default": null,
+            "doc": "The records, each a row, such as a CSV file's rows from `md.data`."
+          },
+          {
+            "name": "columns",
+            "type": "array",
+            "optional": true,
+            "default": null,
+            "doc": "The fields to show, in order, as their names; every field of the rows otherwise."
+          },
+          {
+            "name": "search",
+            "type": "boolean",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": true
+            },
+            "doc": "A search box above the table, which keeps the rows that have what is typed."
+          },
+          {
+            "name": "sort",
+            "type": "boolean",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": true
+            },
+            "doc": "A column's header sorts the rows by it."
+          }
+        ],
+        "slots": [
+          "default"
+        ],
+        "headings": "relative",
+        "doc": "Data rows as a table the reader sorts, by a column's header, and searches. A container: its body is the table as\nMarkdown shows it, for a reader without the component; the component draws from `rows`.\n",
+        "examples": [
+          "::: data-table {rows=[{\"title\": \"Klara and the Sun\", \"year\": 2021}, {\"title\": \"Piranesi\", \"year\": 2020}]}\n| title | year |\n| --- | --- |\n| Klara and the Sun | 2021 |\n| Piranesi | 2020 |\n::: /data-table\n"
+        ]
+      }
+    }
+  ],
+  "readme": "# @comp-markdown/data-table\n\nA [CompMD](https://compmd.dev/) pack with one component, `data-table`: a document's data rows as a table the reader sorts, by clicking a column's header, and searches. It is drawn by [Grid.js](https://gridjs.io/) (MIT), bundled in, in the host's strict sandbox. It is item 14 of [the first components](https://github.com/comp-markdown/compmd/blob/main/docs/first-components.md).\n\n## Use it in a document\n\n```md\n---\nmd:\n  import:\n    - from: \"@comp-markdown/data-table@0\"\n      names: [data-table]\n  data:\n    - from: ./books.csv\n      as: books\n      schema: {title: string, author: string, year: number}\n---\n\n::: data-table {rows=(md.data.books) columns=[\"title\", \"year\"]}\n| title | year |\n| --- | --- |\n| Klara and the Sun | 2021 |\n| Piranesi | 2020 |\n::: /data-table\n```\n\n- **It is a container:** its body is the table as Markdown shows it, which a reader without the component sees, and GitHub too. The component draws from `rows`, and doesn't show the body: write in it what a reader without the component should have, all the rows or the first few.\n- **`rows`** are the records; **`columns`** names the fields to show, in order, every field of the rows otherwise.\n- **`search`** (on unless `search=false`) keeps the rows that have what is typed; **`sort`** (on unless `sort=false`) sorts by a column when its header is clicked, numbers as numbers.\n- **Numbers** are written in the document's language, grouped from five digits: `2021`, `12,500`.\n- **On paper** the whole table prints, without the search; it follows the page's colours and type.\n- A change of the rows draws the table again, as it starts: unsorted, with an empty search.\n\n## Try it\n\nFrom the repository (`pnpm install` at its root first):\n\n```sh\npnpm --dir compmd-packs/data-table dev     # the test page: demo.comp.md, its data in data/\npnpm --dir compmd-packs/data-table test    # the publish check, the component's tests, and the page in Chrome and WebKit\npnpm --dir compmd-packs/data-table lint    # eslint and the type check\n```\n\n## Licence\n\nApache 2.0. Grid.js and Preact are MIT; their licences are in `dist/LICENSES.md`.\n\n## Releases\n\nThe pack has its own version, in `compmd-packs/versions.json`, released with `cargo make release-packs` (`RELEASING.md`).\n\n- **0.1.0:** the first version.\n",
+  "demo": {
+    "path": "demo.comp.md",
+    "files": [
+      "demo.comp.md",
+      "data/books.csv"
+    ]
+  },
+  "preview": "preview.png"
+}
