@@ -147,7 +147,16 @@
         "examples": [
           "::: box {padding=m border=subtle border-radius=m}\n**Opening hours**\n\nTuesday to Sunday, ten to six.\n::: /box\n"
         ]
-      }
+      },
+      "category": "layout",
+      "keywords": [
+        "border",
+        "padding",
+        "background",
+        "card",
+        "panel",
+        "design"
+      ]
     },
     {
       "name": "date-input",
@@ -170,7 +179,15 @@
         "examples": [
           "---\nmd:\n  inputs:\n    from: date = (md.today())\n---\n\n:: date-input[From: today] {bind=from}\n"
         ]
-      }
+      },
+      "category": "logic",
+      "keywords": [
+        "input",
+        "form",
+        "calendar",
+        "day",
+        "reader"
+      ]
     },
     {
       "name": "each",
@@ -246,7 +263,15 @@
         "examples": [
           "---\nstops: [the quay, the lighthouse, the old fort]\n---\n\n::: each {in=(md.doc.stops) as=stop join=list}\n- {{stop}}\n\n:: #before\n**On the walk:**\n::: /each\n"
         ]
-      }
+      },
+      "category": "logic",
+      "keywords": [
+        "loop",
+        "repeat",
+        "list",
+        "for",
+        "data"
+      ]
     },
     {
       "name": "grid",
@@ -327,7 +352,15 @@
         "examples": [
           "::: grid {min=10rem gap=m}\n::: box {padding=s border=subtle}\n**Monday:** the market\n::: /box\n\n::: box {padding=s border=subtle}\n**Tuesday:** the museum\n::: /box\n::: /grid\n"
         ]
-      }
+      },
+      "category": "layout",
+      "keywords": [
+        "columns",
+        "cards",
+        "responsive",
+        "gallery",
+        "design"
+      ]
     },
     {
       "name": "if",
@@ -357,7 +390,14 @@
         "examples": [
           "---\ndraft: true\n---\n\n::: if {when=(md.doc.draft)}\n**Draft:** not for sharing yet.\n:: #else\nPublished.\n::: /if\n"
         ]
-      }
+      },
+      "category": "logic",
+      "keywords": [
+        "condition",
+        "show",
+        "hide",
+        "when"
+      ]
     },
     {
       "name": "number-input",
@@ -380,7 +420,15 @@
         "examples": [
           "---\nmd:\n  inputs:\n    guests: number = 2\n---\n\n:: number-input[Guests: 2] {bind=guests}\n\nA table for {{md.input.guests}}.\n"
         ]
-      }
+      },
+      "category": "logic",
+      "keywords": [
+        "input",
+        "form",
+        "field",
+        "number",
+        "reader"
+      ]
     },
     {
       "name": "row",
@@ -461,7 +509,15 @@
         "examples": [
           "::: row {gap=l}\n**Low tide:** 09:40\n\n**High tide:** 15:55\n::: /row\n"
         ]
-      }
+      },
+      "category": "layout",
+      "keywords": [
+        "columns",
+        "side by side",
+        "horizontal",
+        "flex",
+        "design"
+      ]
     },
     {
       "name": "select-input",
@@ -484,7 +540,15 @@
         "examples": [
           "---\nmd:\n  inputs:\n    walk: quay | lighthouse | fort = quay\n---\n\n:: select-input[Walk: quay] {bind=walk}\n"
         ]
-      }
+      },
+      "category": "logic",
+      "keywords": [
+        "input",
+        "form",
+        "choice",
+        "dropdown",
+        "reader"
+      ]
     },
     {
       "name": "stack",
@@ -530,7 +594,15 @@
         "examples": [
           "::: stack {gap=s}\n**The harbour walk**\n\nTwo hours, along the old quay and back by the lighthouse.\n::: /stack\n"
         ]
-      }
+      },
+      "category": "layout",
+      "keywords": [
+        "vertical",
+        "list",
+        "spacing",
+        "flex",
+        "design"
+      ]
     },
     {
       "name": "text-input",
@@ -553,7 +625,15 @@
         "examples": [
           "---\nmd:\n  inputs:\n    name: string = friend\n---\n\n:: text-input[Your name: friend] {bind=name}\n\nHello, {{md.input.name}}.\n"
         ]
-      }
+      },
+      "category": "logic",
+      "keywords": [
+        "input",
+        "form",
+        "field",
+        "type",
+        "reader"
+      ]
     },
     {
       "name": "toggle-input",
@@ -576,7 +656,15 @@
         "examples": [
           "---\nmd:\n  inputs:\n    tides: boolean = false\n---\n\n:: toggle-input[Show the tides: no] {bind=tides}\n\n::: if {when=(md.input.tides)}\nLow tide at 09:40, high tide at 15:55.\n::: /if\n"
         ]
-      }
+      },
+      "category": "logic",
+      "keywords": [
+        "input",
+        "form",
+        "checkbox",
+        "switch",
+        "reader"
+      ]
     },
     {
       "name": "value",
@@ -597,7 +685,15 @@
         "examples": [
           "---\nstops: [the quay, the lighthouse, the old fort]\n---\n\nThe walk has :value[3]{of=(string(size(md.doc.stops)))} stops.\n"
         ]
-      }
+      },
+      "category": "data",
+      "keywords": [
+        "computed",
+        "expression",
+        "number",
+        "format",
+        "text"
+      ]
     }
   ],
   "demo": {
