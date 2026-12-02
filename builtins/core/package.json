@@ -1,0 +1,11 @@
+{
+  "name": "@compmd-index/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The built-in @compmd/core as the index shows it: its demo and pictures, which the builder copies into its entries. Never published, and named apart, since @compmd/core can't be imported; the components are the processor's.",
+  "compmd": {
+    "document": "./index.comp.md",
+    "demo": "./demo.comp.md",
+    "preview": "./preview.png"
+  }
+}

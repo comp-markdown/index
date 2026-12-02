@@ -1,0 +1,11 @@
+{
+  "name": "@compmd-index/basics",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The built-in @compmd/basics as the index shows it: its demo and pictures, which the builder copies into its entries. Never published; the components are the processor's and the sandbox's.",
+  "compmd": {
+    "document": "./index.comp.md",
+    "demo": "./demo.comp.md",
+    "preview": "./preview.png"
+  }
+}

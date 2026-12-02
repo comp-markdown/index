@@ -38,6 +38,11 @@ export interface Entry {
   readme?: string;
   demo?: { path: string; files: string[] };
   preview?: string;
+  /**
+   * A picture of each component, by its name: a path in the pack, served as `preview` is. This index's own key, which
+   * the companion doesn't define (a client ignores it): the built-ins' for now.
+   */
+  previews?: Record<string, string>;
   withdrawn?: { reason: string; at: string };
 }
 
@@ -121,7 +126,7 @@ function examplesIn(nodes: readonly unknown[]): string[] {
  * The files of the pack the document `request` names reads besides itself: the documents it imports and its data, and
  * those its examples read, each example read as a document in its place. Only files in the pack.
  */
-function demoReads(request: Request): string[] {
+export function demoReads(request: Request): string[] {
   const inPackFiles = new Set(Object.keys(request.files ?? {}));
   const readsOf = (text: string): string[] => {
     const document = { ...request, files: { ...request.files, [request.path]: text } };

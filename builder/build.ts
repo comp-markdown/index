@@ -108,12 +108,17 @@ export async function buildIndex(root: string, listing: Listing, source: Source)
 
   // The built-ins, once for each processor version (decision 6).
   const builtIns = source.builtIns === false ? [] : builtInEntries(source.processorVersion ?? processorVersion(), source.now);
-  for (const builtIn of builtIns) {
+  // A built-in's entry is ours, made from the processor and `builtins/`: written again when what it says changed (a
+  // new demo or picture), where a registry version's is written once.
+  for (const { entry: builtIn, files, notes } of builtIns) {
     const id = `${builtIn.name}@${builtIn.version}`;
-    if (entries.has(id)) continue;
+    const existing = entries.get(id);
+    if (existing && json(existing) === json(builtIn)) continue;
+    for (const [path, content] of Object.entries(files)) write(root, `packs/${builtIn.name}/${builtIn.version}/${path}`, content);
     write(root, entryPath(builtIn), json(builtIn));
     entries.set(id, builtIn);
     report.built.push(id);
+    for (const note of notes) report.notes.push({ version: id, note });
   }
 
   const all = [...entries.values()];

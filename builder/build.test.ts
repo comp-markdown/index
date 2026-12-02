@@ -130,6 +130,15 @@ describe("buildIndex", () => {
     const basics = readJson<Entry>(root, "packs/@compmd/basics/9.9.9.json");
     assert.deepEqual(basics.components.map(({ name }) => name).sort(), ["foldable", "steps", "tab", "tabs"]);
 
+    // Their demos and pictures, from builtins/: core's demo reads its ports, and each component has its picture.
+    assert.deepEqual(core.demo, { path: "demo.comp.md", files: ["demo.comp.md", "data/ports.yaml"] });
+    assert.equal(core.preview, "preview.png");
+    assert.deepEqual(Object.keys(core.previews ?? {}).sort(), core.components.map(({ name }) => name).sort());
+    assert.equal(core.previews?.box, "previews/box.png");
+    assert.ok(readFileSync(join(root, "packs/@compmd/core/9.9.9/previews/box.png")).length > 0);
+    assert.equal(readFileSync(join(root, "packs/@compmd/core/9.9.9/data/ports.yaml"), "utf8").startsWith("- name: Lisbon"), true);
+    assert.deepEqual(Object.keys(basics.previews ?? {}).sort(), ["foldable", "steps", "tab", "tabs"]);
+
     const packs = readJson<{ packs: { name: string; builtIn?: boolean }[] }>(root, "packs.json").packs;
     assert.deepEqual(packs.map(({ name, builtIn }) => [name, builtIn]), [
       ["@compmd/basics", true],
