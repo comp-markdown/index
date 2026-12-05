@@ -43,4 +43,16 @@ describe("makeEntry", () => {
   it("leaves out a picture that names no path", () => {
     assert.deepEqual(makeEntry("@kit/badge", VERSION, checked({ badge: 3 }), NOW).notes, ["the picture of badge is left out: it names no path"]);
   });
+
+  it("gives the pack's category when it is a label, any label, and none otherwise", () => {
+    const withCategory = (category: unknown) => {
+      const files = checked(undefined);
+      files.text["package.json"] = JSON.stringify({ name: "@kit/badge", version: "1.0.0", compmd: { document: "./index.comp.md", category } });
+      return makeEntry("@kit/badge", VERSION, files, NOW).entry.category;
+    };
+    assert.equal(withCategory("maps"), "maps");
+    assert.equal(withCategory("sheet-music"), "sheet-music");
+    assert.equal(withCategory("Maps & places"), undefined);
+    assert.equal(withCategory(3), undefined);
+  });
 });
