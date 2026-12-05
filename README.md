@@ -45,6 +45,8 @@ npm run lint          # the type check
 
 Each run writes an entry for each listed version that has none, checked as a host checks a pack (its tarball against its integrity and the 10 MB cap), with its demo's files and picture; marks withdrawn the entries of a pack that left the listing and of a version npm deprecated or no longer has; and writes `packs.json` and `names.json` again. A version it can't build (no `compmd` field, a document with an F diagnostic) has no entry, is in the report, and is tried again next run.
 
+Once a day it counts each listed pack's npm downloads, over the last week and the last month, from npm's public downloads API, and `packs.json` gives them as `downloads: {week, month}` on each pack, with `downloadsCounted`, when they were counted: this index's own keys, which the format doesn't define and a client may ignore. A pack npm gives no count for keeps its last one, with a line in the report; the built-ins have none. npm's counts include CI and mirrors: they show a trend, not a number of people.
+
 The workflow, `.github/workflows/pages.yml`, runs it hourly, when the listing, the builder or the pages change, and by hand. What it published is kept on the branch `published`, which each run starts from, adds to and publishes, with the builder's report as the run's summary; the pages (`site/`) come from `main`.
 
 Licensed under the Apache License 2.0. Each entry carries its own pack's licence. Contributions come in under the same licence, each commit signed off with the [Developer Certificate of Origin](https://developercertificate.org/): [CompMD's `CONTRIBUTING.md`](https://github.com/comp-markdown/compmd/blob/main/CONTRIBUTING.md#the-licence-and-signing-off) says how.

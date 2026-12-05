@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { initSync } from "@compmd/processor";
 import { DEFAULT_MAX_PACK_SIZE } from "@compmd/registry";
 import { buildIndex, reportText } from "./build.ts";
+import { NPM_DOWNLOADS } from "./downloads.ts";
 import { readListing } from "./listing.ts";
 
 const NPM = "https://registry.npmjs.org/";
@@ -17,5 +18,5 @@ if (root === undefined) {
 }
 initSync({ module: readFileSync(new URL(import.meta.resolve("@compmd/processor/compmd_wasm_bg.wasm"))) });
 const listing = readListing(readFileSync(join(import.meta.dirname, "../listing.json"), "utf8"));
-const report = await buildIndex(root, listing, { registry: NPM, fetch: globalThis.fetch.bind(globalThis), maxPackSize: DEFAULT_MAX_PACK_SIZE, now: new Date().toISOString() });
+const report = await buildIndex(root, listing, { registry: NPM, fetch: globalThis.fetch.bind(globalThis), maxPackSize: DEFAULT_MAX_PACK_SIZE, now: new Date().toISOString(), downloadsApi: NPM_DOWNLOADS });
 console.log(reportText(report));

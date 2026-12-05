@@ -7,7 +7,8 @@ import { checkedFiles, type Source } from "./checked-files.ts";
 import { builtInEntries, processorVersion } from "./built-ins.ts";
 import { makeEntry, type Entry } from "./entry.ts";
 import type { Listing } from "./listing.ts";
-import { namesList, packsList } from "./lists.ts";
+import { countDownloads } from "./downloads.ts";
+import { lastDownloads, namesList, packsList, type DownloadCounts } from "./lists.ts";
 import { publishedVersions } from "./npm-versions.ts";
 
 /** What a run did, for the workflow's summary. */
@@ -20,6 +21,8 @@ export interface Report {
   notes: { version: string; note: string }[];
   /** The versions it marked withdrawn, and why. */
   withdrawn: { version: string; reason: string }[];
+  /** The packs whose downloads it couldn't count, and why: their last count is kept. */
+  uncounted: { pack: string; reason: string }[];
 }
 
 /** Every entry under `root`, by `name@version`. */
@@ -59,7 +62,7 @@ const json = (value: unknown): string => `${JSON.stringify(value, null, 2)}\n`;
  * and `names.json` again. Runs no pack code.
  */
 export async function buildIndex(root: string, listing: Listing, source: Source): Promise<Report> {
-  const report: Report = { built: [], failed: [], notes: [], withdrawn: [] };
+  const report: Report = { built: [], failed: [], notes: [], withdrawn: [], uncounted: [] };
   const entries = readEntries(root);
   const withdraw = (entry: Entry, reason: string) => {
     if (entry.withdrawn || entry.builtIn) return;
@@ -122,9 +125,26 @@ export async function buildIndex(root: string, listing: Listing, source: Source)
   }
 
   const all = [...entries.values()];
-  write(root, "packs.json", json(packsList(all, source.now)));
+  const last = lastDownloads(readText(root, "packs.json"));
+  let downloads: DownloadCounts = last;
+  if (source.downloadsApi !== undefined) {
+    const counted = await countDownloads(packsList(all, source.now).packs.filter((pack) => pack.builtIn !== true).map((pack) => pack.name), last, source.downloadsApi, source.fetch, source.now);
+    report.uncounted.push(...counted.kept);
+    downloads = counted;
+  }
+  write(root, "packs.json", json(packsList(all, source.now, downloads)));
   write(root, "names.json", json(namesList(all)));
   return report;
+}
+
+/** The text at `path` under `root`, or none. */
+function readText(root: string, path: string): string | undefined {
+  try {
+    return readFileSync(join(root, path), "utf8");
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined;
+    throw error;
+  }
 }
 
 /** The report as Markdown, for the workflow's summary. */
@@ -137,5 +157,6 @@ export function reportText(report: Report): string {
     ...section("Couldn't build (tried again next run)", report.failed.map(({ version, reason }) => `${version}: ${reason}`)),
     ...section("Left out of an entry", report.notes.map(({ version, note }) => `${version}: ${note}`)),
     ...section("Withdrawn", report.withdrawn.map(({ version, reason }) => `${version}: ${reason}`)),
+    ...section("Downloads not counted (the last count kept)", report.uncounted.map(({ pack, reason }) => `${pack}: ${reason}`)),
   ].join("\n");
 }

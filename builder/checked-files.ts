@@ -28,6 +28,8 @@ export interface Source {
   processorVersion?: string;
   /** `false` to leave the built-ins out, for a test of listed packs alone. */
   builtIns?: false;
+  /** npm's downloads API (ending in `/`), whose counts `packs.json` gives; none counted without it. */
+  downloadsApi?: string;
 }
 
 /** The document that imports everything `name` exports at exactly `version`, so the resolver fetches that version. */

@@ -35,6 +35,21 @@ const freshRoot = () => mkdtempSync(join(tmpdir(), "index-"));
 const readJson = <T>(root: string, path: string): T => JSON.parse(readFileSync(join(root, path), "utf8")) as T;
 
 describe("buildIndex", () => {
+  it("counts each listed pack's downloads into packs.json, and says which it couldn't", async () => {
+    const root = freshRoot();
+    const withDownloads: typeof globalThis.fetch = (input, init) => {
+      const found = /\/downloads\/point\/(last-week|last-month)\/(.+)$/.exec(String(input));
+      if (!found) return globalThis.fetch(input, init);
+      return Promise.resolve(found[2] === "@kit/badge" ? Response.json({ downloads: found[1] === "last-week" ? 7 : 30 }) : new Response("", { status: 404 }));
+    };
+    const report = await buildIndex(root, LISTED, { ...source, fetch: withDownloads, downloadsApi: "https://downloads.test/" });
+    const list = readJson<{ downloadsCounted?: string; packs: { name: string; downloads?: unknown }[] }>(root, "packs.json");
+    assert.equal(list.downloadsCounted, NOW);
+    assert.deepEqual(list.packs.map(({ name, downloads }) => [name, downloads]), [["@kit/badge", { week: 7, month: 30 }], ["@kit/plain", undefined]]);
+    assert.deepEqual(report.uncounted, [{ pack: "@kit/plain", reason: "npm's downloads API answered 404" }]);
+    assert.match(reportText(report), /## Downloads not counted \(the last count kept\)\n\n- @kit\/plain: npm's downloads API answered 404/);
+  });
+
   it("writes an entry for each listed version, with its demo's files and picture, and the lists", async () => {
     const root = freshRoot();
     const report = await buildIndex(root, LISTED, source);
