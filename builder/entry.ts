@@ -45,10 +45,7 @@ export interface Entry {
   readme?: string;
   demo?: { path: string; files: string[] };
   preview?: string;
-  /**
-   * A picture of each component, by its name: a path in the pack, served as `preview` is. This index's own key, which
-   * the companion doesn't define (a client ignores it): the built-ins' for now.
-   */
+  /** A picture of each component, by its name: a path in the pack, served as `preview` is. */
   previews?: Record<string, string>;
   withdrawn?: { reason: string; at: string };
 }
@@ -81,6 +78,7 @@ interface CompmdObject {
   languages?: unknown;
   demo?: unknown;
   preview?: unknown;
+  previews?: unknown;
 }
 
 /** The `compmd` field as its object: its string form names the document alone. */
@@ -184,17 +182,30 @@ export function makeEntry(name: string, published: PublishedVersion, checked: Ch
     for (const path of demo.files) files[path] = text[path] ?? "";
     demoFailures = failures(process({ ...demoRequest, mode: "strict" }).diagnostics);
   }
-  let preview: string | undefined;
-  const previewPath = stringOr(compmd.preview) === undefined ? undefined : inPack(compmd.preview as string);
-  if (previewPath !== undefined) {
+  /** `path` as a picture the entry keeps, its file added to `files`; or `undefined`, with a note, when it breaks the rules. */
+  const keptPicture = (path: string, what: string): string | undefined => {
     // A file that reads as text is among the text files, and is no picture either.
-    const asText = text[previewPath];
-    const bytes = binary[previewPath] ?? (asText === undefined ? undefined : new TextEncoder().encode(asText));
+    const asText = text[path];
+    const bytes = binary[path] ?? (asText === undefined ? undefined : new TextEncoder().encode(asText));
     const problem = pictureProblem(bytes);
-    if (problem === undefined && bytes !== undefined) {
-      preview = previewPath;
-      files[previewPath] = bytes;
-    } else notes.push(`its picture, ${previewPath}, is left out: ${problem ?? ""}`);
+    if (problem !== undefined || bytes === undefined) {
+      notes.push(`${what}, ${path}, is left out: ${problem ?? ""}`);
+      return undefined;
+    }
+    files[path] = bytes;
+    return path;
+  };
+  const previewPath = stringOr(compmd.preview) === undefined ? undefined : inPack(compmd.preview as string);
+  const preview = previewPath === undefined ? undefined : keptPicture(previewPath, "its picture");
+  const previews: Record<string, string> = {};
+  const componentPictures = typeof compmd.previews === "object" && compmd.previews !== null ? Object.entries(compmd.previews) : [];
+  for (const [component, path] of componentPictures) {
+    if (!components.some(({ name: listed }) => listed === component)) notes.push(`the picture of ${component} is left out: the entry lists no such component`);
+    else if (stringOr(path) === undefined) notes.push(`the picture of ${component} is left out: it names no path`);
+    else {
+      const kept = keptPicture(inPack(path as string), `the picture of ${component}`);
+      if (kept !== undefined) previews[component] = kept;
+    }
   }
 
   const entry: Entry = {
@@ -217,6 +228,7 @@ export function makeEntry(name: string, published: PublishedVersion, checked: Ch
     ...optional("readme", text["README.md"]),
     ...optional("demo", demo),
     ...optional("preview", preview),
+    ...optional("previews", Object.keys(previews).length > 0 ? previews : undefined),
   };
   return { entry, files, notes, demoFailures };
 }
