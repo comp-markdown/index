@@ -7,7 +7,7 @@ import type { AddressInfo } from "node:net";
 import { gzipSync } from "node:zlib";
 
 /** A version as the registry serves it. */
-export interface Served {
+export interface ServedVersion {
   files: Record<string, string | Uint8Array>;
   /** Its deprecation message. */
   deprecated?: string;
@@ -18,7 +18,7 @@ export interface Served {
 }
 
 /** Packs by name, each version by its number. */
-export type Catalog = Record<string, Record<string, Served>>;
+export type Catalog = Record<string, Record<string, ServedVersion>>;
 
 export interface TestRegistry {
   url: string;

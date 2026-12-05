@@ -1,6 +1,6 @@
 // The packs the builder's tests serve (`test-registry.ts`): a pack each way an entry can be made or refused.
 
-import type { Served } from "./test-registry.ts";
+import type { ServedVersion } from "./test-registry.ts";
 
 /** When the tests' builds run. */
 export const NOW = "2026-12-02T09:00:00.000Z";
@@ -19,7 +19,7 @@ export interface BadgeChanges {
  * A pack of one `compmd` definition, `badge` (`@kit/badge` unless `manifest` names another), with a demo whose example
  * reads `data/stops.csv`.
  */
-export function badge(version: string, changes: BadgeChanges = {}): Served {
+export function badge(version: string, changes: BadgeChanges = {}): ServedVersion {
   const manifest = {
     name: "@kit/badge",
     version,
@@ -84,7 +84,7 @@ export function badge(version: string, changes: BadgeChanges = {}): Served {
  * A pack whose `compmd` field is its string form, naming the document alone, which exports its own `plain` and a
  * built module's `dial`, imported from its file with a signature fence.
  */
-export const plain: Served = {
+export const plain: ServedVersion = {
   files: {
     "package.json": JSON.stringify({ name: "@kit/plain", version: "1.0.0", compmd: "./plain.comp.md" }),
     "plain.comp.md": [
@@ -117,7 +117,7 @@ export const plain: Served = {
 };
 
 /** A pack whose document uses a component nothing gives: F002. */
-export const unprocessable: Served = {
+export const unprocessable: ServedVersion = {
   files: {
     "package.json": JSON.stringify({ name: "@kit/bad", version: "1.0.0", compmd: { document: "./index.comp.md" } }),
     "index.comp.md": '---\nmd:\n  export:\n    pack: "@kit/bad"\n    version: "1.0.0"\n    names: [bad]\n---\n\n```compmd component=bad\n---\n:: nothing-gives-this\n```\n',
