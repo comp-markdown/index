@@ -12,14 +12,8 @@ export interface EntryComponent {
   name: string;
   kind: "compmd" | "code" | "host";
   language?: string;
+  /** As the parse tree writes it, with its `parent`, `category` and `keywords` when it gives them (spec §7.3). */
   signature?: Signature;
-  /**
-   * This index's own keys, which the companion doesn't define (a client ignores them), the built-ins' for now: its
-   * category, when it differs from its pack's; the component it is meaningful only inside; words a search finds it by.
-   */
-  category?: string;
-  parent?: string;
-  keywords?: string[];
 }
 
 /** An entry, as `packs/<scope>/<name>/<version>.json` holds it. */

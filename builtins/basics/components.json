@@ -1,6 +1,0 @@
-{
-  "tabs": { "category": "layout", "keywords": ["tab", "panels", "switch", "code group", "install", "design"] },
-  "tab": { "category": "layout", "parent": "tabs" },
-  "foldable": { "category": "layout", "keywords": ["collapse", "expand", "details", "accordion", "faq", "design"] },
-  "steps": { "category": "layout", "keywords": ["numbered", "how to", "tutorial", "guide", "list", "design"] }
-}
