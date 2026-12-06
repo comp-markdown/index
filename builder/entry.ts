@@ -83,7 +83,7 @@ const inPack = (path: string): string => path.replace(/^\.\//, "");
 
 const stringOr = (value: unknown): string | undefined => (typeof value === "string" && value !== "" ? value : undefined);
 /** `value` when it is a category (the companion, section 2): lowercase words joined by `-`, at most 32 characters. */
-const categoryOr = (value: unknown): string | undefined => (typeof value === "string" && value.length <= 32 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(value) ? value : undefined);
+export const categoryOr = (value: unknown): string | undefined => (typeof value === "string" && value.length <= 32 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(value) ? value : undefined);
 const stringsOr = (value: unknown): string[] | undefined => (Array.isArray(value) && value.every((item) => typeof item === "string") ? value : undefined);
 
 /** A `repository` field as a URL: `git+https://github.com/kit/charts.git` is `https://github.com/kit/charts`. */

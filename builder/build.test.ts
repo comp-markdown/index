@@ -85,8 +85,8 @@ describe("buildIndex", () => {
       format: 1,
       generated: NOW,
       packs: [
-        { name: "@kit/badge", category: "text", summary: "A small label.", components: ["badge"], versions: ["1.1.0", "1.0.0"] },
-        { name: "@kit/plain", components: ["plain", "dial"], versions: ["1.0.0"] },
+        { name: "@kit/badge", category: "text", summary: "A small label.", components: ["badge"], componentSummaries: [{ name: "badge", summary: "A small label." }], versions: ["1.1.0", "1.0.0"] },
+        { name: "@kit/plain", components: ["plain", "dial"], componentSummaries: [{ name: "plain" }, { name: "dial", summary: "A dial." }], versions: ["1.0.0"] },
       ],
     });
     assert.deepEqual(readJson(root, "names.json"), { format: 1, names: { badge: ["@kit/badge"], dial: ["@kit/plain"], plain: ["@kit/plain"] } });

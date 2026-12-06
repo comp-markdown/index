@@ -1,8 +1,20 @@
 // `packs.json` and `names.json` (the registry companion, section 6.3), made from every entry: what a client reads first.
 
 import type { Downloads } from "./downloads.ts";
-import type { Entry } from "./entry.ts";
+import { categoryOr, type Entry, type EntryComponent } from "./entry.ts";
 import { compareVersions } from "./semver.ts";
+
+/** A component as a list of components shows it, from `packs.json` alone (the companion, section 6.3). */
+export interface ComponentSummary {
+  name: string;
+  summary?: string;
+  /** Its own picture, a path under the root. */
+  preview?: string;
+  category?: string;
+  /** The components meaningful only inside it (`tab` in `tabs`), which have no summary of their own. */
+  parts?: string[];
+  keywords?: string[];
+}
 
 /** A pack as `packs.json` lists it. */
 export interface ListedPack {
@@ -11,6 +23,7 @@ export interface ListedPack {
   category?: string;
   summary?: string;
   components: string[];
+  componentSummaries: ComponentSummary[];
   preview?: string;
   versions: string[];
   /** This index's own key: its npm downloads, when counted. */
@@ -45,6 +58,50 @@ const byBuiltInThenName = (a: { name: string; builtIn?: boolean }, b: { name: st
 /** A description's first line, which a list shows. */
 const summaryOf = (description: string | undefined): string | undefined => description?.split("\n")[0]?.trim() || undefined;
 
+/** How tools list a component (spec §7.3). */
+interface Listing {
+  parent?: string;
+  category?: string;
+  keywords?: string[];
+}
+
+/**
+ * How `component`'s signature lists it; else what the component itself says, as the entries this index wrote for the
+ * built-ins before signatures gave it do (entries never change).
+ */
+function listingOf(component: EntryComponent): { [Key in keyof Listing]-?: Listing[Key] | undefined } {
+  const own = component as EntryComponent & Listing;
+  const signature = (component.signature ?? {}) as Listing;
+  return { parent: signature.parent ?? own.parent, category: signature.category ?? own.category, keywords: signature.keywords ?? own.keywords };
+}
+
+/** The packs' own keywords that say nothing of a component. */
+const EVERY_PACK = new Set(["compmd", "compmd-pack"]);
+
+/** `entry`'s components as a list of components shows them: each with no parent, its parts named on it. */
+function componentSummaries(entry: Entry): ComponentSummary[] {
+  const under = (path: string) => `packs/${entry.name}/${entry.version}/${path}`;
+  const packKeywords = (entry.keywords ?? []).filter((keyword) => !EVERY_PACK.has(keyword));
+  return entry.components
+    .filter((component) => listingOf(component).parent === undefined)
+    .map((component) => {
+      const listing = listingOf(component);
+      const summary = summaryOf(component.signature?.doc);
+      const preview = entry.previews?.[component.name];
+      const category = categoryOr(listing.category);
+      const parts = entry.components.filter((part) => listingOf(part).parent === component.name).map((part) => part.name);
+      const keywords = [...new Set([...(listing.keywords ?? []), ...packKeywords])];
+      return {
+        name: component.name,
+        ...(summary === undefined ? {} : { summary }),
+        ...(preview === undefined ? {} : { preview: under(preview) }),
+        ...(category === undefined ? {} : { category }),
+        ...(parts.length === 0 ? {} : { parts }),
+        ...(keywords.length === 0 ? {} : { keywords }),
+      };
+    });
+}
+
 /** Each pack's entries that aren't withdrawn, newest first; a pack with none is left out. */
 function current(entries: readonly Entry[]): Entry[][] {
   const byPack = new Map<string, Entry[]>();
@@ -64,6 +121,7 @@ export function packsList(entries: readonly Entry[], generated: string, download
       ...(newest.category === undefined ? {} : { category: newest.category }),
       ...(summary === undefined ? {} : { summary }),
       components: newest.components.map(({ name }) => name),
+      componentSummaries: componentSummaries(newest),
       ...(newest.preview === undefined ? {} : { preview: `packs/${newest.name}/${newest.version}/${newest.preview}` }),
       versions: versions.map(({ version }) => version),
       ...(counted === undefined ? {} : { downloads: counted }),
