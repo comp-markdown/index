@@ -1,6 +1,7 @@
 {
   "format": 1,
-  "generated": "2026-12-06T17:50:09.583Z",
+  "generated": "2026-12-06T22:25:00.083Z",
+  "downloadsCounted": "2026-12-06T22:25:00.083Z",
   "packs": [
     {
       "name": "@compmd/basics",
@@ -11,6 +12,28 @@
         "steps",
         "tab",
         "tabs"
+      ],
+      "componentSummaries": [
+        {
+          "name": "foldable",
+          "summary": "A section the reader folds and unfolds, its content under its summary.",
+          "preview": "packs/@compmd/basics/0.15.0/previews/foldable.png"
+        },
+        {
+          "name": "steps",
+          "summary": "Numbered steps, for a how-to. An ordered list in it is drawn as steps, each item a number on the line that joins them; its fallback is the list itself.",
+          "preview": "packs/@compmd/basics/0.15.0/previews/steps.png"
+        },
+        {
+          "name": "tab",
+          "summary": "One tab of `tabs`, labelled `label`; on its own, its content.",
+          "preview": "packs/@compmd/basics/0.15.0/previews/tab.png"
+        },
+        {
+          "name": "tabs",
+          "summary": "Tabs, one shown at a time, the reader choosing which by its label. Each `tab` in it is one; a code group is tabs that each hold a code block.",
+          "preview": "packs/@compmd/basics/0.15.0/previews/tabs.png"
+        }
       ],
       "preview": "packs/@compmd/basics/0.15.0/preview.png",
       "versions": [
@@ -35,6 +58,68 @@
         "toggle-input",
         "value"
       ],
+      "componentSummaries": [
+        {
+          "name": "box",
+          "summary": "A box around blocks, laid out by `display`: one after another (`block`), in a row or a column (`flex`), or on a",
+          "preview": "packs/@compmd/core/0.15.0/previews/box.png"
+        },
+        {
+          "name": "date-input",
+          "summary": "A date the reader picks, for the input it is bound to: a field on an interactive page, the value as text",
+          "preview": "packs/@compmd/core/0.15.0/previews/date-input.png"
+        },
+        {
+          "name": "each",
+          "summary": "Repeats its blocks once for each item of `in`, which they read by its `as` name, with `md.loop` (`index`,",
+          "preview": "packs/@compmd/core/0.15.0/previews/each.png"
+        },
+        {
+          "name": "grid",
+          "summary": "Blocks on a grid: as many to a row as fit, each column at least `min` wide, or on the columns and areas you give.",
+          "preview": "packs/@compmd/core/0.15.0/previews/grid.png"
+        },
+        {
+          "name": "if",
+          "summary": "Shows its blocks when `when` is true, and its `else` slot when it is false. When only a value differs, an",
+          "preview": "packs/@compmd/core/0.15.0/previews/if.png"
+        },
+        {
+          "name": "number-input",
+          "summary": "A number the reader sets, for the input it is bound to: a field on an interactive page, the value as text",
+          "preview": "packs/@compmd/core/0.15.0/previews/number-input.png"
+        },
+        {
+          "name": "row",
+          "summary": "Blocks side by side, wrapping onto a new line when there isn't room.",
+          "preview": "packs/@compmd/core/0.15.0/previews/row.png"
+        },
+        {
+          "name": "select-input",
+          "summary": "One of an enum's members, which the reader picks, for the input it is bound to: a list of choices on an",
+          "preview": "packs/@compmd/core/0.15.0/previews/select-input.png"
+        },
+        {
+          "name": "stack",
+          "summary": "Blocks top to bottom, with a space between them.",
+          "preview": "packs/@compmd/core/0.15.0/previews/stack.png"
+        },
+        {
+          "name": "text-input",
+          "summary": "Text the reader writes, for the input it is bound to: a field on an interactive page, the value as text",
+          "preview": "packs/@compmd/core/0.15.0/previews/text-input.png"
+        },
+        {
+          "name": "toggle-input",
+          "summary": "Yes or no, which the reader switches, for the input it is bound to: a switch on an interactive page, the value",
+          "preview": "packs/@compmd/core/0.15.0/previews/toggle-input.png"
+        },
+        {
+          "name": "value",
+          "summary": "Computed text in prose: what an expression gives, where `{{…}}` takes only paths. The text in `[…]` is what a",
+          "preview": "packs/@compmd/core/0.15.0/previews/value.png"
+        }
+      ],
       "preview": "packs/@compmd/core/0.15.0/preview.png",
       "versions": [
         "0.15.0"
@@ -47,12 +132,25 @@
       "components": [
         "badge"
       ],
+      "componentSummaries": [
+        {
+          "name": "badge",
+          "summary": "A word or two in a sentence, in a small tinted box: \"new\", \"beta\", a version, a status. Its text is the text",
+          "keywords": [
+            "badge"
+          ]
+        }
+      ],
       "preview": "packs/@comp-markdown/badge/0.3.0/preview.png",
       "versions": [
         "0.3.0",
         "0.2.0",
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 488,
+        "month": 952
+      }
     },
     {
       "name": "@comp-markdown/calendar",
@@ -61,10 +159,24 @@
       "components": [
         "calendar"
       ],
+      "componentSummaries": [
+        {
+          "name": "calendar",
+          "summary": "A month, or several, with the days of events marked and the events listed by date, from data rows. A container: its",
+          "keywords": [
+            "calendar",
+            "events"
+          ]
+        }
+      ],
       "preview": "packs/@comp-markdown/calendar/0.1.0/preview.png",
       "versions": [
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 562,
+        "month": 562
+      }
     },
     {
       "name": "@comp-markdown/card",
@@ -73,12 +185,25 @@
       "components": [
         "card"
       ],
+      "componentSummaries": [
+        {
+          "name": "card",
+          "summary": "A box with an image on top, then what you write in it, then a footer: a post's teaser, a recipe, a place to",
+          "keywords": [
+            "card"
+          ]
+        }
+      ],
       "preview": "packs/@comp-markdown/card/0.3.0/preview.png",
       "versions": [
         "0.3.0",
         "0.2.0",
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 874,
+        "month": 1352
+      }
     },
     {
       "name": "@comp-markdown/chart",
@@ -87,13 +212,27 @@
       "components": [
         "chart"
       ],
+      "componentSummaries": [
+        {
+          "name": "chart",
+          "summary": "A chart of data rows, drawn as SVG: `bar`, `line`, `area`, `scatter`, `histogram`, `heatmap`, `box`, `pie` or",
+          "keywords": [
+            "chart",
+            "observable-plot"
+          ]
+        }
+      ],
       "preview": "packs/@comp-markdown/chart/0.2.0/preview.png",
       "versions": [
         "0.2.0",
         "0.1.2",
         "0.1.1",
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 1123,
+        "month": 1123
+      }
     },
     {
       "name": "@comp-markdown/columns",
@@ -102,12 +241,26 @@
       "components": [
         "columns"
       ],
+      "componentSummaries": [
+        {
+          "name": "columns",
+          "summary": "Two or three columns side by side: a recipe's ingredients beside its method, a newsletter's two stories. They",
+          "keywords": [
+            "columns",
+            "layout"
+          ]
+        }
+      ],
       "preview": "packs/@comp-markdown/columns/0.3.0/preview.png",
       "versions": [
         "0.3.0",
         "0.2.0",
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 799,
+        "month": 1272
+      }
     },
     {
       "name": "@comp-markdown/data-table",
@@ -116,10 +269,25 @@
       "components": [
         "data-table"
       ],
+      "componentSummaries": [
+        {
+          "name": "data-table",
+          "summary": "Data rows as a table the reader sorts, by a column's header, and searches. A container: its body is the table as",
+          "keywords": [
+            "table",
+            "data-table",
+            "gridjs"
+          ]
+        }
+      ],
       "preview": "packs/@comp-markdown/data-table/0.1.0/preview.png",
       "versions": [
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 585,
+        "month": 585
+      }
     },
     {
       "name": "@comp-markdown/figure",
@@ -128,12 +296,26 @@
       "components": [
         "figure"
       ],
+      "componentSummaries": [
+        {
+          "name": "figure",
+          "summary": "An image with its caption under it: a post's photo, a newsletter's chart, a recipe's dish. The caption is the",
+          "keywords": [
+            "figure",
+            "caption"
+          ]
+        }
+      ],
       "preview": "packs/@comp-markdown/figure/0.3.0/preview.png",
       "versions": [
         "0.3.0",
         "0.2.0",
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 486,
+        "month": 955
+      }
     },
     {
       "name": "@comp-markdown/gallery",
@@ -142,12 +324,25 @@
       "components": [
         "gallery"
       ],
+      "componentSummaries": [
+        {
+          "name": "gallery",
+          "summary": "A grid of cards, one for each item of a list: a post's photos, a trip's stops, a shop's products. Each card has",
+          "keywords": [
+            "gallery"
+          ]
+        }
+      ],
       "preview": "packs/@comp-markdown/gallery/0.4.0/preview.png",
       "versions": [
         "0.4.0",
         "0.3.0",
         "0.2.0"
-      ]
+      ],
+      "downloads": {
+        "week": 487,
+        "month": 956
+      }
     },
     {
       "name": "@comp-markdown/link-card",
@@ -156,12 +351,26 @@
       "components": [
         "link-card"
       ],
+      "componentSummaries": [
+        {
+          "name": "link-card",
+          "summary": "A card that is a link: a title, a line about where it goes, and a click anywhere on it follows the link. For a",
+          "keywords": [
+            "card",
+            "link"
+          ]
+        }
+      ],
       "preview": "packs/@comp-markdown/link-card/0.3.0/preview.png",
       "versions": [
         "0.3.0",
         "0.2.0",
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 494,
+        "month": 947
+      }
     },
     {
       "name": "@comp-markdown/mermaid",
@@ -169,6 +378,16 @@
       "summary": "A CompMD pack that draws Mermaid diagrams, ```mermaid blocks and diagrams computed from data, with Mermaid 12.2.0 bundled in, in the host's strict sandbox.",
       "components": [
         "mermaid"
+      ],
+      "componentSummaries": [
+        {
+          "name": "mermaid",
+          "summary": "Draws every ` ```mermaid ` or ` ```mmd ` block of the document with Mermaid; a reader without it sees the code.",
+          "keywords": [
+            "mermaid",
+            "diagrams"
+          ]
+        }
       ],
       "preview": "packs/@comp-markdown/mermaid/0.4.0/preview.png",
       "versions": [
@@ -179,7 +398,11 @@
         "0.1.2",
         "0.1.1",
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 1347,
+        "month": 3529
+      }
     },
     {
       "name": "@comp-markdown/rating",
@@ -188,12 +411,26 @@
       "components": [
         "rating"
       ],
+      "componentSummaries": [
+        {
+          "name": "rating",
+          "summary": "A rating as stars, half stars included: a review's score, a recipe's difficulty. It shows a value; it isn't an",
+          "keywords": [
+            "rating",
+            "stars"
+          ]
+        }
+      ],
       "preview": "packs/@comp-markdown/rating/0.3.0/preview.png",
       "versions": [
         "0.3.0",
         "0.2.0",
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 478,
+        "month": 958
+      }
     },
     {
       "name": "@comp-markdown/sticky-note",
@@ -202,12 +439,26 @@
       "components": [
         "sticky-note"
       ],
+      "componentSummaries": [
+        {
+          "name": "sticky-note",
+          "summary": "A note pinned on the page: a yellow box with a red pin, tilted a little, with its corner turned up, for a",
+          "keywords": [
+            "note",
+            "sticky-note"
+          ]
+        }
+      ],
       "preview": "packs/@comp-markdown/sticky-note/0.4.0/preview.png",
       "versions": [
         "0.4.0",
         "0.3.0",
         "0.2.0"
-      ]
+      ],
+      "downloads": {
+        "week": 488,
+        "month": 974
+      }
     },
     {
       "name": "@comp-markdown/timeline",
@@ -217,12 +468,32 @@
         "event",
         "timeline"
       ],
+      "componentSummaries": [
+        {
+          "name": "event",
+          "summary": "One date on a `timeline`: a dot on the line, its date small and muted, a title, and what you write in it.",
+          "keywords": [
+            "timeline"
+          ]
+        },
+        {
+          "name": "timeline",
+          "summary": "Dates and what happened, along a line: a harbour's history in a post, a project's milestones, a trip day by",
+          "keywords": [
+            "timeline"
+          ]
+        }
+      ],
       "preview": "packs/@comp-markdown/timeline/0.3.0/preview.png",
       "versions": [
         "0.3.0",
         "0.2.0",
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 473,
+        "month": 931
+      }
     },
     {
       "name": "@comp-markdown/weather",
@@ -231,10 +502,24 @@
       "components": [
         "weather"
       ],
+      "componentSummaries": [
+        {
+          "name": "weather",
+          "summary": "The weather in one of four views (`view`): now, small; today, large, with its details; a day a column; an hour a",
+          "keywords": [
+            "weather",
+            "forecast"
+          ]
+        }
+      ],
       "preview": "packs/@comp-markdown/weather/0.1.0/preview.png",
       "versions": [
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 600,
+        "month": 600
+      }
     },
     {
       "name": "@comp-markdown/wireframe",
@@ -243,6 +528,16 @@
       "components": [
         "wireframe"
       ],
+      "componentSummaries": [
+        {
+          "name": "wireframe",
+          "summary": "Draws every ` ```wireframe ` block of the document: a screen written as an indented outline, one part per",
+          "keywords": [
+            "wireframe",
+            "mockup"
+          ]
+        }
+      ],
       "preview": "packs/@comp-markdown/wireframe/0.4.0/preview.png",
       "versions": [
         "0.4.0",
@@ -250,7 +545,11 @@
         "0.2.0",
         "0.1.1",
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 960,
+        "month": 1714
+      }
     },
     {
       "name": "@comp-markdown/word-cloud",
@@ -259,10 +558,24 @@
       "components": [
         "word-cloud"
       ],
+      "componentSummaries": [
+        {
+          "name": "word-cloud",
+          "summary": "Words sized by their weight, from data rows, laid out by d3-cloud and drawn as SVG. Its label names the drawing and",
+          "keywords": [
+            "word-cloud",
+            "d3-cloud"
+          ]
+        }
+      ],
       "preview": "packs/@comp-markdown/word-cloud/0.1.0/preview.png",
       "versions": [
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 611,
+        "month": 611
+      }
     }
   ]
 }
