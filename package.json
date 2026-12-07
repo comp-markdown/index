@@ -12,8 +12,8 @@
     "lint": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@compmd/processor": "^0.15.0",
-    "@compmd/registry": "^0.15.0",
+    "@compmd/processor": "^0.17.0",
+    "@compmd/registry": "^0.17.0",
     "spdx-expression-parse": "^4.0.0"
   },
   "devDependencies": {

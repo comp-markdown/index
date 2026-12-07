@@ -16,6 +16,13 @@ export interface ComponentSummary {
   keywords?: string[];
 }
 
+/** A function as `packs.json` summarises it (the companion, section 6.3). */
+export interface FunctionSummary {
+  name: string;
+  /** The first line of its `doc`. */
+  summary?: string;
+}
+
 /** A pack as `packs.json` lists it. */
 export interface ListedPack {
   name: string;
@@ -24,6 +31,9 @@ export interface ListedPack {
   summary?: string;
   components: string[];
   componentSummaries: ComponentSummary[];
+  /** Its newest version's function names; absent when it exports none. */
+  functions?: string[];
+  functionSummaries?: FunctionSummary[];
   preview?: string;
   versions: string[];
   /** This index's own key: its npm downloads, when counted. */
@@ -102,6 +112,19 @@ function componentSummaries(entry: Entry): ComponentSummary[] {
     });
 }
 
+/** `entry`'s function names and their summaries, as `packs.json` lists them; nothing when it exports none. */
+function functionsListed(entry: Entry): Pick<ListedPack, "functions" | "functionSummaries"> {
+  const functions = entry.functions ?? [];
+  if (functions.length === 0) return {};
+  return {
+    functions: functions.map(({ name }) => name),
+    functionSummaries: functions.map(({ name, signature }) => {
+      const summary = summaryOf(signature.doc ?? undefined);
+      return summary === undefined ? { name } : { name, summary };
+    }),
+  };
+}
+
 /** Each pack's entries that aren't withdrawn, newest first; a pack with none is left out. */
 function current(entries: readonly Entry[]): Entry[][] {
   const byPack = new Map<string, Entry[]>();
@@ -122,6 +145,7 @@ export function packsList(entries: readonly Entry[], generated: string, download
       ...(summary === undefined ? {} : { summary }),
       components: newest.components.map(({ name }) => name),
       componentSummaries: componentSummaries(newest),
+      ...functionsListed(newest),
       ...(newest.preview === undefined ? {} : { preview: `packs/${newest.name}/${newest.version}/${newest.preview}` }),
       versions: versions.map(({ version }) => version),
       ...(counted === undefined ? {} : { downloads: counted }),

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { Entry, EntryComponent } from "./entry.ts";
+import type { Entry, EntryComponent, EntryFunction } from "./entry.ts";
 import { packsList } from "./lists.ts";
 
 const NOW = "2026-12-06T00:00:00.000Z";
@@ -34,5 +34,25 @@ describe("packsList's componentSummaries", () => {
       { ...component("tab"), parent: "tabs" } as EntryComponent,
     ]);
     assert.deepEqual(packsList([old], NOW).packs[0]?.componentSummaries, [{ name: "tabs", category: "layout", parts: ["tab"], keywords: ["panels"] }]);
+  });
+});
+
+const fn = (name: string, doc: string | null = null): EntryFunction => ({ name, signature: { params: [], returns: "string", doc } });
+
+describe("packsList's functions", () => {
+  it("gives the newest version's function names, and each with its doc's first line", () => {
+    const newest = entry("1.1.0", [component("tabs")], { functions: [fn("label", "The tab's label.\nMore."), fn("count")] });
+    const older = entry("1.0.0", [component("tabs")], { functions: [fn("old")] });
+    const [listed] = packsList([older, newest], NOW).packs;
+    assert.deepEqual(listed?.functions, ["label", "count"]);
+    assert.deepEqual(listed?.functionSummaries, [{ name: "label", summary: "The tab's label." }, { name: "count" }]);
+  });
+
+  it("gives neither key for a pack whose newest version exports none", () => {
+    const newest = entry("1.1.0", [component("tabs")]);
+    const older = entry("1.0.0", [component("tabs")], { functions: [fn("old")] });
+    const [listed] = packsList([older, newest], NOW).packs;
+    assert.equal(listed !== undefined && "functions" in listed, false);
+    assert.equal(listed !== undefined && "functionSummaries" in listed, false);
   });
 });

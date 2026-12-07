@@ -22,6 +22,52 @@ function checked(previews: unknown, files: Record<string, string | Uint8Array> =
 
 const VERSION = { version: "1.0.0", tarball: "" };
 
+/** `badge` 1.0.0's checked files, its document `document`. */
+function withDocument(document: string): CheckedFiles {
+  const files = checked(undefined);
+  files.text["index.comp.md"] = document;
+  return files;
+}
+
+/** A function fence for `name`, which returns its `text` param as it is; with `doc` when given. */
+const functionFence = (name: string, body: string, doc?: string): string[] => [
+  `\`\`\`compmd function=${name}`,
+  ...(doc === undefined ? [] : ["doc: |-", ...doc.split("\n").map((line) => `  ${line}`)]),
+  "params:",
+  "  text: string",
+  "returns: string",
+  "---",
+  body,
+  "```",
+];
+
+/** `badge`'s document with three functions, `whisper`, `shout` and `mumble`, exporting `functions`, with `more` in `md`. */
+function functionsDocument(functions: string, more: string[] = []): string {
+  return [
+    "---",
+    "md:",
+    ...more,
+    "  export:",
+    '    pack: "@kit/badge"',
+    '    version: "1.0.0"',
+    "    names: [badge]",
+    `    functions: ${functions}`,
+    "---",
+    "",
+    "```compmd component=badge",
+    "---",
+    "**{{md.fallback}}**",
+    "```",
+    "",
+    ...functionFence("whisper", "text", "Says it quietly.\nIn lower case."),
+    "",
+    ...functionFence("shout", 'text + "!"'),
+    "",
+    ...functionFence("mumble", "text"),
+    "",
+  ].join("\n");
+}
+
 describe("makeEntry", () => {
   it("keeps each component's picture, and serves it", () => {
     const made = makeEntry("@kit/badge", VERSION, checked({ badge: "./previews/badge.png" }, { "previews/badge.png": PNG }), NOW);
@@ -42,6 +88,28 @@ describe("makeEntry", () => {
 
   it("leaves out a picture that names no path", () => {
     assert.deepEqual(makeEntry("@kit/badge", VERSION, checked({ badge: 3 }), NOW).notes, ["the picture of badge is left out: it names no path"]);
+  });
+
+  it("gives the functions the document exports, in its order, each with its header", () => {
+    const entry = makeEntry("@kit/badge", VERSION, withDocument(functionsDocument("[shout, whisper]")), NOW).entry;
+    assert.deepEqual(entry.functions, [
+      { name: "whisper", signature: { params: [{ name: "text", type: "string", optional: false, default: null, doc: null }], returns: "string", doc: "Says it quietly.\nIn lower case." } },
+      { name: "shout", signature: { params: [{ name: "text", type: "string", optional: false, default: null, doc: null }], returns: "string", doc: null } },
+    ]);
+  });
+
+  it("gives every function the document defines for `*`, and none it imports", () => {
+    const files = withDocument(functionsDocument('"*"', ["  import:", "    - from: ./more.comp.md", "      functions: [echo]"]));
+    files.text["more.comp.md"] = ["---", "md:", "  export:", "    functions: [echo]", "---", "", ...functionFence("echo", "text"), ""].join("\n");
+    assert.deepEqual(
+      makeEntry("@kit/badge", VERSION, files, NOW).entry.functions?.map(({ name }) => name),
+      ["whisper", "shout", "mumble"],
+    );
+  });
+
+  it("gives no functions when the document exports none", () => {
+    assert.equal(makeEntry("@kit/badge", VERSION, checked(undefined), NOW).entry.functions, undefined);
+    assert.equal(makeEntry("@kit/badge", VERSION, withDocument(functionsDocument("[]")), NOW).entry.functions, undefined);
   });
 
   it("gives the pack's category when it is a label, any label, and none otherwise", () => {

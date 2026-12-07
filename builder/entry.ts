@@ -2,7 +2,7 @@
 // decision 9), made from its checked files. Its document is processed as a processor validates it, which runs no
 // component (decision 5).
 
-import { componentsOf, process, type ListedComponent, type PackRelease, type ParseRoot, type Request, type Signature } from "@compmd/processor";
+import { componentsOf, process, type FunctionDefinition, type FunctionHeader, type ListedComponent, type PackRelease, type ParseRoot, type Request, type Signature } from "@compmd/processor";
 import type { CheckedFiles } from "./checked-files.ts";
 import type { PublishedVersion } from "./npm-versions.ts";
 import { pictureProblem } from "./picture.ts";
@@ -14,6 +14,12 @@ export interface EntryComponent {
   language?: string;
   /** As the parse tree writes it, with its `parent`, `category` and `keywords` when it gives them (spec §7.3). */
   signature?: Signature;
+}
+
+/** A function an entry describes (spec §7.9): one its document defines and exports, its header as the parse tree writes it. */
+export interface EntryFunction {
+  name: string;
+  signature: FunctionHeader;
 }
 
 /** An entry, as `packs/<scope>/<name>/<version>.json` holds it. */
@@ -36,6 +42,8 @@ export interface Entry {
   peerDependencies?: Record<string, string>;
   components: EntryComponent[];
   fonts?: string[];
+  /** In its document's order; absent when it exports none. */
+  functions?: EntryFunction[];
   readme?: string;
   demo?: { path: string; files: string[] };
   preview?: string;
@@ -103,11 +111,37 @@ export function componentOf({ name, kind, signature }: ListedComponent): EntryCo
   return { name, kind: "code", language: kind, ...described };
 }
 
-/** What the document's frontmatter exports: its component names, or every one (`*`), and its fonts. */
-function exportsOf(parse: ParseRoot): { names: string[] | "*"; fonts: string[] } {
-  const frontmatter = parse.children.find((node) => node.type === "yaml" || node.type === "toml") as { parsed?: { md?: { export?: { names?: unknown; fonts?: unknown } } } } | undefined;
+/** A list of names an export gives, or every one (`*`). */
+type ExportedNames = string[] | "*";
+
+const namesOr = (value: unknown): ExportedNames => (value === "*" ? "*" : (stringsOr(value) ?? []));
+
+/** What the document's frontmatter exports: its component names, its fonts and its function names, each a list or `*`. */
+function exportsOf(parse: ParseRoot): { names: ExportedNames; fonts: string[]; functions: ExportedNames } {
+  const frontmatter = parse.children.find((node) => node.type === "yaml" || node.type === "toml") as
+    | { parsed?: { md?: { export?: { names?: unknown; fonts?: unknown; functions?: unknown } } } }
+    | undefined;
   const exported = frontmatter?.parsed?.md?.export;
-  return { names: exported?.names === "*" ? "*" : (stringsOr(exported?.names) ?? []), fonts: stringsOr(exported?.fonts) ?? [] };
+  return { names: namesOr(exported?.names), fonts: stringsOr(exported?.fonts) ?? [], functions: namesOr(exported?.functions) };
+}
+
+/** The function fences in `nodes`, at any depth, in document order. */
+function functionDefinitionsIn(nodes: readonly unknown[]): FunctionDefinition[] {
+  return nodes.flatMap((node) => {
+    const { type, children } = node as { type?: string; children?: unknown[] };
+    return type === "functionDefinition" ? [node as FunctionDefinition] : functionDefinitionsIn(children ?? []);
+  });
+}
+
+/**
+ * The functions `parse` defines that `exported` names, or every one (`*`), in its order: a document's own alone, as it
+ * never re-exports an imported function (spec §6.2).
+ */
+function exportedFunctions(parse: ParseRoot, exported: ExportedNames): EntryFunction[] {
+  const defined = functionDefinitionsIn(parse.children);
+  return defined
+    .filter(({ name }, index) => (exported === "*" || exported.includes(name)) && defined.findIndex((other) => other.name === name) === index)
+    .map(({ name, signature }) => ({ name, signature }));
 }
 
 /** The F diagnostics of `processed`, each as a line. */
@@ -165,6 +199,7 @@ export function makeEntry(name: string, published: PublishedVersion, checked: Ch
   const named = componentsOf(request).groups.flatMap((group) => (group.provided ? [] : group.components));
   const exportedOnes = named.filter((component, index) => (exported.names === "*" || exported.names.includes(component.name)) && named.findIndex(({ name }) => name === component.name) === index);
   const components = exportedOnes.map(componentOf);
+  const functions = exportedFunctions(processed.parse, exported.functions);
 
   const notes: string[] = [];
   const files: Record<string, string | Uint8Array> = {};
@@ -221,6 +256,7 @@ export function makeEntry(name: string, published: PublishedVersion, checked: Ch
     ...optional("peerDependencies", typeof manifest.peerDependencies === "object" && manifest.peerDependencies !== null ? (manifest.peerDependencies as Record<string, string>) : undefined),
     components,
     ...optional("fonts", exported.fonts.length > 0 ? exported.fonts : undefined),
+    ...optional("functions", functions.length > 0 ? functions : undefined),
     ...optional("readme", text["README.md"]),
     ...optional("demo", demo),
     ...optional("preview", preview),
