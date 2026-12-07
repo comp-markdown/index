@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "name": "@comp-markdown/music-abc",
+  "version": "0.1.0",
+  "integrity": "sha512-hE6Cx/f+vdPtmLX6OpxrLmZGLREMTCV7Wng92X29oZtJOb5qgIVBHg8grmGB1BrLJirjm9eK/bT85dnCK+j4cA==",
+  "published": "2026-12-07T17:21:30.784Z",
+  "unpackedSize": 1438692,
+  "description": "A CompMD pack that draws sheet music in ABC notation from ```music-abc blocks with abcjs, and plays it offline on a piano it ships, in the host's strict sandbox.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/comp-markdown/compmd",
+  "homepage": "https://compmd.dev/",
+  "keywords": [
+    "compmd",
+    "compmd-pack",
+    "music",
+    "abc",
+    "sheet-music"
+  ],
+  "category": "music",
+  "components": [
+    {
+      "name": "music-abc",
+      "kind": "code",
+      "language": "js",
+      "signature": {
+        "params": [
+          {
+            "name": "code",
+            "type": "string",
+            "optional": false,
+            "default": null,
+            "doc": null
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "renders": [
+          "music-abc"
+        ],
+        "doc": "Draws every ` ```music-abc ` block of the document, a tune in ABC notation, as sheet music, with a button that plays it offline; a reader without\nit sees the ABC. Written as a leaf, its `code` is a param, for a tune made from data.\n",
+        "examples": [
+          "```music-abc {alt=\"A scale of C major, up one octave\"}\nX:1\nT:C major\nM:4/4\nL:1/4\nK:C\nCDEF|GABc|\n```\n"
+        ],
+        "keywords": [
+          "sheet music",
+          "abc",
+          "notation",
+          "tune",
+          "score",
+          "play"
+        ]
+      }
+    }
+  ],
+  "readme": "# @comp-markdown/music-abc\n\nA [CompMD](https://compmd.dev/) pack that draws sheet music from [ABC notation](https://abcnotation.com/) in any document that imports it, with no support from the host, and plays it in the page: ` ```music-abc ` blocks, and tunes computed from the document's data. It bundles [abcjs](https://github.com/paulrosen/abcjs) 6.7.3 and a piano, as one module, which runs in the host's strict sandbox and fetches nothing.\n\n## Use it in a document\n\n````md\n---\nmd:\n  import:\n    - from: \"@comp-markdown/music-abc@0\"\n      names: [music-abc]\n---\n\n```music-abc {alt=\"A scale of C major, up one octave\"}\nX:1\nT:C major\nM:4/4\nL:1/4\nK:C\nCDEF|GABc|]\n```\n````\n\n- **A block** of ` ```music-abc ` is drawn as sheet music; its `alt` is the score's text alternative. A reader without the pack sees the ABC.\n- **A leaf** takes the tune as its `code` param, for a tune made from data or inputs: a code block is never interpolated.\n- **Its play button** plays the tune, its chords under it, on a piano: every part, whatever instrument the ABC asks for. Pressing it again stops it. The reader starts it: a browser lets audio start only from the reader's click.\n- **Colours and size** follow the page: notes and staves in the page's text colour, in light and dark, the score as wide as its box.\n- **On paper** the score prints and its play button doesn't.\n- **A block abcjs can't read** (it finds no tune, or warns about the ABC) shows its ABC, and the host reports abcjs's first warning as W118 (an editor shows it on the block); the score draws again once the ABC is fixed.\n\n## Playing offline\n\nabcjs's synthesizer fetches each note's sound from a sound font on the web, which a strict frame refuses. The pack ships the sound instead: FluidR3's acoustic grand piano, one note in three across the 88 keys (30 notes, 0.9 MB as base64), in its module. When the reader presses play, the frame decodes them with Web Audio, makes each note between by shifting its neighbour a semitone, and puts the whole keyboard in abcjs's note cache, so the synthesizer finds every note there. `node scripts/piano.ts` writes `src/piano.ts` from the sound font at a pinned commit, checked against its hash.\n\n## Size\n\n`dist/music-abc.js` is 1.42 MB minified (measured 2026-12-07): abcjs and the piano, in one file, so a host can load it by URL or as text. A host fetches it once per version, and only for documents that import it. `@compmd/registry`'s default size cap is 10 MB.\n\n## Licences\n\nThe pack is Apache 2.0. `dist/LICENSES.md` lists what its module bundles from npm: abcjs (MIT). The piano is from the FluidR3_GM SoundFont, under the Creative Commons Attribution 3.0 licence; `THIRD-PARTY-NOTICES.md` credits it and says where it comes from and what the pack changed.\n\n## Try it\n\nFrom the repository (`pnpm install` at its root first):\n\n```sh\npnpm --dir compmd-packs/music-abc dev     # the test page, demo.comp.md in host mode, each tune in a strict frame, with a light and dark switch\npnpm --dir compmd-packs/music-abc test    # the build, the component in happy-dom, and the test page in Chrome and WebKit\npnpm --dir compmd-packs/music-abc lint    # the type check\n```\n\nThe build, its checks and the test page are [`@compmd/pack`](https://github.com/comp-markdown/compmd/blob/main/npm-packages/pack/README.md)'s, as for any pack: the pack holds its component (`src/music-abc.ts`, on `draw`), the player (`src/player.ts`), the keyboard made from the sound font (`src/notes.ts`), its signature, `demo.comp.md` and its tests. Its browser test (`test/`) presses play in the strict sandbox's frames, in Chrome and WebKit.\n\n## Releases\n\nThe pack has its own version; a new abcjs is a new version of the pack. `cargo make release-packs` tags it `music-abc-v<version>` and publishes it from CI (`RELEASING.md`).\n\n- **0.1.0:** the first version.\n",
+  "demo": {
+    "path": "demo.comp.md",
+    "files": [
+      "demo.comp.md"
+    ]
+  }
+}

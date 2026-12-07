@@ -16,6 +16,12 @@
     "chart": [
       "@comp-markdown/chart"
     ],
+    "chord": [
+      "@comp-markdown/chord"
+    ],
+    "chord-sheet": [
+      "@comp-markdown/chord-sheet"
+    ],
     "columns": [
       "@comp-markdown/columns"
     ],
@@ -58,6 +64,9 @@
     "mermaid": [
       "@comp-markdown/mermaid"
     ],
+    "music-abc": [
+      "@comp-markdown/music-abc"
+    ],
     "number-input": [
       "@compmd/core"
     ],
@@ -65,6 +74,9 @@
       "@comp-markdown/qr-code"
     ],
     "qr-contact": [
+      "@comp-markdown/qr-code"
+    ],
+    "qr-email": [
       "@comp-markdown/qr-code"
     ],
     "qr-event": [

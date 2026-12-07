@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "generated": "2026-12-07T10:42:39.103Z",
-  "downloadsCounted": "2026-12-07T10:42:39.103Z",
+  "generated": "2026-12-07T17:24:36.060Z",
+  "downloadsCounted": "2026-12-07T17:24:36.060Z",
   "packs": [
     {
       "name": "@compmd/basics",
@@ -358,6 +358,61 @@
       }
     },
     {
+      "name": "@comp-markdown/chord",
+      "category": "music",
+      "summary": "A CompMD pack: chord, a guitar or ukulele chord diagram from a chord's name (Am7) or a fingering, drawn by svguitar from chords-db's voicings, transposable, in the host's strict sandbox.",
+      "components": [
+        "chord"
+      ],
+      "componentSummaries": [
+        {
+          "name": "chord",
+          "summary": "A guitar or ukulele chord diagram from a chord's name (`Am7`), with chords-db's voicings, or from a fingering in",
+          "keywords": [
+            "chord",
+            "guitar",
+            "ukulele",
+            "fingering",
+            "chord diagram",
+            "music"
+          ]
+        }
+      ],
+      "versions": [
+        "0.1.0"
+      ]
+    },
+    {
+      "name": "@comp-markdown/chord-sheet",
+      "category": "music",
+      "summary": "A CompMD pack that draws ```chordpro blocks, a song's lyrics in ChordPro, with its chords over the words, transposable, in the host's strict sandbox.",
+      "components": [
+        "chord-sheet"
+      ],
+      "componentSummaries": [
+        {
+          "name": "chord-sheet",
+          "summary": "Draws every ` ```chordpro ` block of the document, a song's lyrics in ChordPro, as a chord sheet: each chord over",
+          "keywords": [
+            "chords",
+            "lyrics",
+            "chordpro",
+            "song",
+            "chord sheet",
+            "lead sheet",
+            "guitar",
+            "transpose",
+            "capo",
+            "strumming",
+            "music"
+          ]
+        }
+      ],
+      "versions": [
+        "0.1.0"
+      ]
+    },
+    {
       "name": "@comp-markdown/columns",
       "category": "layout",
       "summary": "A CompMD pack: columns, two or three columns side by side, one of them wider by split, stacking on a phone. A compmd definition, with no code.",
@@ -403,8 +458,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/data-table/0.1.0/preview.png",
+      "preview": "packs/@comp-markdown/data-table/0.2.0/preview.png",
       "versions": [
+        "0.2.0",
         "0.1.0"
       ],
       "downloads": {
@@ -584,11 +640,39 @@
       }
     },
     {
+      "name": "@comp-markdown/music-abc",
+      "category": "music",
+      "summary": "A CompMD pack that draws sheet music in ABC notation from ```music-abc blocks with abcjs, and plays it offline on a piano it ships, in the host's strict sandbox.",
+      "components": [
+        "music-abc"
+      ],
+      "componentSummaries": [
+        {
+          "name": "music-abc",
+          "summary": "Draws every ` ```music-abc ` block of the document, a tune in ABC notation, as sheet music, with a button that plays it offline; a reader without",
+          "keywords": [
+            "sheet music",
+            "abc",
+            "notation",
+            "tune",
+            "score",
+            "play",
+            "music",
+            "sheet-music"
+          ]
+        }
+      ],
+      "versions": [
+        "0.1.0"
+      ]
+    },
+    {
       "name": "@comp-markdown/qr-code",
       "category": "media",
       "summary": "A CompMD pack: qr-code, a link on paper. A QR code of any text or address, drawn as SVG by qrcode, sharp in print, in the host's strict sandbox; its fallback is the link.",
       "components": [
         "qr-contact",
+        "qr-email",
         "qr-event",
         "qr-phone",
         "qr-place",
@@ -598,101 +682,52 @@
       ],
       "componentSummaries": [
         {
-          "name": "qr-contact",
-          "summary": "A QR code of a contact card (vCard 3.0), which a phone offers to save. Its fallback should give the name and a way to reach them.",
-          "keywords": [
-            "qr",
-            "contact",
-            "vcard",
-            "business card",
-            "phone",
-            "email",
-            "qr-code",
-            "qrcode",
-            "print"
-          ]
-        },
-        {
-          "name": "qr-event",
-          "summary": "A QR code of an event, which a phone offers to add to its calendar. Its fallback should give what, when and where.",
-          "keywords": [
-            "qr",
-            "event",
-            "calendar",
-            "ical",
-            "date",
-            "qr-code",
-            "qrcode",
-            "print"
-          ]
-        },
-        {
-          "name": "qr-phone",
-          "summary": "A QR code that calls a number. Its fallback should give the number.",
-          "keywords": [
-            "qr",
-            "phone",
-            "call",
-            "telephone",
-            "qr-code",
-            "qrcode",
-            "print"
-          ]
-        },
-        {
-          "name": "qr-place",
-          "summary": "A QR code of a place, which a phone opens in its maps. Its fallback should name the place. Some phones' cameras don't open a place; a maps address in `qr-code` reaches every one.",
-          "keywords": [
-            "qr",
-            "place",
-            "location",
-            "map",
-            "geo",
-            "qr-code",
-            "qrcode",
-            "print"
-          ]
-        },
-        {
-          "name": "qr-sms",
-          "summary": "A QR code that starts a text message to a number, with its text written in. Its fallback should give the number and the text.",
-          "keywords": [
-            "qr",
-            "sms",
-            "text message",
-            "qr-code",
-            "qrcode",
-            "print"
-          ]
-        },
-        {
-          "name": "qr-wifi",
-          "summary": "A QR code that joins a Wi-Fi network. Its fallback should name the network and its password, for a reader who can't scan it.",
-          "keywords": [
-            "qr",
-            "wifi",
-            "network",
-            "password",
-            "qr-code",
-            "qrcode",
-            "print"
-          ]
-        },
-        {
           "name": "qr-code",
           "summary": "A QR code of `value`, an address or any text: a link on paper. Its fallback is the link itself, what a reader",
+          "also": [
+            "qr-wifi",
+            "qr-contact",
+            "qr-phone",
+            "qr-sms",
+            "qr-email",
+            "qr-event",
+            "qr-place"
+          ],
           "keywords": [
             "qr",
             "barcode",
             "link",
             "print",
+            "wifi",
+            "network",
+            "password",
+            "contact",
+            "vcard",
+            "business card",
+            "phone",
+            "email",
+            "call",
+            "telephone",
+            "sms",
+            "text message",
+            "mail",
+            "mailto",
+            "event",
+            "calendar",
+            "ical",
+            "date",
+            "place",
+            "location",
+            "map",
+            "geo",
             "qr-code",
             "qrcode"
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/qr-code/0.1.0/preview.png",
+      "preview": "packs/@comp-markdown/qr-code/0.2.0/preview.png",
       "versions": [
+        "0.2.0",
         "0.1.0"
       ]
     },

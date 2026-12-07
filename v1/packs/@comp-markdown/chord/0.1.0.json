@@ -1,0 +1,102 @@
+{
+  "format": 1,
+  "name": "@comp-markdown/chord",
+  "version": "0.1.0",
+  "integrity": "sha512-kPMHSbfbH9ZymrVlxoZvWFEEJSk38pl/pYAkYCMH2HhKIGeyzYIgIVpKgmQg/9tNmZJdKveNCj+NM4tatBqStg==",
+  "published": "2026-12-07T17:21:32.258Z",
+  "unpackedSize": 520255,
+  "description": "A CompMD pack: chord, a guitar or ukulele chord diagram from a chord's name (Am7) or a fingering, drawn by svguitar from chords-db's voicings, transposable, in the host's strict sandbox.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/comp-markdown/compmd",
+  "homepage": "https://compmd.dev/",
+  "keywords": [
+    "compmd",
+    "compmd-pack",
+    "chord",
+    "guitar",
+    "ukulele",
+    "music"
+  ],
+  "category": "music",
+  "components": [
+    {
+      "name": "chord",
+      "kind": "code",
+      "language": "js",
+      "signature": {
+        "params": [
+          {
+            "name": "name",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "The chord's name, as people write it (`Am7`, `A-7`, `F#dim`, `C/E`); the diagram's title."
+          },
+          {
+            "name": "frets",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "A fingering, drawn in place of chords-db's: a fret for each string from the lowest, `x` for one not played,\n`0` for an open one (`x32010`); separated by spaces once a fret has two digits (`x 10 12 12 11 10`).\n"
+          },
+          {
+            "name": "instrument",
+            "type": {
+              "enum": [
+                "guitar",
+                "ukulele"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "guitar"
+            },
+            "doc": "A guitar in standard tuning, or a ukulele tuned G C E A."
+          },
+          {
+            "name": "transpose",
+            "type": "number",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": 0
+            },
+            "doc": "Semitones to move the named chord, up when positive; its title names the chord it moves to."
+          },
+          {
+            "name": "voicing",
+            "type": "number",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": 1
+            },
+            "doc": "Which of chords-db's voicings of the named chord, from 1, the most usual, up the neck."
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "doc": "A guitar or ukulele chord diagram from a chord's name (`Am7`), with chords-db's voicings, or from a fingering in\nfrets. The text in `[…]` is its text alternative, and what a reader without the component sees: write the chord\nand its frets.\n",
+        "examples": [
+          ":: chord[A minor seventh: x02010] {name=Am7}\n"
+        ],
+        "keywords": [
+          "chord",
+          "guitar",
+          "ukulele",
+          "fingering",
+          "chord diagram",
+          "music"
+        ]
+      }
+    }
+  ],
+  "readme": "# @comp-markdown/chord\n\nA [CompMD](https://compmd.dev/) pack that draws guitar and ukulele chord diagrams in any document that imports it, with no support from the host: from a chord's name as people write it (`Am7`, `A-7`, `F#dim`, `C/E`), or from a fingering in frets. It bundles [svguitar](https://github.com/omnibrain/svguitar) 2.11.0, which draws the diagram as SVG, [chords-db](https://github.com/tombatossals/chords-db) 0.5.1's voicings and [chord-symbol](https://github.com/no-chris/chord-symbol) 4.0.0, which reads and transposes the names, as one module, which runs in the host's strict sandbox and fetches nothing.\n\n## Use it in a document\n\n```md\n---\nmd:\n  import:\n    - from: \"@comp-markdown/chord@0\"\n      names: [chord]\n---\n\n:: chord[A minor seventh: x02010] {name=Am7}\n```\n\n- **`name`** draws chords-db's most usual voicing of the chord; `voicing=2` and on are others, up the neck. chord-symbol reads the name by its notes, so `Am7`, `Amin7` and `A-7` are the same chord.\n- **`transpose`** moves a named chord by semitones, for a capo or another key; the title names the chord it moves to.\n- **`frets`** draws a fingering as written, from the lowest string: `x32010`, or `x 10 12 12 11 10` once a fret has two digits. `name` titles it.\n- **`instrument`** is `guitar` (standard tuning, the default) or `ukulele` (G C E A).\n- **The text in `[…]`** is the diagram's text alternative, and what a reader without the pack sees: write the chord and its frets.\n- **Colours and size** follow the page: the diagram in the page's text colour, in light and dark, 8rem wide unless a use says otherwise. It prints as drawn.\n- **A name it can't read**, or a chord chords-db has no voicing of, shows its fallback, and the host reports why as W118.\n\n## Size\n\n`dist/chord.js` is 498 KB minified (measured 2026-12-07): chords-db's guitar and ukulele voicings, svguitar with svg.js and Rough.js, and chord-symbol with the lodash functions it uses, in one file, so a host can load it by URL or as text. A host fetches it once per version, and only for documents that import it.\n\nEach use draws in a strict frame of its own, so each frame runs the module. The voicings are filed by chord at build time (`node scripts/voicings.ts` writes `src/voicings.ts`), with only what a diagram draws, so a frame reads only the chord it draws: on the test page, its 12 diagrams draw in 0.7 s in Chrome, where reading chords-db's 4,000 names in every frame took 1.2 s.\n\n## Licences\n\nThe pack is Apache 2.0. `dist/LICENSES.md` lists what its module bundles from npm: svguitar, chords-db, chord-symbol and lodash, all MIT.\n\n## Try it\n\nFrom the repository (`pnpm install` at its root first):\n\n```sh\npnpm --dir compmd-packs/chord dev     # the test page, demo.comp.md in host mode, each diagram in a strict frame, with a light and dark switch\npnpm --dir compmd-packs/chord test    # the build, the component in happy-dom, and the test page in Chrome and WebKit\npnpm --dir compmd-packs/chord lint    # the type check\n```\n\nThe build, its checks and the test page are [`@compmd/pack`](https://github.com/comp-markdown/compmd/blob/main/npm-packages/pack/README.md)'s, as for any pack: the pack holds its component (`src/chord.ts`, on `draw`), the lookup of a name (`src/chord-book.ts`) among the voicings filed by chord (`src/chord-shape.ts`, `src/voicings.ts`), the fingering's reader (`src/fingering.ts`), the voicing as svguitar draws it (`src/diagram.ts`), its signature, `demo.comp.md` and its tests.\n\n## Releases\n\nThe pack has its own version. `cargo make release-packs` tags it `chord-v<version>` and publishes it from CI (`RELEASING.md`).\n\n- **0.1.0:** the first version.\n",
+  "demo": {
+    "path": "demo.comp.md",
+    "files": [
+      "demo.comp.md"
+    ]
+  }
+}
