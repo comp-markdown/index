@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "generated": "2026-12-07T02:26:31.877Z",
-  "downloadsCounted": "2026-12-07T02:26:31.877Z",
+  "generated": "2026-12-07T07:59:01.032Z",
+  "downloadsCounted": "2026-12-07T07:59:01.032Z",
   "packs": [
     {
       "name": "@compmd/basics",
@@ -271,8 +271,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 488,
-        "month": 952
+        "week": 490,
+        "month": 964
       }
     },
     {
@@ -297,8 +297,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 562,
-        "month": 562
+        "week": 573,
+        "month": 573
       }
     },
     {
@@ -324,8 +324,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 874,
-        "month": 1352
+        "week": 879,
+        "month": 1368
       }
     },
     {
@@ -353,8 +353,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 1123,
-        "month": 1123
+        "week": 1179,
+        "month": 1179
       }
     },
     {
@@ -381,8 +381,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 799,
-        "month": 1272
+        "week": 806,
+        "month": 1289
       }
     },
     {
@@ -408,8 +408,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 585,
-        "month": 585
+        "week": 595,
+        "month": 595
       }
     },
     {
@@ -437,8 +437,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 486,
-        "month": 955
+        "week": 488,
+        "month": 967
       }
     },
     {
@@ -464,8 +464,8 @@
         "0.2.0"
       ],
       "downloads": {
-        "week": 487,
-        "month": 956
+        "week": 486,
+        "month": 965
       }
     },
     {
@@ -540,8 +540,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 494,
-        "month": 947
+        "week": 496,
+        "month": 959
       }
     },
     {
@@ -579,8 +579,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 1347,
-        "month": 3529
+        "week": 1400,
+        "month": 3598
       }
     },
     {
@@ -720,8 +720,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 478,
-        "month": 958
+        "week": 475,
+        "month": 966
       }
     },
     {
@@ -749,7 +749,7 @@
       ],
       "downloads": {
         "week": 488,
-        "month": 974
+        "month": 984
       }
     },
     {
@@ -786,8 +786,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 473,
-        "month": 931
+        "week": 471,
+        "month": 939
       }
     },
     {
@@ -812,8 +812,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 600,
-        "month": 600
+        "week": 611,
+        "month": 611
       }
     },
     {
@@ -848,8 +848,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 960,
-        "month": 1714
+        "week": 980,
+        "month": 1749
       }
     },
     {
@@ -874,8 +874,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 611,
-        "month": 611
+        "week": 621,
+        "month": 621
       }
     }
   ]
