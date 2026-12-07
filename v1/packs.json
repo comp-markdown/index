@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "generated": "2026-12-07T00:10:24.803Z",
-  "downloadsCounted": "2026-12-07T00:10:24.803Z",
+  "generated": "2026-12-07T01:18:11.786Z",
+  "downloadsCounted": "2026-12-07T01:18:11.786Z",
   "packs": [
     {
       "name": "@compmd/basics",
@@ -17,26 +17,52 @@
         {
           "name": "foldable",
           "summary": "A section the reader folds and unfolds, its content under its summary.",
-          "preview": "packs/@compmd/basics/0.15.0/previews/foldable.png"
+          "preview": "packs/@compmd/basics/0.17.0/previews/foldable.png",
+          "category": "layout",
+          "keywords": [
+            "collapse",
+            "expand",
+            "details",
+            "accordion",
+            "faq",
+            "design"
+          ]
         },
         {
           "name": "steps",
           "summary": "Numbered steps, for a how-to. An ordered list in it is drawn as steps, each item a number on the line that joins them; its fallback is the list itself.",
-          "preview": "packs/@compmd/basics/0.15.0/previews/steps.png"
-        },
-        {
-          "name": "tab",
-          "summary": "One tab of `tabs`, labelled `label`; on its own, its content.",
-          "preview": "packs/@compmd/basics/0.15.0/previews/tab.png"
+          "preview": "packs/@compmd/basics/0.17.0/previews/steps.png",
+          "category": "layout",
+          "keywords": [
+            "numbered",
+            "how to",
+            "tutorial",
+            "guide",
+            "list",
+            "design"
+          ]
         },
         {
           "name": "tabs",
           "summary": "Tabs, one shown at a time, the reader choosing which by its label. Each `tab` in it is one; a code group is tabs that each hold a code block.",
-          "preview": "packs/@compmd/basics/0.15.0/previews/tabs.png"
+          "preview": "packs/@compmd/basics/0.17.0/previews/tabs.png",
+          "category": "layout",
+          "parts": [
+            "tab"
+          ],
+          "keywords": [
+            "tab",
+            "panels",
+            "switch",
+            "code group",
+            "install",
+            "design"
+          ]
         }
       ],
-      "preview": "packs/@compmd/basics/0.15.0/preview.png",
+      "preview": "packs/@compmd/basics/0.17.0/preview.png",
       "versions": [
+        "0.17.0",
         "0.15.0"
       ]
     },
@@ -62,66 +88,163 @@
         {
           "name": "box",
           "summary": "A box around blocks, laid out by `display`: one after another (`block`), in a row or a column (`flex`), or on a",
-          "preview": "packs/@compmd/core/0.15.0/previews/box.png"
+          "preview": "packs/@compmd/core/0.17.0/previews/box.png",
+          "category": "layout",
+          "keywords": [
+            "border",
+            "padding",
+            "background",
+            "card",
+            "panel",
+            "design"
+          ]
         },
         {
           "name": "date-input",
           "summary": "A date the reader picks, for the input it is bound to: a field on an interactive page, the value as text",
-          "preview": "packs/@compmd/core/0.15.0/previews/date-input.png"
+          "preview": "packs/@compmd/core/0.17.0/previews/date-input.png",
+          "category": "logic",
+          "keywords": [
+            "input",
+            "form",
+            "calendar",
+            "day",
+            "reader"
+          ]
         },
         {
           "name": "each",
           "summary": "Repeats its blocks once for each item of `in`, which they read by its `as` name, with `md.loop` (`index`,",
-          "preview": "packs/@compmd/core/0.15.0/previews/each.png"
+          "preview": "packs/@compmd/core/0.17.0/previews/each.png",
+          "category": "logic",
+          "keywords": [
+            "loop",
+            "repeat",
+            "list",
+            "for",
+            "data"
+          ]
         },
         {
           "name": "grid",
           "summary": "Blocks on a grid: as many to a row as fit, each column at least `min` wide, or on the columns and areas you give.",
-          "preview": "packs/@compmd/core/0.15.0/previews/grid.png"
+          "preview": "packs/@compmd/core/0.17.0/previews/grid.png",
+          "category": "layout",
+          "keywords": [
+            "columns",
+            "cards",
+            "responsive",
+            "gallery",
+            "design"
+          ]
         },
         {
           "name": "if",
           "summary": "Shows its blocks when `when` is true, and its `else` slot when it is false. When only a value differs, an",
-          "preview": "packs/@compmd/core/0.15.0/previews/if.png"
+          "preview": "packs/@compmd/core/0.17.0/previews/if.png",
+          "category": "logic",
+          "keywords": [
+            "condition",
+            "show",
+            "hide",
+            "when"
+          ]
         },
         {
           "name": "number-input",
           "summary": "A number the reader sets, for the input it is bound to: a field on an interactive page, the value as text",
-          "preview": "packs/@compmd/core/0.15.0/previews/number-input.png"
+          "preview": "packs/@compmd/core/0.17.0/previews/number-input.png",
+          "category": "logic",
+          "keywords": [
+            "input",
+            "form",
+            "field",
+            "number",
+            "reader"
+          ]
         },
         {
           "name": "row",
           "summary": "Blocks side by side, wrapping onto a new line when there isn't room.",
-          "preview": "packs/@compmd/core/0.15.0/previews/row.png"
+          "preview": "packs/@compmd/core/0.17.0/previews/row.png",
+          "category": "layout",
+          "keywords": [
+            "columns",
+            "side by side",
+            "horizontal",
+            "flex",
+            "design"
+          ]
         },
         {
           "name": "select-input",
           "summary": "One of an enum's members, which the reader picks, for the input it is bound to: a list of choices on an",
-          "preview": "packs/@compmd/core/0.15.0/previews/select-input.png"
+          "preview": "packs/@compmd/core/0.17.0/previews/select-input.png",
+          "category": "logic",
+          "keywords": [
+            "input",
+            "form",
+            "choice",
+            "dropdown",
+            "reader"
+          ]
         },
         {
           "name": "stack",
           "summary": "Blocks top to bottom, with a space between them.",
-          "preview": "packs/@compmd/core/0.15.0/previews/stack.png"
+          "preview": "packs/@compmd/core/0.17.0/previews/stack.png",
+          "category": "layout",
+          "keywords": [
+            "vertical",
+            "list",
+            "spacing",
+            "flex",
+            "design"
+          ]
         },
         {
           "name": "text-input",
           "summary": "Text the reader writes, for the input it is bound to: a field on an interactive page, the value as text",
-          "preview": "packs/@compmd/core/0.15.0/previews/text-input.png"
+          "preview": "packs/@compmd/core/0.17.0/previews/text-input.png",
+          "category": "logic",
+          "keywords": [
+            "input",
+            "form",
+            "field",
+            "type",
+            "reader"
+          ]
         },
         {
           "name": "toggle-input",
           "summary": "Yes or no, which the reader switches, for the input it is bound to: a switch on an interactive page, the value",
-          "preview": "packs/@compmd/core/0.15.0/previews/toggle-input.png"
+          "preview": "packs/@compmd/core/0.17.0/previews/toggle-input.png",
+          "category": "logic",
+          "keywords": [
+            "input",
+            "form",
+            "checkbox",
+            "switch",
+            "reader"
+          ]
         },
         {
           "name": "value",
           "summary": "Computed text in prose: what an expression gives, where `{{…}}` takes only paths. The text in `[…]` is what a",
-          "preview": "packs/@compmd/core/0.15.0/previews/value.png"
+          "preview": "packs/@compmd/core/0.17.0/previews/value.png",
+          "category": "data",
+          "keywords": [
+            "computed",
+            "expression",
+            "number",
+            "format",
+            "text"
+          ]
         }
       ],
-      "preview": "packs/@compmd/core/0.15.0/preview.png",
+      "preview": "packs/@compmd/core/0.17.0/preview.png",
       "versions": [
+        "0.17.0",
         "0.15.0"
       ]
     },
