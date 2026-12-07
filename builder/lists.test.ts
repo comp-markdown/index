@@ -35,6 +35,18 @@ describe("packsList's componentSummaries", () => {
     ]);
     assert.deepEqual(packsList([old], NOW).packs[0]?.componentSummaries, [{ name: "tabs", category: "layout", parts: ["tab"], keywords: ["panels"] }]);
   });
+
+  it("names the components on a shared card on it, with their keywords, and gives them no summary of their own", () => {
+    const qr = entry(
+      "0.2.0",
+      [component("qr-code", { keywords: ["qr", "link"] }), component("qr-wifi", { keywords: ["qr", "wifi"] }), component("qr-event", { keywords: ["calendar"] }), component("note")],
+      { keywords: ["print"], cards: { "qr-code": ["qr-wifi", "qr-event"] } },
+    );
+    assert.deepEqual(packsList([qr], NOW).packs[0]?.componentSummaries, [
+      { name: "qr-code", also: ["qr-wifi", "qr-event"], keywords: ["qr", "link", "wifi", "calendar", "print"] },
+      { name: "note", keywords: ["print"] },
+    ]);
+  });
 });
 
 const fn = (name: string, doc: string | null = null): EntryFunction => ({ name, signature: { params: [], returns: "string", doc } });

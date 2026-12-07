@@ -13,6 +13,8 @@ export interface ComponentSummary {
   category?: string;
   /** The components meaningful only inside it (`tab` in `tabs`), which have no summary of their own. */
   parts?: string[];
+  /** The components on its card (the entry's `cards`): kinds of it, which have no summary of their own. */
+  also?: string[];
   keywords?: string[];
 }
 
@@ -88,25 +90,36 @@ function listingOf(component: EntryComponent): { [Key in keyof Listing]-?: Listi
 /** The packs' own keywords that say nothing of a component. */
 const EVERY_PACK = new Set(["compmd", "compmd-pack"]);
 
-/** `entry`'s components as a list of components shows them: each with no parent, its parts named on it. */
+/**
+ * `entry`'s components as a list of components shows them: each with no parent and on no other's card, its parts and
+ * the components on its card named on it, their keywords among its own.
+ */
 function componentSummaries(entry: Entry): ComponentSummary[] {
   const under = (path: string) => `packs/${entry.name}/${entry.version}/${path}`;
   const packKeywords = (entry.keywords ?? []).filter((keyword) => !EVERY_PACK.has(keyword));
+  const onCards = new Set(Object.values(entry.cards ?? {}).flat());
+  const byName = new Map(entry.components.map((component) => [component.name, component]));
+  const keywordsOf = (name: string): string[] => {
+    const component = byName.get(name);
+    return component === undefined ? [] : (listingOf(component).keywords ?? []);
+  };
   return entry.components
-    .filter((component) => listingOf(component).parent === undefined)
+    .filter((component) => listingOf(component).parent === undefined && !onCards.has(component.name))
     .map((component) => {
       const listing = listingOf(component);
       const summary = summaryOf(component.signature?.doc);
       const preview = entry.previews?.[component.name];
       const category = categoryOr(listing.category);
       const parts = entry.components.filter((part) => listingOf(part).parent === component.name).map((part) => part.name);
-      const keywords = [...new Set([...(listing.keywords ?? []), ...packKeywords])];
+      const also = entry.cards?.[component.name] ?? [];
+      const keywords = [...new Set([...(listing.keywords ?? []), ...also.flatMap(keywordsOf), ...packKeywords])];
       return {
         name: component.name,
         ...(summary === undefined ? {} : { summary }),
         ...(preview === undefined ? {} : { preview: under(preview) }),
         ...(category === undefined ? {} : { category }),
         ...(parts.length === 0 ? {} : { parts }),
+        ...(also.length === 0 ? {} : { also }),
         ...(keywords.length === 0 ? {} : { keywords }),
       };
     });

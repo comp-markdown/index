@@ -6,6 +6,7 @@ import { componentsOf, process, type FunctionDefinition, type FunctionHeader, ty
 import type { CheckedFiles } from "./checked-files.ts";
 import type { PublishedVersion } from "./npm-versions.ts";
 import { pictureProblem } from "./picture.ts";
+import { sharedCards } from "./shared-cards.ts";
 
 /** A component an entry describes. */
 export interface EntryComponent {
@@ -49,6 +50,8 @@ export interface Entry {
   preview?: string;
   /** A picture of each component, by its name: a path in the pack, served as `preview` is. */
   previews?: Record<string, string>;
+  /** Each shared card, by its component's name: the components on it, in order. */
+  cards?: Record<string, string[]>;
   withdrawn?: { reason: string; at: string };
 }
 
@@ -81,6 +84,7 @@ interface CompmdObject {
   demo?: unknown;
   preview?: unknown;
   previews?: unknown;
+  cards?: unknown;
 }
 
 /** The `compmd` field as its object: its string form names the document alone. */
@@ -261,6 +265,7 @@ export function makeEntry(name: string, published: PublishedVersion, checked: Ch
     ...optional("demo", demo),
     ...optional("preview", preview),
     ...optional("previews", Object.keys(previews).length > 0 ? previews : undefined),
+    ...optional("cards", sharedCards(compmd.cards, components, notes)),
   };
   return { entry, files, notes, demoFailures };
 }
