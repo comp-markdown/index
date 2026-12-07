@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "generated": "2026-12-07T01:18:11.786Z",
-  "downloadsCounted": "2026-12-07T01:18:11.786Z",
+  "generated": "2026-12-07T02:26:31.877Z",
+  "downloadsCounted": "2026-12-07T02:26:31.877Z",
   "packs": [
     {
       "name": "@compmd/basics",
@@ -429,8 +429,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/figure/0.3.0/preview.png",
+      "preview": "packs/@comp-markdown/figure/0.4.0/preview.png",
       "versions": [
+        "0.4.0",
         "0.3.0",
         "0.2.0",
         "0.1.0"
@@ -466,6 +467,54 @@
         "week": 487,
         "month": 956
       }
+    },
+    {
+      "name": "@comp-markdown/graphviz",
+      "category": "diagrams",
+      "summary": "A CompMD pack that draws Graphviz graphs, ```dot blocks and graphs computed from data, with Graphviz compiled to WebAssembly and bundled in, in the host's strict sandbox.",
+      "components": [
+        "graphviz"
+      ],
+      "componentSummaries": [
+        {
+          "name": "graphviz",
+          "summary": "Draws every ` ```dot `, ` ```gv ` or ` ```graphviz ` block of the document with Graphviz; a reader without it sees",
+          "keywords": [
+            "graphviz",
+            "dot",
+            "diagrams"
+          ]
+        }
+      ],
+      "preview": "packs/@comp-markdown/graphviz/0.1.0/preview.png",
+      "versions": [
+        "0.1.0"
+      ]
+    },
+    {
+      "name": "@comp-markdown/jq",
+      "category": "data",
+      "summary": "A CompMD pack: jq, a query over JSON. Each ```jq block runs over the document's data with jq 1.8 (jq-wasm, bundled in, nothing fetched), in the host's strict sandbox, and shows what it outputs.",
+      "components": [
+        "jq"
+      ],
+      "componentSummaries": [
+        {
+          "name": "jq",
+          "summary": "Runs every ` ```jq ` block of the document with jq over `input`, and shows what it outputs; a reader without it",
+          "category": "data",
+          "keywords": [
+            "json",
+            "query",
+            "filter",
+            "data",
+            "jq"
+          ]
+        }
+      ],
+      "versions": [
+        "0.1.0"
+      ]
     },
     {
       "name": "@comp-markdown/link-card",
@@ -507,13 +556,20 @@
           "name": "mermaid",
           "summary": "Draws every ` ```mermaid ` or ` ```mmd ` block of the document with Mermaid; a reader without it sees the code.",
           "keywords": [
+            "diagram",
+            "flowchart",
+            "sequence",
+            "gantt",
+            "chart",
+            "design",
             "mermaid",
             "diagrams"
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/mermaid/0.4.0/preview.png",
+      "preview": "packs/@comp-markdown/mermaid/0.4.1/preview.png",
       "versions": [
+        "0.4.1",
         "0.4.0",
         "0.3.0",
         "0.2.0",
@@ -526,6 +582,119 @@
         "week": 1347,
         "month": 3529
       }
+    },
+    {
+      "name": "@comp-markdown/qr-code",
+      "category": "media",
+      "summary": "A CompMD pack: qr-code, a link on paper. A QR code of any text or address, drawn as SVG by qrcode, sharp in print, in the host's strict sandbox; its fallback is the link.",
+      "components": [
+        "qr-contact",
+        "qr-event",
+        "qr-phone",
+        "qr-place",
+        "qr-sms",
+        "qr-wifi",
+        "qr-code"
+      ],
+      "componentSummaries": [
+        {
+          "name": "qr-contact",
+          "summary": "A QR code of a contact card (vCard 3.0), which a phone offers to save. Its fallback should give the name and a way to reach them.",
+          "keywords": [
+            "qr",
+            "contact",
+            "vcard",
+            "business card",
+            "phone",
+            "email",
+            "qr-code",
+            "qrcode",
+            "print"
+          ]
+        },
+        {
+          "name": "qr-event",
+          "summary": "A QR code of an event, which a phone offers to add to its calendar. Its fallback should give what, when and where.",
+          "keywords": [
+            "qr",
+            "event",
+            "calendar",
+            "ical",
+            "date",
+            "qr-code",
+            "qrcode",
+            "print"
+          ]
+        },
+        {
+          "name": "qr-phone",
+          "summary": "A QR code that calls a number. Its fallback should give the number.",
+          "keywords": [
+            "qr",
+            "phone",
+            "call",
+            "telephone",
+            "qr-code",
+            "qrcode",
+            "print"
+          ]
+        },
+        {
+          "name": "qr-place",
+          "summary": "A QR code of a place, which a phone opens in its maps. Its fallback should name the place. Some phones' cameras don't open a place; a maps address in `qr-code` reaches every one.",
+          "keywords": [
+            "qr",
+            "place",
+            "location",
+            "map",
+            "geo",
+            "qr-code",
+            "qrcode",
+            "print"
+          ]
+        },
+        {
+          "name": "qr-sms",
+          "summary": "A QR code that starts a text message to a number, with its text written in. Its fallback should give the number and the text.",
+          "keywords": [
+            "qr",
+            "sms",
+            "text message",
+            "qr-code",
+            "qrcode",
+            "print"
+          ]
+        },
+        {
+          "name": "qr-wifi",
+          "summary": "A QR code that joins a Wi-Fi network. Its fallback should name the network and its password, for a reader who can't scan it.",
+          "keywords": [
+            "qr",
+            "wifi",
+            "network",
+            "password",
+            "qr-code",
+            "qrcode",
+            "print"
+          ]
+        },
+        {
+          "name": "qr-code",
+          "summary": "A QR code of `value`, an address or any text: a link on paper. Its fallback is the link itself, what a reader",
+          "keywords": [
+            "qr",
+            "barcode",
+            "link",
+            "print",
+            "qr-code",
+            "qrcode"
+          ]
+        }
+      ],
+      "preview": "packs/@comp-markdown/qr-code/0.1.0/preview.png",
+      "versions": [
+        "0.1.0"
+      ]
     },
     {
       "name": "@comp-markdown/rating",
@@ -593,22 +762,25 @@
       ],
       "componentSummaries": [
         {
-          "name": "event",
-          "summary": "One date on a `timeline`: a dot on the line, its date small and muted, a title, and what you write in it.",
-          "keywords": [
-            "timeline"
-          ]
-        },
-        {
           "name": "timeline",
           "summary": "Dates and what happened, along a line: a harbour's history in a post, a project's milestones, a trip day by",
+          "preview": "packs/@comp-markdown/timeline/0.3.1/previews/timeline.png",
+          "parts": [
+            "event"
+          ],
           "keywords": [
+            "history",
+            "milestones",
+            "dates",
+            "events",
+            "chronology",
             "timeline"
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/timeline/0.3.0/preview.png",
+      "preview": "packs/@comp-markdown/timeline/0.3.1/preview.png",
       "versions": [
+        "0.3.1",
         "0.3.0",
         "0.2.0",
         "0.1.0"
@@ -656,13 +828,19 @@
           "name": "wireframe",
           "summary": "Draws every ` ```wireframe ` block of the document: a screen written as an indented outline, one part per",
           "keywords": [
-            "wireframe",
-            "mockup"
+            "mockup",
+            "sketch",
+            "ui",
+            "screen",
+            "layout",
+            "design",
+            "wireframe"
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/wireframe/0.4.0/preview.png",
+      "preview": "packs/@comp-markdown/wireframe/0.4.1/preview.png",
       "versions": [
+        "0.4.1",
         "0.4.0",
         "0.3.0",
         "0.2.0",

@@ -1,0 +1,585 @@
+{
+  "format": 1,
+  "name": "@comp-markdown/qr-code",
+  "version": "0.1.0",
+  "integrity": "sha512-CiqjF7tuRNjbUpJrLMqhuMiY0s4fspS6/TsuLIXku1fIQO6gtkd3IIPfKPtcDANKbx+3mRzirlpED9/PXzcohQ==",
+  "published": "2026-12-07T02:25:06.090Z",
+  "unpackedSize": 90343,
+  "description": "A CompMD pack: qr-code, a link on paper. A QR code of any text or address, drawn as SVG by qrcode, sharp in print, in the host's strict sandbox; its fallback is the link.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/comp-markdown/compmd",
+  "homepage": "https://compmd.dev/",
+  "keywords": [
+    "compmd",
+    "compmd-pack",
+    "qr-code",
+    "qrcode",
+    "print"
+  ],
+  "category": "media",
+  "components": [
+    {
+      "name": "qr-contact",
+      "kind": "compmd",
+      "signature": {
+        "params": [
+          {
+            "name": "name",
+            "type": "string",
+            "optional": false,
+            "default": null,
+            "doc": "The person's or the organization's name, as it shows."
+          },
+          {
+            "name": "organization",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": null
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "Their role, `Club secretary`."
+          },
+          {
+            "name": "phone",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": null
+          },
+          {
+            "name": "email",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": null
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "Their website."
+          },
+          {
+            "name": "address",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "Their postal address, on one line."
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": null
+          },
+          {
+            "name": "level",
+            "type": {
+              "enum": [
+                "L",
+                "M",
+                "Q",
+                "H"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "M"
+            },
+            "doc": "How much of the code may be damaged and still read, as `qr-code`'s."
+          },
+          {
+            "name": "caption",
+            "type": {
+              "enum": [
+                "none",
+                "label",
+                "value"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "none"
+            },
+            "doc": "Fine print under the code; `value` shows the name, phone and email."
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "doc": "A QR code of a contact card (vCard 3.0), which a phone offers to save. Its fallback should give the name and a way to reach them.",
+        "examples": [
+          ":: qr-contact[Harbour Rowing Club, +44 1632 960123] {name=\"Harbour Rowing Club\" phone=\"+44 1632 960123\" email=\"crew@example.org\"}\n"
+        ],
+        "keywords": [
+          "qr",
+          "contact",
+          "vcard",
+          "business card",
+          "phone",
+          "email"
+        ]
+      }
+    },
+    {
+      "name": "qr-event",
+      "kind": "compmd",
+      "signature": {
+        "params": [
+          {
+            "name": "title",
+            "type": "string",
+            "optional": false,
+            "default": null,
+            "doc": null
+          },
+          {
+            "name": "start",
+            "type": "string",
+            "optional": false,
+            "default": null,
+            "doc": "A day, `2027-06-14`, for an event of whole days, or a day and a time, `2027-06-14T10:00`, in the reader's time zone."
+          },
+          {
+            "name": "end",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "As `start`; for whole days, the day after the last one."
+          },
+          {
+            "name": "location",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": null
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": null
+          },
+          {
+            "name": "level",
+            "type": {
+              "enum": [
+                "L",
+                "M",
+                "Q",
+                "H"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "M"
+            },
+            "doc": "How much of the code may be damaged and still read, as `qr-code`'s."
+          },
+          {
+            "name": "caption",
+            "type": {
+              "enum": [
+                "none",
+                "label",
+                "value"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "none"
+            },
+            "doc": "Fine print under the code; `value` shows the title, when and where."
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "doc": "A QR code of an event, which a phone offers to add to its calendar. Its fallback should give what, when and where.",
+        "examples": [
+          ":: qr-event[The regatta, 14 June, 10:00 at the north quay] {title=\"The regatta\" start=\"2027-06-14T10:00\" end=\"2027-06-14T16:00\" location=\"North quay\"}\n"
+        ],
+        "keywords": [
+          "qr",
+          "event",
+          "calendar",
+          "ical",
+          "date"
+        ]
+      }
+    },
+    {
+      "name": "qr-phone",
+      "kind": "compmd",
+      "signature": {
+        "params": [
+          {
+            "name": "number",
+            "type": "string",
+            "optional": false,
+            "default": null,
+            "doc": "The number, best with its country code, `+44 1632 960456`; spaces are left out of the code."
+          },
+          {
+            "name": "level",
+            "type": {
+              "enum": [
+                "L",
+                "M",
+                "Q",
+                "H"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "M"
+            },
+            "doc": "How much of the code may be damaged and still read, as `qr-code`'s."
+          },
+          {
+            "name": "caption",
+            "type": {
+              "enum": [
+                "none",
+                "label",
+                "value"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "none"
+            },
+            "doc": "Fine print under the code; `value` shows the number."
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "doc": "A QR code that calls a number. Its fallback should give the number.",
+        "examples": [
+          ":: qr-phone[Call the ferry office: +44 1632 960456] {number=\"+44 1632 960456\"}\n"
+        ],
+        "keywords": [
+          "qr",
+          "phone",
+          "call",
+          "telephone"
+        ]
+      }
+    },
+    {
+      "name": "qr-place",
+      "kind": "compmd",
+      "signature": {
+        "params": [
+          {
+            "name": "latitude",
+            "type": "number",
+            "optional": false,
+            "default": null,
+            "doc": "Degrees north, negative south."
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "optional": false,
+            "default": null,
+            "doc": "Degrees east, negative west."
+          },
+          {
+            "name": "level",
+            "type": {
+              "enum": [
+                "L",
+                "M",
+                "Q",
+                "H"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "M"
+            },
+            "doc": "How much of the code may be damaged and still read, as `qr-code`'s."
+          },
+          {
+            "name": "caption",
+            "type": {
+              "enum": [
+                "none",
+                "label",
+                "value"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "none"
+            },
+            "doc": "Fine print under the code; `value` shows the coordinates."
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "doc": "A QR code of a place, which a phone opens in its maps. Its fallback should name the place. Some phones' cameras don't open a place; a maps address in `qr-code` reaches every one.",
+        "examples": [
+          ":: qr-place[The north quay] {latitude=50.7184 longitude=-1.8724}\n"
+        ],
+        "keywords": [
+          "qr",
+          "place",
+          "location",
+          "map",
+          "geo"
+        ]
+      }
+    },
+    {
+      "name": "qr-sms",
+      "kind": "compmd",
+      "signature": {
+        "params": [
+          {
+            "name": "number",
+            "type": "string",
+            "optional": false,
+            "default": null,
+            "doc": "The number to text; spaces are left out of the code."
+          },
+          {
+            "name": "message",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "The message's text, which the reader can still change before sending."
+          },
+          {
+            "name": "level",
+            "type": {
+              "enum": [
+                "L",
+                "M",
+                "Q",
+                "H"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "M"
+            },
+            "doc": "How much of the code may be damaged and still read, as `qr-code`'s."
+          },
+          {
+            "name": "caption",
+            "type": {
+              "enum": [
+                "none",
+                "label",
+                "value"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "none"
+            },
+            "doc": "Fine print under the code; `value` shows the number and the message."
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "doc": "A QR code that starts a text message to a number, with its text written in. Its fallback should give the number and the text.",
+        "examples": [
+          ":: qr-sms[Text JOIN to 60123] {number=\"60123\" message=\"JOIN\"}\n"
+        ],
+        "keywords": [
+          "qr",
+          "sms",
+          "text message"
+        ]
+      }
+    },
+    {
+      "name": "qr-wifi",
+      "kind": "compmd",
+      "signature": {
+        "params": [
+          {
+            "name": "network",
+            "type": "string",
+            "optional": false,
+            "default": null,
+            "doc": "The network's name (its SSID)."
+          },
+          {
+            "name": "password",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "Its password; none for an open network."
+          },
+          {
+            "name": "security",
+            "type": {
+              "enum": [
+                "WPA",
+                "WEP",
+                "none"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "WPA"
+            },
+            "doc": "How the network is secured; `WPA` covers WPA2 and WPA3."
+          },
+          {
+            "name": "hidden",
+            "type": "boolean",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": false
+            },
+            "doc": "Whether the network hides its name."
+          },
+          {
+            "name": "level",
+            "type": {
+              "enum": [
+                "L",
+                "M",
+                "Q",
+                "H"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "M"
+            },
+            "doc": "How much of the code may be damaged and still read, as `qr-code`'s."
+          },
+          {
+            "name": "caption",
+            "type": {
+              "enum": [
+                "none",
+                "label",
+                "value"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "none"
+            },
+            "doc": "Fine print under the code; `value` shows the network and its password."
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "doc": "A QR code that joins a Wi-Fi network. Its fallback should name the network and its password, for a reader who can't scan it.",
+        "examples": [
+          ":: qr-wifi[Wi-Fi: Harbour Guests, password tides2026] {network=\"Harbour Guests\" password=\"tides2026\"}\n"
+        ],
+        "keywords": [
+          "qr",
+          "wifi",
+          "network",
+          "password"
+        ]
+      }
+    },
+    {
+      "name": "qr-code",
+      "kind": "code",
+      "language": "js",
+      "signature": {
+        "params": [
+          {
+            "name": "value",
+            "type": "string",
+            "optional": false,
+            "default": null,
+            "doc": "What the code holds, an address or any text; at most about 2,000 characters at the default `level`."
+          },
+          {
+            "name": "level",
+            "type": {
+              "enum": [
+                "L",
+                "M",
+                "Q",
+                "H"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "M"
+            },
+            "doc": "How much of the code may be damaged or covered and still read, about 7, 15, 25 or 30%; a higher level makes a denser code."
+          },
+          {
+            "name": "caption",
+            "type": {
+              "enum": [
+                "none",
+                "label",
+                "value"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "none"
+            },
+            "doc": "Fine print under the code, what a reader types when a camera can't read it; `label` shows the text in `[…]`, `value` what the code holds, an address without its `https://`."
+          },
+          {
+            "name": "readable",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "What `caption=value` shows in place of `value`, written for people; the pack's other components give it."
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "doc": "A QR code of `value`, an address or any text: a link on paper. Its fallback is the link itself, what a reader\nwithout the pack and a screen reader get.\n",
+        "examples": [
+          ":: qr-code[[compmd.dev](https://compmd.dev/)] {value=\"https://compmd.dev/\"}\n"
+        ],
+        "keywords": [
+          "qr",
+          "barcode",
+          "link",
+          "print"
+        ]
+      }
+    }
+  ],
+  "readme": "# @comp-markdown/qr-code\n\nA [CompMD](https://compmd.dev/) pack: `qr-code`, a link on paper. A QR code of an address or any text, for a newsletter, a poster or a slide, which a phone's camera follows. It is drawn as SVG by [`qrcode`](https://github.com/soldair/node-qrcode) 1.5.4, so it prints sharp at any size, and runs in the host's strict sandbox, with nothing fetched.\n\n## Use it in a document\n\n```md\n---\nmd:\n  import:\n    - from: \"@comp-markdown/qr-code@0\"\n      names: [qr-code]\n---\n\n:: qr-code[[compmd.dev](https://compmd.dev/)] {value=\"https://compmd.dev/\"}\n```\n\n- **`value`** is what the code holds: an address, or any text (a contact card, a Wi-Fi network), computed from the document's data if you like: `{value=(\"https://example.com/events/\" + md.doc.event)}`.\n- **Its fallback is the link itself**: what a reader without the pack, a plain Markdown reader and a screen reader get. Write the link there, as above.\n- **Its size** is 12rem by default, square; `width` sizes it (`width=7rem`), and in a box with a `height` it is as large as fits, placed by `object-position`.\n- **Dark on white** in either colour scheme, with the empty margin around it that scanners need: many scanners don't read a code inverted.\n- **`level`**, `L`, `M` (the default), `Q` or `H`, is how much of the code may be damaged or covered and still read, about 7, 15, 25 or 30%; a higher level makes a denser code.\n- **A value too long for a code**, more than about 2,000 characters at `M`, shows the fallback, and the host reports why as W118.\n- **On paper** it prints as itself, as it is for.\n- **`caption`** prints fine print under the code, what a reader types when a camera can't read it: `label`, the text in `[…]`, or `value`, what the code holds, an address without its `https://`. The code keeps its size; the caption adds to the box's height.\n\n## A code for each kind of content\n\nA phone does more with some text than show it. Each of these components writes its text in the exact form a phone acts on, escaping what needs it, from plain params a writer gives or takes from the document's data: no joining strings by hand. Each is a `compmd` definition over `qr-code`, with its size, `level` and `caption`; `caption=value` shows the fields, written for people.\n\n| Component | A phone… | Params |\n|---|---|---|\n| `qr-wifi` | joins the network | `network`, `password`, `security` (`WPA`, `WEP` or `none`), `hidden` |\n| `qr-contact` | offers to save the contact (vCard 3.0) | `name`, and `organization`, `title`, `phone`, `email`, `url`, `address`, `note` |\n| `qr-phone` | calls the number | `number` |\n| `qr-sms` | starts a text message, its text written in | `number`, `message` |\n| `qr-event` | offers to add the event to its calendar | `title`, `start`, `end` (a day, or a day and a time), `location`, `description` |\n| `qr-place` | opens the place in its maps (not every phone's camera does: a maps address in `qr-code` reaches every one) | `latitude`, `longitude` |\n\n```md\n:: qr-wifi[Wi-Fi: Harbour Guests, password tides2026] {network=\"Harbour Guests\" password=\"tides2026\" caption=value}\n:: qr-contact[Harbour Rowing Club, +44 1632 960123] {name=(md.doc.club) phone=(md.doc.phone)}\n```\n\nTheir fallback should say what the code holds, the network and its password, the number, for a reader who can't scan it.\n\n## Size\n\n`dist/qr-code.js` is 27 KB minified (measured 2026-12-05): the component with `qrcode`'s encoder and `dijkstrajs`, which it uses to pack the text. A host fetches it once per version, and only for documents that import it.\n\n## Licences\n\nThe pack is Apache 2.0. `dist/LICENSES.md` lists what its module bundles from npm: `qrcode` (MIT) and `dijkstrajs` (MIT).\n\n## Try it\n\nFrom the repository (`pnpm install` at its root first):\n\n```sh\npnpm --dir compmd-packs/qr-code dev     # the test page, demo.comp.md in host mode, each code in a strict frame, with a light and dark switch\npnpm --dir compmd-packs/qr-code test    # the build, the component in happy-dom, and the test page in Chrome and WebKit\npnpm --dir compmd-packs/qr-code lint    # the type check\n```\n\nThe build, its checks and the test page are [`@compmd/pack`](https://github.com/comp-markdown/compmd/blob/main/npm-packages/pack/README.md)'s, as for any pack: the pack holds its one component in code (`src/qr-code.ts`, on `draw`), its signature, the other components as `compmd` definitions over it, `demo.comp.md` and its tests.\n\n## Releases\n\nThe pack has its own version, for its component's params and forms. `cargo make release-packs` tags it `qr-code-v<version>` and publishes it from CI (`RELEASING.md`).\n\n- **0.1.0:** the first version.\n",
+  "demo": {
+    "path": "demo.comp.md",
+    "files": [
+      "demo.comp.md"
+    ]
+  },
+  "preview": "preview.png"
+}

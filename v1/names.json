@@ -40,11 +40,17 @@
     "gallery": [
       "@comp-markdown/gallery"
     ],
+    "graphviz": [
+      "@comp-markdown/graphviz"
+    ],
     "grid": [
       "@compmd/core"
     ],
     "if": [
       "@compmd/core"
+    ],
+    "jq": [
+      "@comp-markdown/jq"
     ],
     "link-card": [
       "@comp-markdown/link-card"
@@ -54,6 +60,27 @@
     ],
     "number-input": [
       "@compmd/core"
+    ],
+    "qr-code": [
+      "@comp-markdown/qr-code"
+    ],
+    "qr-contact": [
+      "@comp-markdown/qr-code"
+    ],
+    "qr-event": [
+      "@comp-markdown/qr-code"
+    ],
+    "qr-phone": [
+      "@comp-markdown/qr-code"
+    ],
+    "qr-place": [
+      "@comp-markdown/qr-code"
+    ],
+    "qr-sms": [
+      "@comp-markdown/qr-code"
+    ],
+    "qr-wifi": [
+      "@comp-markdown/qr-code"
     ],
     "rating": [
       "@comp-markdown/rating"
