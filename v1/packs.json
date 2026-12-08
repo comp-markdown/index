@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "generated": "2026-12-08T07:39:51.538Z",
-  "downloadsCounted": "2026-12-08T07:39:51.538Z",
+  "generated": "2026-12-08T20:22:23.999Z",
+  "downloadsCounted": "2026-12-08T20:22:23.999Z",
   "packs": [
     {
       "name": "@compmd/basics",
@@ -271,8 +271,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 490,
-        "month": 964
+        "week": 361,
+        "month": 1014
       }
     },
     {
@@ -297,8 +297,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 573,
-        "month": 573
+        "week": 625,
+        "month": 625
       }
     },
     {
@@ -324,8 +324,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 879,
-        "month": 1368
+        "week": 687,
+        "month": 1413
       }
     },
     {
@@ -353,8 +353,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 1179,
-        "month": 1179
+        "week": 1236,
+        "month": 1236
       }
     },
     {
@@ -380,7 +380,11 @@
       ],
       "versions": [
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 433,
+        "month": 433
+      }
     },
     {
       "name": "@comp-markdown/chord-sheet",
@@ -410,7 +414,11 @@
       ],
       "versions": [
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 403,
+        "month": 403
+      }
     },
     {
       "name": "@comp-markdown/columns",
@@ -436,8 +444,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 806,
-        "month": 1289
+        "week": 632,
+        "month": 1311
       }
     },
     {
@@ -464,8 +472,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 595,
-        "month": 595
+        "week": 787,
+        "month": 787
       }
     },
     {
@@ -493,8 +501,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 488,
-        "month": 967
+        "week": 492,
+        "month": 1150
       }
     },
     {
@@ -520,8 +528,8 @@
         "0.2.0"
       ],
       "downloads": {
-        "week": 486,
-        "month": 965
+        "week": 330,
+        "month": 987
       }
     },
     {
@@ -545,7 +553,11 @@
       "preview": "packs/@comp-markdown/graphviz/0.1.0/preview.png",
       "versions": [
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 524,
+        "month": 524
+      }
     },
     {
       "name": "@comp-markdown/jq",
@@ -570,7 +582,11 @@
       ],
       "versions": [
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 452,
+        "month": 452
+      }
     },
     {
       "name": "@comp-markdown/link-card",
@@ -596,8 +612,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 496,
-        "month": 959
+        "week": 337,
+        "month": 979
       }
     },
     {
@@ -635,8 +651,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 1400,
-        "month": 3598
+        "week": 1418,
+        "month": 3817
       }
     },
     {
@@ -664,7 +680,11 @@
       ],
       "versions": [
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 381,
+        "month": 381
+      }
     },
     {
       "name": "@comp-markdown/qr-code",
@@ -729,7 +749,11 @@
       "versions": [
         "0.2.0",
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 658,
+        "month": 658
+      }
     },
     {
       "name": "@comp-markdown/rating",
@@ -755,8 +779,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 475,
-        "month": 966
+        "week": 317,
+        "month": 988
       }
     },
     {
@@ -783,8 +807,8 @@
         "0.2.0"
       ],
       "downloads": {
-        "week": 488,
-        "month": 984
+        "week": 337,
+        "month": 1007
       }
     },
     {
@@ -821,8 +845,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 471,
-        "month": 939
+        "week": 488,
+        "month": 1128
       }
     },
     {
@@ -847,8 +871,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 611,
-        "month": 611
+        "week": 629,
+        "month": 629
       }
     },
     {
@@ -881,11 +905,7 @@
         "0.2.0",
         "0.1.1",
         "0.1.0"
-      ],
-      "downloads": {
-        "week": 980,
-        "month": 1749
-      }
+      ]
     },
     {
       "name": "@comp-markdown/word-cloud",
@@ -907,11 +927,7 @@
       "preview": "packs/@comp-markdown/word-cloud/0.1.0/preview.png",
       "versions": [
         "0.1.0"
-      ],
-      "downloads": {
-        "week": 621,
-        "month": 621
-      }
+      ]
     }
   ]
 }
