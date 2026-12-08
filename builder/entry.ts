@@ -230,8 +230,11 @@ export function makeEntry(name: string, published: PublishedVersion, checked: Ch
     files[path] = bytes;
     return path;
   };
+  // A pack without a picture of itself isn't listed (docs/pack-index.md, decision 11): the version gets no entry.
   const previewPath = stringOr(compmd.preview) === undefined ? undefined : inPack(compmd.preview as string);
-  const preview = previewPath === undefined ? undefined : keptPicture(previewPath, "its picture");
+  if (previewPath === undefined) throw new Error("it names no picture, `compmd.preview`: the index lists no pack without one");
+  const preview = keptPicture(previewPath, "its picture");
+  if (preview === undefined) throw new Error(`${notes.pop() ?? "its picture is left out"}, and the index lists no pack without one`);
   const previews: Record<string, string> = {};
   const componentPictures = typeof compmd.previews === "object" && compmd.previews !== null ? Object.entries(compmd.previews) : [];
   for (const [component, path] of componentPictures) {

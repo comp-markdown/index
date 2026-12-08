@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
@@ -53,7 +53,7 @@ describe("buildIndex", () => {
   it("writes an entry for each listed version, with its demo's files and picture, and the lists", async () => {
     const root = freshRoot();
     const report = await buildIndex(root, LISTED, source);
-    assert.deepEqual(report.built, ["@kit/badge@1.0.0", "@kit/badge@1.1.0", "@kit/plain@1.0.0"]);
+    assert.deepEqual(report.built, ["@kit/badge@1.0.0", "@kit/plain@1.0.0"]);
     assert.deepEqual(
       readJson<Entry>(root, "packs/@kit/plain/1.0.0.json").components.map(({ name, kind, language, signature }) => [name, kind, language, signature?.doc]),
       [
@@ -78,15 +78,16 @@ describe("buildIndex", () => {
     assert.equal(readFileSync(join(root, "packs/@kit/badge/1.0.0/data/stops.csv"), "utf8"), "name\nQuay\n");
     assert.deepEqual([...readFileSync(join(root, "packs/@kit/badge/1.0.0/preview.png"))], [...PNG]);
 
-    assert.equal(readJson<Entry>(root, "packs/@kit/badge/1.1.0.json").preview, undefined);
-    assert.deepEqual(report.notes, [{ version: "@kit/badge@1.1.0", note: "its picture, preview.png, is left out: it isn't a PNG, WebP or JPEG file" }]);
+    // 1.1.0's picture isn't one: the index lists no pack without one, so that version has no entry.
+    assert.equal(existsSync(join(root, "packs/@kit/badge/1.1.0.json")), false);
+    assert.deepEqual(report.notes, []);
 
     assert.deepEqual(readJson(root, "packs.json"), {
       format: 1,
       generated: NOW,
       packs: [
-        { name: "@kit/badge", category: "text", summary: "A small label.", components: ["badge"], componentSummaries: [{ name: "badge", summary: "A small label." }], versions: ["1.1.0", "1.0.0"] },
-        { name: "@kit/plain", components: ["plain", "dial"], componentSummaries: [{ name: "plain" }, { name: "dial", summary: "A dial." }], versions: ["1.0.0"] },
+        { name: "@kit/badge", category: "text", summary: "A small label.", components: ["badge"], componentSummaries: [{ name: "badge", summary: "A small label." }], preview: "packs/@kit/badge/1.0.0/preview.png", versions: ["1.0.0"] },
+        { name: "@kit/plain", components: ["plain", "dial"], componentSummaries: [{ name: "plain" }, { name: "dial", summary: "A dial." }], preview: "packs/@kit/plain/1.0.0/preview.png", versions: ["1.0.0"] },
       ],
     });
     assert.deepEqual(readJson(root, "names.json"), { format: 1, names: { badge: ["@kit/badge"], dial: ["@kit/plain"], plain: ["@kit/plain"] } });
@@ -97,12 +98,13 @@ describe("buildIndex", () => {
     const report = await buildIndex(root, LISTED, source);
     assert.deepEqual(
       report.failed.map(({ version }) => version),
-      ["@kit/broken@1.0.0", "@kit/bad@1.0.0"],
+      ["@kit/badge@1.1.0", "@kit/broken@1.0.0", "@kit/bad@1.0.0"],
     );
-    assert.match(report.failed[0]?.reason ?? "", /integrity/i);
-    assert.match(report.failed[1]?.reason ?? "", /F002/);
+    assert.match(report.failed[0]?.reason ?? "", /its picture, preview.png, is left out: it isn't a PNG, WebP or JPEG file, and the index lists no pack without one/);
+    assert.match(report.failed[1]?.reason ?? "", /integrity/i);
+    assert.match(report.failed[2]?.reason ?? "", /F002/);
     assert.deepEqual(readdirSync(join(root, "packs/@kit")).sort(), ["badge", "plain"]);
-    assert.match(reportText(report), /3 built, 2 failed, 0 withdrawn/);
+    assert.match(reportText(report), /2 built, 3 failed, 0 withdrawn/);
   });
 
   it("writes an entry once: a second run builds nothing and writes the same files", async () => {
@@ -118,7 +120,7 @@ describe("buildIndex", () => {
     const root = freshRoot();
     await buildIndex(root, LISTED, source);
     const report = await buildIndex(root, { packs: [], withdrawn: [{ name: "@kit/badge", reason: "Its author asked." }] }, { ...source, now: "2026-12-03T00:00:00.000Z" });
-    assert.deepEqual(report.withdrawn.map(({ version }) => version).sort(), ["@kit/badge@1.0.0", "@kit/badge@1.1.0", "@kit/plain@1.0.0"]);
+    assert.deepEqual(report.withdrawn.map(({ version }) => version).sort(), ["@kit/badge@1.0.0", "@kit/plain@1.0.0"]);
     assert.deepEqual(readJson<Entry>(root, "packs/@kit/badge/1.0.0.json").withdrawn, { reason: "Its author asked.", at: "2026-12-03T00:00:00.000Z" });
     assert.equal(readJson<Entry>(root, "packs/@kit/plain/1.0.0.json").withdrawn?.reason, "it is no longer listed");
     assert.deepEqual(readJson(root, "packs.json"), { format: 1, generated: "2026-12-03T00:00:00.000Z", packs: [] });
@@ -136,7 +138,7 @@ describe("buildIndex", () => {
     const root = freshRoot();
     const withBuiltIns: Source = { registry: source.registry, fetch: source.fetch, maxPackSize: source.maxPackSize, now: NOW, processorVersion: "9.9.9" };
     const report = await buildIndex(root, { packs: [{ name: "@kit/badge" }], withdrawn: [] }, withBuiltIns);
-    assert.deepEqual(report.built, ["@kit/badge@1.0.0", "@kit/badge@1.1.0", "@compmd/core@9.9.9", "@compmd/basics@9.9.9"]);
+    assert.deepEqual(report.built, ["@kit/badge@1.0.0", "@compmd/core@9.9.9", "@compmd/basics@9.9.9"]);
 
     const core = readJson<Entry>(root, "packs/@compmd/core/9.9.9.json");
     assert.equal(core.builtIn, true);

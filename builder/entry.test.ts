@@ -10,7 +10,7 @@ initSync({ module: readFileSync(new URL(import.meta.resolve("@compmd/processor/c
 
 /** `badge` 1.0.0's files as the builder has them once checked, with `previews` in its `compmd` object. */
 function checked(previews: unknown, files: Record<string, string | Uint8Array> = {}): CheckedFiles {
-  const served = badge("1.0.0", { files, manifest: { compmd: { document: "./index.comp.md", previews } } }).files;
+  const served = badge("1.0.0", { files, manifest: { compmd: { document: "./index.comp.md", preview: "./preview.png", previews } } }).files;
   const text: Record<string, string> = {};
   const binary: Record<string, Uint8Array> = {};
   for (const [path, content] of Object.entries(served)) {
@@ -90,6 +90,14 @@ describe("makeEntry", () => {
     assert.deepEqual(makeEntry("@kit/badge", VERSION, checked({ badge: 3 }), NOW).notes, ["the picture of badge is left out: it names no path"]);
   });
 
+  it("makes no entry for a version that names no picture of the pack, or one that breaks the picture rules", () => {
+    const files = checked(undefined);
+    files.text["package.json"] = JSON.stringify({ name: "@kit/badge", version: "1.0.0", compmd: { document: "./index.comp.md" } });
+    assert.throws(() => makeEntry("@kit/badge", VERSION, files, NOW), /it names no picture, `compmd.preview`: the index lists no pack without one/);
+    const broken = checked(undefined, { "preview.png": "not a picture" });
+    assert.throws(() => makeEntry("@kit/badge", VERSION, broken, NOW), /its picture, preview.png, is left out: it isn't a PNG, WebP or JPEG file, and the index lists no pack without one/);
+  });
+
   it("gives the functions the document exports, in its order, each with its header", () => {
     const entry = makeEntry("@kit/badge", VERSION, withDocument(functionsDocument("[shout, whisper]")), NOW).entry;
     assert.deepEqual(entry.functions, [
@@ -115,7 +123,7 @@ describe("makeEntry", () => {
   it("gives the pack's category when it is a label, any label, and none otherwise", () => {
     const withCategory = (category: unknown) => {
       const files = checked(undefined);
-      files.text["package.json"] = JSON.stringify({ name: "@kit/badge", version: "1.0.0", compmd: { document: "./index.comp.md", category } });
+      files.text["package.json"] = JSON.stringify({ name: "@kit/badge", version: "1.0.0", compmd: { document: "./index.comp.md", preview: "./preview.png", category } });
       return makeEntry("@kit/badge", VERSION, files, NOW).entry.category;
     };
     assert.equal(withCategory("maps"), "maps");

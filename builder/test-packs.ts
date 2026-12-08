@@ -86,7 +86,8 @@ export function badge(version: string, changes: BadgeChanges = {}): ServedVersio
  */
 export const plain: ServedVersion = {
   files: {
-    "package.json": JSON.stringify({ name: "@kit/plain", version: "1.0.0", compmd: "./plain.comp.md" }),
+    "package.json": JSON.stringify({ name: "@kit/plain", version: "1.0.0", compmd: { document: "./plain.comp.md", preview: "./preview.png" } }),
+    "preview.png": PNG,
     "plain.comp.md": [
       "---",
       "md:",

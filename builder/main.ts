@@ -8,6 +8,8 @@ import { DEFAULT_MAX_PACK_SIZE } from "@compmd/registry";
 import { buildIndex, reportText } from "./build.ts";
 import { NPM_DOWNLOADS } from "./downloads.ts";
 import { readListing } from "./listing.ts";
+import type { PacksList } from "./lists.ts";
+import { picturelessPacks } from "./pictureless-packs.ts";
 
 const NPM = "https://registry.npmjs.org/";
 
@@ -20,3 +22,8 @@ initSync({ module: readFileSync(new URL(import.meta.resolve("@compmd/processor/c
 const listing = readListing(readFileSync(join(import.meta.dirname, "../listing.json"), "utf8"));
 const report = await buildIndex(root, listing, { registry: NPM, fetch: globalThis.fetch.bind(globalThis), maxPackSize: DEFAULT_MAX_PACK_SIZE, now: new Date().toISOString(), downloadsApi: NPM_DOWNLOADS });
 console.log(reportText(report));
+const pictureless = picturelessPacks(JSON.parse(readFileSync(join(root, "packs.json"), "utf8")) as PacksList);
+if (pictureless.length > 0) {
+  console.log(`\n## Listed without a picture\n\nThe index lists no pack without one (docs/pack-index.md, decision 11): ${pictureless.join(", ")}`);
+  process.exitCode = 1;
+}

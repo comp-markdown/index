@@ -7,7 +7,7 @@ It is an index, not a registry. Packs are npm packages, published to npm and fet
 ## List your pack
 
 1. Publish it to npm as a CompMD pack, as [*CompMD packs on a registry*](https://compmd.dev/spec/#registry) says: a scoped name, the `compmd` field in its `package.json`, and the keyword `compmd-pack`. [`npm create @compmd/pack`](https://github.com/comp-markdown/compmd/tree/main/npm-packages/create-pack) writes one that is.
-2. Give its `compmd` object a `category`, a `demo` and a `preview` (a picture of what it draws), so the index can show it well. All three are optional.
+2. Give its `compmd` object a `preview`, a picture of what its components draw: the index lists no pack without one. A `category` and a `demo` help it show the pack well, and are optional.
 3. Open a pull request here that adds its name to `listing.json`, in name order: `{ "name": "@you/charts", "listed": "<today>", "by": "<you>" }`.
 
 Once it is merged, every version of the pack, and each one you publish later, gets its entry within the hour. You never come back for a new version.
@@ -20,10 +20,10 @@ Once it is merged, every version of the pack, and each one you publish later, ge
 - each added pack is on npm, isn't listed already, and has the `compmd` field and the `compmd-pack` keyword;
 - its newest version builds an entry, by the index's own builder: its tarball matches its integrity and is within 10 MB, and its document processes without an error. The comment shows what the entry says;
 - its licence is an SPDX licence;
-- its picture, when it names one, is a PNG, WebP or JPEG of at most 200 KB, and its demo, when it names one, processes with the pack;
+- it names a picture, a PNG, WebP or JPEG of at most 200 KB, and its demo, when it names one, processes with the pack;
 - a name close to a listed one, or in a CompMD scope, is flagged for the maintainer.
 
-**Then by the maintainer**: that the README and the picture describe the pack truthfully and don't pass it off as another's, and that nothing in it is plainly malicious.
+**Then by the maintainer**: that the picture is an appropriate one of the pack's components, that the README and the picture describe the pack truthfully and don't pass it off as another's, and that nothing in it is plainly malicious.
 
 Being listed says a pack is a pack and is described truthfully. It says nothing of its code's quality and grants it no trust: a host runs a listed pack at the level its own configuration gives, the strict sandbox by default.
 
@@ -43,7 +43,7 @@ npm test              # against a registry served from the test
 npm run lint          # the type check
 ```
 
-Each run writes an entry for each listed version that has none, checked as a host checks a pack (its tarball against its integrity and the 10 MB cap), with its demo's files and picture; marks withdrawn the entries of a pack that left the listing and of a version npm deprecated or no longer has; and writes `packs.json` and `names.json` again. A version it can't build (no `compmd` field, a document with an F diagnostic) has no entry, is in the report, and is tried again next run.
+Each run writes an entry for each listed version that has none, checked as a host checks a pack (its tarball against its integrity and the 10 MB cap), with its demo's files and picture; marks withdrawn the entries of a pack that left the listing and of a version npm deprecated or no longer has; and writes `packs.json` and `names.json` again. A version it can't build (no `compmd` field, no picture, a document with an F diagnostic) has no entry, is in the report, and is tried again next run. The run fails while `packs.json` lists a pack with no picture.
 
 Once a day it counts each listed pack's npm downloads, over the last week and the last month, from npm's public downloads API, and `packs.json` gives them as `downloads: {week, month}` on each pack, with `downloadsCounted`, when they were counted: this index's own keys, which the format doesn't define and a client may ignore. A pack npm gives no count for keeps its last one, with a line in the report; the built-ins have none. npm's counts include CI and mirrors: they show a trend, not a number of people.
 
