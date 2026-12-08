@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "generated": "2026-12-08T20:22:23.999Z",
-  "downloadsCounted": "2026-12-08T20:22:23.999Z",
+  "generated": "2026-12-08T23:13:17.362Z",
+  "downloadsCounted": "2026-12-08T23:13:17.362Z",
   "packs": [
     {
       "name": "@compmd/basics",
@@ -378,7 +378,9 @@
           ]
         }
       ],
+      "preview": "packs/@comp-markdown/chord/0.1.1/preview.png",
       "versions": [
+        "0.1.1",
         "0.1.0"
       ],
       "downloads": {
@@ -412,7 +414,9 @@
           ]
         }
       ],
+      "preview": "packs/@comp-markdown/chord-sheet/0.1.1/preview.png",
       "versions": [
+        "0.1.1",
         "0.1.0"
       ],
       "downloads": {
@@ -580,7 +584,9 @@
           ]
         }
       ],
+      "preview": "packs/@comp-markdown/jq/0.1.1/preview.png",
       "versions": [
+        "0.1.1",
         "0.1.0"
       ],
       "downloads": {
@@ -678,7 +684,9 @@
           ]
         }
       ],
+      "preview": "packs/@comp-markdown/music-abc/0.1.1/preview.png",
       "versions": [
+        "0.1.1",
         "0.1.0"
       ],
       "downloads": {
