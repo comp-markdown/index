@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "generated": "2026-12-10T09:31:46.936Z",
-  "downloadsCounted": "2026-12-10T09:31:46.936Z",
+  "generated": "2026-12-10T21:00:30.161Z",
+  "downloadsCounted": "2026-12-10T21:00:30.161Z",
   "packs": [
     {
       "name": "@compmd/basics",
@@ -17,7 +17,7 @@
         {
           "name": "foldable",
           "summary": "A section the reader folds and unfolds, its content under its summary.",
-          "preview": "packs/@compmd/basics/0.17.0/previews/foldable.png",
+          "preview": "packs/@compmd/basics/0.18.0/previews/foldable.png",
           "category": "layout",
           "keywords": [
             "collapse",
@@ -31,7 +31,7 @@
         {
           "name": "steps",
           "summary": "Numbered steps, for a how-to. An ordered list in it is drawn as steps, each item a number on the line that joins them; its fallback is the list itself.",
-          "preview": "packs/@compmd/basics/0.17.0/previews/steps.png",
+          "preview": "packs/@compmd/basics/0.18.0/previews/steps.png",
           "category": "layout",
           "keywords": [
             "numbered",
@@ -45,7 +45,7 @@
         {
           "name": "tabs",
           "summary": "Tabs, one shown at a time, the reader choosing which by its label. Each `tab` in it is one; a code group is tabs that each hold a code block.",
-          "preview": "packs/@compmd/basics/0.17.0/previews/tabs.png",
+          "preview": "packs/@compmd/basics/0.18.0/previews/tabs.png",
           "category": "layout",
           "parts": [
             "tab"
@@ -60,8 +60,9 @@
           ]
         }
       ],
-      "preview": "packs/@compmd/basics/0.17.0/preview.png",
+      "preview": "packs/@compmd/basics/0.18.0/preview.png",
       "versions": [
+        "0.18.0",
         "0.17.0",
         "0.15.0"
       ]
@@ -88,7 +89,7 @@
         {
           "name": "box",
           "summary": "A box around blocks, laid out by `display`: one after another (`block`), in a row or a column (`flex`), or on a",
-          "preview": "packs/@compmd/core/0.17.0/previews/box.png",
+          "preview": "packs/@compmd/core/0.18.0/previews/box.png",
           "category": "layout",
           "keywords": [
             "border",
@@ -102,7 +103,7 @@
         {
           "name": "date-input",
           "summary": "A date the reader picks, for the input it is bound to: a field on an interactive page, the value as text",
-          "preview": "packs/@compmd/core/0.17.0/previews/date-input.png",
+          "preview": "packs/@compmd/core/0.18.0/previews/date-input.png",
           "category": "logic",
           "keywords": [
             "input",
@@ -115,7 +116,7 @@
         {
           "name": "each",
           "summary": "Repeats its blocks once for each item of `in`, which they read by its `as` name, with `md.loop` (`index`,",
-          "preview": "packs/@compmd/core/0.17.0/previews/each.png",
+          "preview": "packs/@compmd/core/0.18.0/previews/each.png",
           "category": "logic",
           "keywords": [
             "loop",
@@ -128,7 +129,7 @@
         {
           "name": "grid",
           "summary": "Blocks on a grid: as many to a row as fit, each column at least `min` wide, or on the columns and areas you give.",
-          "preview": "packs/@compmd/core/0.17.0/previews/grid.png",
+          "preview": "packs/@compmd/core/0.18.0/previews/grid.png",
           "category": "layout",
           "keywords": [
             "columns",
@@ -141,7 +142,7 @@
         {
           "name": "if",
           "summary": "Shows its blocks when `when` is true, and its `else` slot when it is false. When only a value differs, an",
-          "preview": "packs/@compmd/core/0.17.0/previews/if.png",
+          "preview": "packs/@compmd/core/0.18.0/previews/if.png",
           "category": "logic",
           "keywords": [
             "condition",
@@ -153,7 +154,7 @@
         {
           "name": "number-input",
           "summary": "A number the reader sets, for the input it is bound to: a field on an interactive page, the value as text",
-          "preview": "packs/@compmd/core/0.17.0/previews/number-input.png",
+          "preview": "packs/@compmd/core/0.18.0/previews/number-input.png",
           "category": "logic",
           "keywords": [
             "input",
@@ -166,7 +167,7 @@
         {
           "name": "row",
           "summary": "Blocks side by side, wrapping onto a new line when there isn't room.",
-          "preview": "packs/@compmd/core/0.17.0/previews/row.png",
+          "preview": "packs/@compmd/core/0.18.0/previews/row.png",
           "category": "layout",
           "keywords": [
             "columns",
@@ -179,7 +180,7 @@
         {
           "name": "select-input",
           "summary": "One of an enum's members, which the reader picks, for the input it is bound to: a list of choices on an",
-          "preview": "packs/@compmd/core/0.17.0/previews/select-input.png",
+          "preview": "packs/@compmd/core/0.18.0/previews/select-input.png",
           "category": "logic",
           "keywords": [
             "input",
@@ -192,7 +193,7 @@
         {
           "name": "stack",
           "summary": "Blocks top to bottom, with a space between them.",
-          "preview": "packs/@compmd/core/0.17.0/previews/stack.png",
+          "preview": "packs/@compmd/core/0.18.0/previews/stack.png",
           "category": "layout",
           "keywords": [
             "vertical",
@@ -205,7 +206,7 @@
         {
           "name": "text-input",
           "summary": "Text the reader writes, for the input it is bound to: a field on an interactive page, the value as text",
-          "preview": "packs/@compmd/core/0.17.0/previews/text-input.png",
+          "preview": "packs/@compmd/core/0.18.0/previews/text-input.png",
           "category": "logic",
           "keywords": [
             "input",
@@ -218,7 +219,7 @@
         {
           "name": "toggle-input",
           "summary": "Yes or no, which the reader switches, for the input it is bound to: a switch on an interactive page, the value",
-          "preview": "packs/@compmd/core/0.17.0/previews/toggle-input.png",
+          "preview": "packs/@compmd/core/0.18.0/previews/toggle-input.png",
           "category": "logic",
           "keywords": [
             "input",
@@ -231,7 +232,7 @@
         {
           "name": "value",
           "summary": "Computed text in prose: what an expression gives, where `{{…}}` takes only paths. The text in `[…]` is what a",
-          "preview": "packs/@compmd/core/0.17.0/previews/value.png",
+          "preview": "packs/@compmd/core/0.18.0/previews/value.png",
           "category": "data",
           "keywords": [
             "computed",
@@ -242,8 +243,9 @@
           ]
         }
       ],
-      "preview": "packs/@compmd/core/0.17.0/preview.png",
+      "preview": "packs/@compmd/core/0.18.0/preview.png",
       "versions": [
+        "0.18.0",
         "0.17.0",
         "0.15.0"
       ]
@@ -271,8 +273,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 359,
-        "month": 1029
+        "week": 153,
+        "month": 1035
       }
     },
     {
@@ -297,8 +299,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 635,
-        "month": 635
+        "week": 180,
+        "month": 644
       }
     },
     {
@@ -324,8 +326,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 548,
-        "month": 1456
+        "week": 279,
+        "month": 1461
       }
     },
     {
@@ -353,8 +355,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 1242,
-        "month": 1242
+        "week": 756,
+        "month": 1255
       }
     },
     {
@@ -384,8 +386,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 608,
-        "month": 608
+        "week": 654,
+        "month": 654
       }
     },
     {
@@ -420,8 +422,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 582,
-        "month": 582
+        "week": 625,
+        "month": 625
       }
     },
     {
@@ -448,8 +450,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 505,
-        "month": 1366
+        "week": 278,
+        "month": 1375
       }
     },
     {
@@ -476,8 +478,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 813,
-        "month": 813
+        "week": 344,
+        "month": 828
       }
     },
     {
@@ -505,8 +507,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 497,
-        "month": 1171
+        "week": 306,
+        "month": 1191
       }
     },
     {
@@ -532,8 +534,8 @@
         "0.2.0"
       ],
       "downloads": {
-        "week": 330,
-        "month": 1001
+        "week": 128,
+        "month": 1008
       }
     },
     {
@@ -559,8 +561,57 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 542,
-        "month": 542
+        "week": 559,
+        "month": 559
+      }
+    },
+    {
+      "name": "@comp-markdown/guitar-tab",
+      "category": "music",
+      "summary": "A CompMD pack that draws guitar tabs and scores from Guitar Pro files, MusicXML or ```alphatex blocks with alphaTab, in the host's strict sandbox.",
+      "components": [
+        "alphatex",
+        "guitar-tab"
+      ],
+      "componentSummaries": [
+        {
+          "name": "alphatex",
+          "summary": "Draws every ` ```alphatex ` block of the document, a tab written in alphaTex, with alphaTab; a reader without it sees",
+          "keywords": [
+            "guitar",
+            "tab",
+            "tablature",
+            "alphatex",
+            "score",
+            "music",
+            "guitar-pro",
+            "musicxml"
+          ]
+        },
+        {
+          "name": "guitar-tab",
+          "summary": "A guitar tab or a score from a Guitar Pro file (versions 3 to 8) or a MusicXML file, drawn with alphaTab. Its fallback",
+          "keywords": [
+            "guitar",
+            "tab",
+            "tablature",
+            "score",
+            "sheet music",
+            "guitar pro",
+            "musicxml",
+            "music",
+            "guitar-pro",
+            "alphatex"
+          ]
+        }
+      ],
+      "preview": "packs/@comp-markdown/guitar-tab/0.1.1/preview.png",
+      "versions": [
+        "0.1.1"
+      ],
+      "downloads": {
+        "week": 668,
+        "month": 668
       }
     },
     {
@@ -590,8 +641,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 617,
-        "month": 617
+        "week": 654,
+        "month": 654
       }
     },
     {
@@ -618,8 +669,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 336,
-        "month": 993
+        "week": 131,
+        "month": 1002
       }
     },
     {
@@ -657,8 +708,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 1287,
-        "month": 3869
+        "week": 1031,
+        "month": 3840
       }
     },
     {
@@ -690,8 +741,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 559,
-        "month": 559
+        "week": 601,
+        "month": 601
       }
     },
     {
@@ -759,8 +810,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 690,
-        "month": 690
+        "week": 702,
+        "month": 702
       }
     },
     {
@@ -787,8 +838,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 315,
-        "month": 1001
+        "week": 118,
+        "month": 1011
       }
     },
     {
@@ -815,8 +866,8 @@
         "0.2.0"
       ],
       "downloads": {
-        "week": 333,
-        "month": 1020
+        "week": 128,
+        "month": 1028
       }
     },
     {
@@ -853,8 +904,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 493,
-        "month": 1147
+        "week": 311,
+        "month": 1165
       }
     },
     {
@@ -877,11 +928,7 @@
       "preview": "packs/@comp-markdown/weather/0.1.0/preview.png",
       "versions": [
         "0.1.0"
-      ],
-      "downloads": {
-        "week": 641,
-        "month": 641
-      }
+      ]
     },
     {
       "name": "@comp-markdown/wireframe",

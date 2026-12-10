@@ -1,6 +1,9 @@
 {
   "format": 1,
   "names": {
+    "alphatex": [
+      "@comp-markdown/guitar-tab"
+    ],
     "badge": [
       "@comp-markdown/badge"
     ],
@@ -51,6 +54,9 @@
     ],
     "grid": [
       "@compmd/core"
+    ],
+    "guitar-tab": [
+      "@comp-markdown/guitar-tab"
     ],
     "if": [
       "@compmd/core"

@@ -1,0 +1,721 @@
+{
+  "format": 1,
+  "name": "@compmd/core",
+  "version": "0.18.0",
+  "builtIn": true,
+  "description": "The processor's own components, which every document can name: boxes and layout, conditions and lists, values and inputs.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/comp-markdown/compmd",
+  "homepage": "https://compmd.dev/",
+  "components": [
+    {
+      "name": "box",
+      "kind": "host",
+      "signature": {
+        "params": [
+          {
+            "name": "display",
+            "type": {
+              "enum": [
+                "block",
+                "flex",
+                "grid",
+                "contents"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "block"
+            },
+            "doc": "How the box lays out its blocks: `block`, one after another; `flex`, in a row or a column (`flex-direction`);\n`grid`, on a grid. `contents`, on a definition's fence only, gives the component no box.\n"
+          },
+          {
+            "name": "flex-direction",
+            "type": {
+              "enum": [
+                "row",
+                "column"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "row"
+            },
+            "doc": "With `display=flex`, `row` lays the blocks side by side and `column` top to bottom."
+          },
+          {
+            "name": "gap",
+            "type": "space",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "none"
+            },
+            "doc": "The space between the blocks, `none`, `s`, `m`, `l` or a length."
+          },
+          {
+            "name": "align-items",
+            "type": {
+              "enum": [
+                "start",
+                "center",
+                "end",
+                "stretch"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "stretch"
+            },
+            "doc": "Where the blocks sit across the layout, at its `start`, `center` or `end`, or `stretch`ed across it."
+          },
+          {
+            "name": "justify-content",
+            "type": {
+              "enum": [
+                "start",
+                "center",
+                "end",
+                "between",
+                "around",
+                "space-between",
+                "space-around"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "start"
+            },
+            "doc": "With `display=flex`, where the blocks sit along the layout; `between` and `around` share out the space left\n(`space-between`, `space-around`).\n"
+          },
+          {
+            "name": "flex-wrap",
+            "type": {
+              "enum": [
+                "wrap",
+                "nowrap"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "nowrap"
+            },
+            "doc": "With `display=flex`, whether blocks that don't fit go on a new line (`wrap`) or stay on one (`nowrap`)."
+          },
+          {
+            "name": "grid-template-columns",
+            "type": "tracks",
+            "optional": true,
+            "default": null,
+            "doc": "With `display=grid`, the columns, as CSS writes them: `\"12rem 1fr\"`, `\"repeat(3, 1fr)\"`."
+          },
+          {
+            "name": "grid-template-rows",
+            "type": "tracks",
+            "optional": true,
+            "default": null,
+            "doc": "With `display=grid`, the rows, as CSS writes them."
+          },
+          {
+            "name": "grid-auto-rows",
+            "type": "tracks",
+            "optional": true,
+            "default": null,
+            "doc": "With `display=grid`, the height of the rows no template gives: `1fr` makes each as tall as the tallest."
+          },
+          {
+            "name": "grid-template-areas",
+            "type": "areas",
+            "optional": true,
+            "default": null,
+            "doc": "With `display=grid`, named areas in quoted rows, which blocks are placed in with `grid-area`:\n`\"'head head' 'side main'\"`.\n"
+          }
+        ],
+        "slots": [
+          {
+            "name": "default",
+            "doc": "The blocks it lays out, each top-level block one item."
+          }
+        ],
+        "headings": "relative",
+        "doc": "A box around blocks, laid out by `display`: one after another (`block`), in a row or a column (`flex`), or on a\ngrid (`grid`). It is the layout the processor draws; `stack`, `row` and `grid` are boxes. A box is also how\nseveral blocks take the common params together: a padding, a border, a background.\n",
+        "examples": [
+          "::: box {padding=m border=subtle border-radius=m}\n**Opening hours**\n\nTuesday to Sunday, ten to six.\n::: /box\n"
+        ],
+        "category": "layout",
+        "keywords": [
+          "border",
+          "padding",
+          "background",
+          "card",
+          "panel",
+          "design"
+        ]
+      }
+    },
+    {
+      "name": "date-input",
+      "kind": "host",
+      "signature": {
+        "params": [
+          {
+            "name": "bind",
+            "type": {
+              "input": "date"
+            },
+            "optional": false,
+            "default": null,
+            "doc": "The input it sets, by name, declared under `md.inputs` with the type `date`."
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "doc": "A date the reader picks, for the input it is bound to: a field on an interactive page, the value as text\nelsewhere. The text in `[…]` is its label in a plain renderer; write the default into it.\n",
+        "examples": [
+          "---\nmd:\n  inputs:\n    from: date = (md.today())\n---\n\n:: date-input[From: today] {bind=from}\n"
+        ],
+        "category": "logic",
+        "keywords": [
+          "input",
+          "form",
+          "calendar",
+          "day",
+          "reader"
+        ]
+      }
+    },
+    {
+      "name": "each",
+      "kind": "host",
+      "signature": {
+        "params": [
+          {
+            "name": "in",
+            "type": "array",
+            "optional": false,
+            "default": null,
+            "doc": "The items, an expression: `in=(md.doc.stops)`."
+          },
+          {
+            "name": "as",
+            "type": "name",
+            "optional": false,
+            "default": null,
+            "doc": "The name each item has in the blocks, a CEL identifier (no `-`): `as=stop`."
+          },
+          {
+            "name": "join",
+            "type": {
+              "enum": [
+                "none",
+                "list",
+                "inline"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "none"
+            },
+            "doc": "How the iterations combine: `none`, their blocks one after another; `list`, one list, each iteration list\nitems; `inline`, one paragraph, each iteration one paragraph's text.\n"
+          },
+          {
+            "name": "sep",
+            "type": "string",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": " "
+            },
+            "doc": "With `join=inline`, the text between two iterations."
+          },
+          {
+            "name": "last",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "With `join=inline`, the text before the last iteration, `sep` unless given: `last=\" and \"`."
+          }
+        ],
+        "slots": [
+          {
+            "name": "default",
+            "each": "in",
+            "as": "as",
+            "doc": "The blocks repeated for each item, which read it by its `as` name, and `md.loop`."
+          },
+          {
+            "name": "before",
+            "doc": "Shown once above them, when there is at least one item: a heading."
+          },
+          {
+            "name": "empty",
+            "doc": "Shown in their place when there are no items."
+          }
+        ],
+        "headings": "relative",
+        "doc": "Repeats its blocks once for each item of `in`, which they read by its `as` name, with `md.loop` (`index`,\n`number`, `count`, `first`, `last`). `join` makes one list or one paragraph of them.\n",
+        "examples": [
+          "---\nstops: [the quay, the lighthouse, the old fort]\n---\n\n::: each {in=(md.doc.stops) as=stop join=list}\n- {{stop}}\n\n:: #before\n**On the walk:**\n::: /each\n"
+        ],
+        "category": "logic",
+        "keywords": [
+          "loop",
+          "repeat",
+          "list",
+          "for",
+          "data"
+        ]
+      }
+    },
+    {
+      "name": "grid",
+      "kind": "compmd",
+      "signature": {
+        "params": [
+          {
+            "name": "min",
+            "type": "length",
+            "optional": true,
+            "default": null,
+            "doc": "The narrowest a column may be: the grid makes as many columns as there is room for (`min=14rem`)."
+          },
+          {
+            "name": "gap",
+            "type": "space",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "none"
+            },
+            "doc": "The space between the blocks, `none`, `s`, `m`, `l` or a length."
+          },
+          {
+            "name": "align-items",
+            "type": {
+              "enum": [
+                "start",
+                "center",
+                "end",
+                "stretch"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "stretch"
+            },
+            "doc": "Where the blocks sit in their rows, at the `start`, `center` or `end`, or `stretch`ed to the row's height."
+          },
+          {
+            "name": "grid-template-columns",
+            "type": "tracks",
+            "optional": true,
+            "default": null,
+            "doc": "The columns, as CSS writes them, in place of `min`: `\"3fr 2fr\"`."
+          },
+          {
+            "name": "grid-template-rows",
+            "type": "tracks",
+            "optional": true,
+            "default": null,
+            "doc": "The rows, as CSS writes them."
+          },
+          {
+            "name": "grid-auto-rows",
+            "type": "tracks",
+            "optional": true,
+            "default": null,
+            "doc": "The height of the rows no template gives: `1fr` makes every row as tall as the tallest."
+          },
+          {
+            "name": "grid-template-areas",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "Named areas in quoted rows, which blocks are placed in with `grid-area`: `\"'head head' 'side main'\"`."
+          }
+        ],
+        "slots": [
+          {
+            "name": "default",
+            "doc": "The blocks, each top-level block one item."
+          }
+        ],
+        "headings": "relative",
+        "doc": "Blocks on a grid: as many to a row as fit, each column at least `min` wide, or on the columns and areas you give.\nWithout either, one column.\n",
+        "examples": [
+          "::: grid {min=10rem gap=m}\n::: box {padding=s border=subtle}\n**Monday:** the market\n::: /box\n\n::: box {padding=s border=subtle}\n**Tuesday:** the museum\n::: /box\n::: /grid\n"
+        ],
+        "category": "layout",
+        "keywords": [
+          "columns",
+          "cards",
+          "responsive",
+          "gallery",
+          "design"
+        ]
+      }
+    },
+    {
+      "name": "if",
+      "kind": "host",
+      "signature": {
+        "params": [
+          {
+            "name": "when",
+            "type": "boolean",
+            "optional": false,
+            "default": null,
+            "doc": "The condition, an expression: `when=(md.doc.draft)`."
+          }
+        ],
+        "slots": [
+          {
+            "name": "default",
+            "doc": "What shows when `when` is true."
+          },
+          {
+            "name": "else",
+            "doc": "What shows when it is false, after `:: #else`."
+          }
+        ],
+        "headings": "relative",
+        "doc": "Shows its blocks when `when` is true, and its `else` slot when it is false. When only a value differs, an\nexpression in a param is simpler: `tone=(done ? \"success\" : \"neutral\")`.\n",
+        "examples": [
+          "---\ndraft: true\n---\n\n::: if {when=(md.doc.draft)}\n**Draft:** not for sharing yet.\n:: #else\nPublished.\n::: /if\n"
+        ],
+        "category": "logic",
+        "keywords": [
+          "condition",
+          "show",
+          "hide",
+          "when"
+        ]
+      }
+    },
+    {
+      "name": "number-input",
+      "kind": "host",
+      "signature": {
+        "params": [
+          {
+            "name": "bind",
+            "type": {
+              "input": "number"
+            },
+            "optional": false,
+            "default": null,
+            "doc": "The input it sets, by name, declared under `md.inputs` with the type `number`."
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "doc": "A number the reader sets, for the input it is bound to: a field on an interactive page, the value as text\nelsewhere. The text in `[…]` is its label in a plain renderer; write the default into it.\n",
+        "examples": [
+          "---\nmd:\n  inputs:\n    guests: number = 2\n---\n\n:: number-input[Guests: 2] {bind=guests}\n\nA table for {{md.input.guests}}.\n"
+        ],
+        "category": "logic",
+        "keywords": [
+          "input",
+          "form",
+          "field",
+          "number",
+          "reader"
+        ]
+      }
+    },
+    {
+      "name": "row",
+      "kind": "compmd",
+      "signature": {
+        "params": [
+          {
+            "name": "gap",
+            "type": "space",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "none"
+            },
+            "doc": "The space between the blocks, `none`, `s`, `m`, `l` or a length."
+          },
+          {
+            "name": "align-items",
+            "type": {
+              "enum": [
+                "start",
+                "center",
+                "end",
+                "stretch"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "stretch"
+            },
+            "doc": "Where the blocks sit across the row, at its `start`, `center` or `end`, or `stretch`ed to its height."
+          },
+          {
+            "name": "justify-content",
+            "type": {
+              "enum": [
+                "start",
+                "center",
+                "end",
+                "between",
+                "around",
+                "space-between",
+                "space-around"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "start"
+            },
+            "doc": "Where the blocks sit along the row; `between` and `around` share out the space left."
+          },
+          {
+            "name": "flex-wrap",
+            "type": {
+              "enum": [
+                "wrap",
+                "nowrap"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "wrap"
+            },
+            "doc": "Whether blocks that don't fit go on a new line (`wrap`) or stay on one (`nowrap`)."
+          }
+        ],
+        "slots": [
+          {
+            "name": "default",
+            "doc": "The blocks, each top-level block one item."
+          }
+        ],
+        "headings": "relative",
+        "doc": "Blocks side by side, wrapping onto a new line when there isn't room.",
+        "examples": [
+          "::: row {gap=l}\n**Low tide:** 09:40\n\n**High tide:** 15:55\n::: /row\n"
+        ],
+        "category": "layout",
+        "keywords": [
+          "columns",
+          "side by side",
+          "horizontal",
+          "flex",
+          "design"
+        ]
+      }
+    },
+    {
+      "name": "select-input",
+      "kind": "host",
+      "signature": {
+        "params": [
+          {
+            "name": "bind",
+            "type": {
+              "input": "enum"
+            },
+            "optional": false,
+            "default": null,
+            "doc": "The input it sets, by name, declared under `md.inputs` with an enum type, whose members are the choices."
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "doc": "One of an enum's members, which the reader picks, for the input it is bound to: a list of choices on an\ninteractive page, the value as text elsewhere. The text in `[…]` is its label in a plain renderer; write the\ndefault into it.\n",
+        "examples": [
+          "---\nmd:\n  inputs:\n    walk: quay | lighthouse | fort = quay\n---\n\n:: select-input[Walk: quay] {bind=walk}\n"
+        ],
+        "category": "logic",
+        "keywords": [
+          "input",
+          "form",
+          "choice",
+          "dropdown",
+          "reader"
+        ]
+      }
+    },
+    {
+      "name": "stack",
+      "kind": "compmd",
+      "signature": {
+        "params": [
+          {
+            "name": "gap",
+            "type": "space",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "none"
+            },
+            "doc": "The space between the blocks, `none`, `s`, `m`, `l` or a length."
+          },
+          {
+            "name": "align-items",
+            "type": {
+              "enum": [
+                "start",
+                "center",
+                "end",
+                "stretch"
+              ]
+            },
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": "stretch"
+            },
+            "doc": "Where the blocks sit across the stack, at its `start`, `center` or `end`, or `stretch`ed across it."
+          }
+        ],
+        "slots": [
+          {
+            "name": "default",
+            "doc": "The blocks, each top-level block one item."
+          }
+        ],
+        "headings": "relative",
+        "doc": "Blocks top to bottom, with a space between them.",
+        "examples": [
+          "::: stack {gap=s}\n**The harbour walk**\n\nTwo hours, along the old quay and back by the lighthouse.\n::: /stack\n"
+        ],
+        "category": "layout",
+        "keywords": [
+          "vertical",
+          "list",
+          "spacing",
+          "flex",
+          "design"
+        ]
+      }
+    },
+    {
+      "name": "text-input",
+      "kind": "host",
+      "signature": {
+        "params": [
+          {
+            "name": "bind",
+            "type": {
+              "input": "string"
+            },
+            "optional": false,
+            "default": null,
+            "doc": "The input it sets, by name, declared under `md.inputs` with the type `string`."
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "doc": "Text the reader writes, for the input it is bound to: a field on an interactive page, the value as text\nelsewhere. The text in `[…]` is its label in a plain renderer; write the default into it.\n",
+        "examples": [
+          "---\nmd:\n  inputs:\n    name: string = friend\n---\n\n:: text-input[Your name: friend] {bind=name}\n\nHello, {{md.input.name}}.\n"
+        ],
+        "category": "logic",
+        "keywords": [
+          "input",
+          "form",
+          "field",
+          "type",
+          "reader"
+        ]
+      }
+    },
+    {
+      "name": "toggle-input",
+      "kind": "host",
+      "signature": {
+        "params": [
+          {
+            "name": "bind",
+            "type": {
+              "input": "boolean"
+            },
+            "optional": false,
+            "default": null,
+            "doc": "The input it sets, by name, declared under `md.inputs` with the type `boolean`."
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "doc": "Yes or no, which the reader switches, for the input it is bound to: a switch on an interactive page, the value\nas text elsewhere. The text in `[…]` is its label in a plain renderer; write the default into it.\n",
+        "examples": [
+          "---\nmd:\n  inputs:\n    tides: boolean = false\n---\n\n:: toggle-input[Show the tides: no] {bind=tides}\n\n::: if {when=(md.input.tides)}\nLow tide at 09:40, high tide at 15:55.\n::: /if\n"
+        ],
+        "category": "logic",
+        "keywords": [
+          "input",
+          "form",
+          "checkbox",
+          "switch",
+          "reader"
+        ]
+      }
+    },
+    {
+      "name": "value",
+      "kind": "host",
+      "signature": {
+        "params": [
+          {
+            "name": "of",
+            "type": "string",
+            "optional": false,
+            "default": null,
+            "doc": "The text, an expression; a number or a date goes through `string()` or a formatting function."
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "doc": "Computed text in prose: what an expression gives, where `{{…}}` takes only paths. The text in `[…]` is what a\nplain renderer shows, so write the value it normally gives.\n",
+        "examples": [
+          "---\nstops: [the quay, the lighthouse, the old fort]\n---\n\nThe walk has :value[3]{of=(string(size(md.doc.stops)))} stops.\n"
+        ],
+        "category": "data",
+        "keywords": [
+          "computed",
+          "expression",
+          "number",
+          "format",
+          "text"
+        ]
+      }
+    }
+  ],
+  "demo": {
+    "path": "demo.comp.md",
+    "files": [
+      "demo.comp.md",
+      "data/ports.yaml"
+    ]
+  },
+  "preview": "preview.png",
+  "previews": {
+    "box": "previews/box.png",
+    "date-input": "previews/date-input.png",
+    "each": "previews/each.png",
+    "grid": "previews/grid.png",
+    "if": "previews/if.png",
+    "number-input": "previews/number-input.png",
+    "row": "previews/row.png",
+    "select-input": "previews/select-input.png",
+    "stack": "previews/stack.png",
+    "text-input": "previews/text-input.png",
+    "toggle-input": "previews/toggle-input.png",
+    "value": "previews/value.png"
+  }
+}
