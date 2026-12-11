@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "name": "@comp-markdown/embed-file",
+  "version": "0.1.0",
+  "integrity": "sha512-Y2Xc5jkcmOKGfh6FKDdxzo8Obo2Gtf+tKzdhmu5FSDR6z4AEldcgLjEBTLRi3N5aYH/4KVfc35ZYA0AjCmpYUw==",
+  "published": "2026-12-11T23:08:06.658Z",
+  "unpackedSize": 76691,
+  "description": "A CompMD pack: embed-file, a file the document links shown as an attachment, its name, kind and size, with a Download button, in the host's strict sandbox; the component never reads the file.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/comp-markdown/compmd",
+  "homepage": "https://compmd.dev/",
+  "keywords": [
+    "compmd",
+    "compmd-pack",
+    "embed",
+    "attachment",
+    "file",
+    "download"
+  ],
+  "category": "media",
+  "components": [
+    {
+      "name": "embed-file",
+      "kind": "code",
+      "language": "js",
+      "signature": {
+        "params": [
+          {
+            "name": "src",
+            "type": "file",
+            "optional": false,
+            "default": null,
+            "doc": "The file, in the document's folder or on another site, which the reader allows first.",
+            "read": false
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "doc": "A file the document links, as an attachment with a Download button. Its fallback is a link to the file, for a reader\nwithout the pack; its text says what the file is.\n",
+        "examples": [
+          ":: embed-file[[The club's budget, as a spreadsheet](./files/budget.csv)] {src=./files/budget.csv}\n"
+        ],
+        "keywords": [
+          "attachment",
+          "file",
+          "download",
+          "spreadsheet",
+          "document"
+        ]
+      }
+    }
+  ],
+  "readme": "# @comp-markdown/embed-file\n\nA [CompMD](https://compmd.dev/) pack: `embed-file`, a file the document links, shown as an attachment: what it is, its name, kind and size, and a Download button. For minutes under a newsletter, a budget with a post, the slides after a talk. It runs in the host's strict sandbox and never reads the file: it gets the file's details, and the host offers the file itself.\n\n## Use it in a document\n\n```md\n---\nmd:\n  import:\n    - from: \"@comp-markdown/embed-file@0\"\n      names: [embed-file]\n---\n\n:: embed-file[[The club's budget, as a spreadsheet](./files/budget.csv)] {src=./files/budget.csv}\n```\n\n- **`src`** is the file, written as a link's address: in the document's folder, or on another site, which the reader allows first, as for an image.\n- **Its fallback** is what a reader without the pack gets: write it as a link to the file, as above, so they can still have it. Its text titles the card; without text, the file's name does.\n- **The card** shows the file's name, its kind (PDF, Spreadsheet, Document, Image, …, or its extension) and its size, written in the box's language. The size is left out when the host can't tell it: a server that gives no length, or one that compresses the file, as GitHub Pages does text files, whose length isn't the file's.\n- **Download** offers the reader the file, as the browser offers a download. The host saves it from where it is, only on the reader's click: the component can't make the reader save anything, and has no copy of the file to give.\n- **Any size:** the file isn't read, so no size cap applies to it.\n- **A file that can't be had** shows the fallback, the link, and the host reports it.\n- **On paper** the card prints without its button.\n\n## Size\n\n`dist/embed-file.js` is 4 KB minified (measured 2026-12-08): the component alone, with no library. A host fetches it once per version, and only for documents that import it.\n\n## Licences\n\nThe pack is Apache 2.0. It bundles nothing from npm.\n\n## Try it\n\nFrom the repository (`pnpm install` at its root first):\n\n```sh\npnpm --dir compmd-packs/embed-file dev     # the test page, demo.comp.md in host mode, each card in a strict frame\npnpm --dir compmd-packs/embed-file test    # the build, the component in happy-dom, and the test page in Chrome and WebKit\npnpm --dir compmd-packs/embed-file lint    # the type check\n```\n\nThe build, its checks and the test page are [`@compmd/pack`](https://github.com/comp-markdown/compmd/blob/main/npm-packages/pack/README.md)'s, as for any pack: the pack holds its one component in code (`src/embed-file.ts`), its signature, `demo.comp.md` and its tests.\n\n## Releases\n\nThe pack has its own version, for its component's params. `cargo make release-packs` tags it `embed-file-v<version>` and publishes it from CI (`RELEASING.md`).\n\n- **0.1.0:** the first version.\n",
+  "demo": {
+    "path": "demo.comp.md",
+    "files": [
+      "demo.comp.md"
+    ]
+  },
+  "preview": "preview.png"
+}

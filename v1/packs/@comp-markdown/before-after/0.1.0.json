@@ -1,0 +1,84 @@
+{
+  "format": 1,
+  "name": "@comp-markdown/before-after",
+  "version": "0.1.0",
+  "integrity": "sha512-09wG8xWImzhCe2aNYjubVpVFmcm1mM/bdW9Mrzkcqrrp10I/dP+H0YsV/XAzk+GwEn9DfaBWwuhPSgXF9kwIGw==",
+  "published": "2026-12-11T23:08:15.696Z",
+  "unpackedSize": 67717,
+  "description": "A CompMD pack: before-after, two images of one scene compared with a divider the reader drags, in the host's strict sandbox; side by side on paper.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/comp-markdown/compmd",
+  "homepage": "https://compmd.dev/",
+  "keywords": [
+    "compmd",
+    "compmd-pack",
+    "before-after",
+    "compare",
+    "image",
+    "slider"
+  ],
+  "category": "media",
+  "components": [
+    {
+      "name": "before-after",
+      "kind": "code",
+      "language": "js",
+      "signature": {
+        "params": [
+          {
+            "name": "before",
+            "type": "file",
+            "optional": false,
+            "default": null,
+            "doc": "The image before, which gives the box its shape.",
+            "accept": [
+              "image/*"
+            ]
+          },
+          {
+            "name": "after",
+            "type": "file",
+            "optional": false,
+            "default": null,
+            "doc": "The image after, of the same scene and shape.",
+            "accept": [
+              "image/*"
+            ]
+          },
+          {
+            "name": "start",
+            "type": "number",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": 50
+            },
+            "doc": "Where the divider starts, in percent of the width from the left."
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "doc": "Two images of one scene, compared with a divider the reader moves: the before on its left, the after on its right.\nIts fallback should say what changed, for a reader without the pack, and is what a screen reader reads.\n",
+        "examples": [
+          ":: before-after[The harbour wall before the repairs, cracked, and after, rebuilt] {before=./images/wall-before.svg after=./images/wall-after.svg}\n"
+        ],
+        "keywords": [
+          "before and after",
+          "compare",
+          "comparison",
+          "slider",
+          "image",
+          "photo"
+        ]
+      }
+    }
+  ],
+  "readme": "# @comp-markdown/before-after\n\nA [CompMD](https://compmd.dev/) pack: `before-after`, two images of one scene compared with a divider the reader drags. The image before shows on the divider's left, the image after on its right: a garden through the seasons, a room repainted, a photo retouched. It runs in the host's strict sandbox, with nothing fetched but the two images the document names.\n\n## Use it in a document\n\n```md\n---\nmd:\n  import:\n    - from: \"@comp-markdown/before-after@0\"\n      names: [before-after]\n---\n\n:: before-after[The harbour wall before the repairs, cracked, and after, rebuilt] {before=./images/wall-before.jpg after=./images/wall-after.jpg}\n```\n\n- **`before` and `after`** are image files, written as a link's address: in the document's folder, or on another site, which loads only once the reader allows it, as an image does. The before image gives the box its shape; the after image is drawn over it at the same size, so the two should be of one scene and shape.\n- **The divider** starts halfway, or where `start` says, in percent of the width from the left (`start=20`). A reader drags it from anywhere on the picture, clicks where it should go, or focuses it and presses the arrow keys. A round grip with two small arrows on the divider says it slides.\n- **Its fallback** is what a screen reader reads and what a reader without the pack gets: say what changed.\n- **A file that can't be had** (missing, or not an image) shows the fallback, and the host reports it.\n- **On paper** the two images print side by side, without the divider.\n\n## Size\n\n`dist/before-after.js` is 6 KB minified (measured 2026-12-08): the component alone, with no library. A host fetches it once per version, and only for documents that import it.\n\n## Licences\n\nThe pack is Apache 2.0. It bundles nothing from npm.\n\n## Try it\n\nFrom the repository (`pnpm install` at its root first):\n\n```sh\npnpm --dir compmd-packs/before-after dev     # the test page, demo.comp.md in host mode, each comparison in a strict frame\npnpm --dir compmd-packs/before-after test    # the build, the component in happy-dom, and the test page in Chrome and WebKit\npnpm --dir compmd-packs/before-after lint    # the type check\n```\n\nThe build, its checks and the test page are [`@compmd/pack`](https://github.com/comp-markdown/compmd/blob/main/npm-packages/pack/README.md)'s, as for any pack: the pack holds its one component in code (`src/before-after.ts`, on `draw`), its signature, `demo.comp.md` and its tests.\n\n## Releases\n\nThe pack has its own version, for its component's params. `cargo make release-packs` tags it `before-after-v<version>` and publishes it from CI (`RELEASING.md`).\n\n- **0.1.0:** the first version.\n",
+  "demo": {
+    "path": "demo.comp.md",
+    "files": [
+      "demo.comp.md"
+    ]
+  },
+  "preview": "preview.png"
+}

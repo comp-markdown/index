@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "name": "@comp-markdown/guitar-tab",
+  "version": "0.3.0",
+  "integrity": "sha512-ypdUrkid8P6J/936jEi8uPNvpBLMRcl0s1HuSGuakCLLmlTvtoSZ+D59k24zg17EKMStkKsIauc5THV3VOwC/g==",
+  "published": "2026-12-11T23:07:57.415Z",
+  "unpackedSize": 517924,
+  "description": "A CompMD pack that draws guitar tabs and scores from Guitar Pro files, MusicXML or ```alphatex blocks with alphaTab, and plays them offline, in the host's strict sandbox.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/comp-markdown/compmd",
+  "homepage": "https://compmd.dev/",
+  "keywords": [
+    "compmd",
+    "compmd-pack",
+    "music",
+    "guitar",
+    "tab",
+    "guitar-pro",
+    "musicxml",
+    "alphatex"
+  ],
+  "category": "music",
+  "peerDependencies": {
+    "@comp-markdown/guitar-player": "^1.9.0"
+  },
+  "components": [
+    {
+      "name": "alphatex",
+      "kind": "compmd",
+      "signature": {
+        "params": [
+          {
+            "name": "code",
+            "type": "string",
+            "optional": false,
+            "default": null,
+            "doc": null
+          },
+          {
+            "name": "play",
+            "type": "boolean",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": true
+            },
+            "doc": "A play button under the tab; `play=false` shows it without one."
+          },
+          {
+            "name": "sound",
+            "type": {
+              "enum": [
+                "piano",
+                "guitar"
+              ]
+            },
+            "optional": true,
+            "default": null,
+            "doc": "The instrument the tab plays on; alphaTex's own (`\\instrument`) without it."
+          },
+          {
+            "name": "cursor",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "The colour of the line that follows the tab as it plays, a CSS colour; a blue without it."
+          },
+          {
+            "name": "highlight",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "The colour of the notes being played, a CSS colour; a blue without it."
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "renders": [
+          "alphatex"
+        ],
+        "doc": "Draws every ` ```alphatex ` block of the document, a tab written in alphaTex, with alphaTab; a reader without it sees\nthe alphaTex. Its play button plays the tab offline.\n",
+        "examples": [
+          "```alphatex {alt=\"An open E minor chord, then the open strings\"}\n\\title \"Warm-up\"\n.\n(0.6 2.5 2.4 0.3 0.2 0.1).4 0.6.8 0.5 0.4 0.3 0.2 0.1 |\n```\n"
+        ],
+        "keywords": [
+          "guitar",
+          "tab",
+          "tablature",
+          "alphatex",
+          "score"
+        ]
+      }
+    },
+    {
+      "name": "guitar-tab",
+      "kind": "code",
+      "language": "js",
+      "signature": {
+        "params": [
+          {
+            "name": "src",
+            "type": "file",
+            "optional": true,
+            "default": null,
+            "doc": "The file, in the document's folder.",
+            "accept": [
+              ".gp",
+              ".gp3",
+              ".gp4",
+              ".gp5",
+              ".gpx",
+              ".musicxml",
+              ".xml",
+              "application/vnd.recordare.musicxml+xml"
+            ]
+          },
+          {
+            "name": "tex",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "The tab in alphaTex, which `alphatex` gives; write a ` ```alphatex ` block instead."
+          },
+          {
+            "name": "play",
+            "type": "boolean",
+            "optional": false,
+            "default": {
+              "kind": "yaml",
+              "value": true
+            },
+            "doc": "A play button under the score; `play=false` shows the music without one, to read and not to hear."
+          },
+          {
+            "name": "sound",
+            "type": {
+              "enum": [
+                "piano",
+                "guitar"
+              ]
+            },
+            "optional": true,
+            "default": null,
+            "doc": "The instrument every track plays on, the drums aside; the file's own without it."
+          },
+          {
+            "name": "cursor",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "The colour of the line that follows the score as it plays, a CSS colour (`#d1242f`, `rebeccapurple`); a blue without it, or for one the browser can't read."
+          },
+          {
+            "name": "highlight",
+            "type": "string",
+            "optional": true,
+            "default": null,
+            "doc": "The colour of the notes being played, a CSS colour; a blue without it, or for one the browser can't read."
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "doc": "A guitar tab or a score from a Guitar Pro file (versions 3 to 8) or a MusicXML file, drawn with alphaTab, with a\nbutton that plays it offline. Its fallback should say what the piece is, for a reader without the pack.\n",
+        "examples": [
+          ":: guitar-tab[Greensleeves, the first phrase] {src=./songs/greensleeves.gp}\n"
+        ],
+        "keywords": [
+          "guitar",
+          "tab",
+          "tablature",
+          "score",
+          "sheet music",
+          "guitar pro",
+          "musicxml"
+        ]
+      }
+    }
+  ],
+  "readme": "# @comp-markdown/guitar-tab\n\nA [CompMD](https://compmd.dev/) pack that draws guitar tabs and scores in any document that imports it, with no support from the host: from a Guitar Pro file (versions 3 to 8) or a MusicXML file in the document's folder, and from ` ```alphatex ` blocks, with [alphaTab](https://www.alphatab.net/) 1.9.0, from the library pack [`@comp-markdown/guitar-player`](https://github.com/comp-markdown/compmd/blob/main/compmd-packs/guitar-player/README.md) that the guitar packs share. It bundles alphaTab's music font, Bravura, in its module, which runs in the host's strict sandbox and fetches nothing.\n\nA host offers the library to the frames: it installs `@comp-markdown/guitar-player` (npm installs it with the pack, as a peer dependency) and names it in its configuration's `libraries`. A host without it renders the scores' fallbacks, and reports why as W121.\n\n## Use it in a document\n\n````md\n---\nmd:\n  import:\n    - from: \"@comp-markdown/guitar-tab@0\"\n      names: [guitar-tab, alphatex]\n---\n\n:: guitar-tab[Greensleeves, the first phrase, in A minor] {src=./songs/greensleeves.gp}\n\n```alphatex {alt=\"An open E minor chord, then the six open strings\"}\n\\title \"Warm-up\"\n.\n(0.6 2.5 2.4 0.3 0.2 0.1).4 0.6.8 0.5 0.4 0.3 0.2 0.1 |\n```\n````\n\n- **A leaf** of `guitar-tab` draws its `src`, a file next to the document: `.gp` (Guitar Pro 7 and 8), `.gpx` (6), `.gp3` to `.gp5`, or MusicXML (`.musicxml`, `.xml`). Its fallback text is the score's text alternative, and what a reader without the pack sees.\n- **A block** of ` ```alphatex ` is drawn as a tab, through `guitar-tab`; its `alt` is the score's text alternative. A reader without the pack sees the alphaTex.\n- **Colours and size** follow the page: the notes, the tab and the staves in the page's text colour, in light and dark, the score as wide as its box and laid out again when the box's width changes.\n- **A file or a block alphaTab can't read** shows the use's fallback text, and the host reports what alphaTab said as W118 (an editor shows it on the use); the score draws again once it is fixed.\n- **It plays:** a play button under each score plays it in the page, offline, with alphaTab's player and the library's SoundFont, Sonivox. While it plays, a line follows the beat, the bar is shaded faintly and the notes playing are marked in a blue; Stop, or the end, clears them. A Guitar Pro file plays its bends, slides, hammer-ons, vibrato, palm mutes and strums. **`play=false`** shows the score without the button, its player left off, to read and not to hear.\n  - **The instrument** is the file's own, each track's; `sound=piano` or `sound=guitar` plays every track on the acoustic grand piano or the steel-string guitar, the drums aside.\n  - **The tempo** is the file's own, or 100 beats a minute when it gives none: alphaTex without `\\tempo`, MusicXML without a `<sound tempo>` or a `<metronome>`. alphaTab reads a score without a tempo as 120, so the pack looks in the source; a Guitar Pro file always has one.\n  - **The colours:** `cursor` for the line and `highlight` for the notes, CSS colours, as `music-abc`'s; a blue for the scheme without them.\n  - **On paper** the score prints without its button or cursor. For a reader who prefers reduced motion, the notes are marked without the moving line.\n- **The \"♪ alphaTab.net\" mark** alphaTab draws under each score stays: alphaTab's licence asks for it.\n\n## How it runs in a strict frame\n\nalphaTab usually draws in a worker and loads its font by URL; a strict frame allows neither. The pack turns alphaTab's workers off and draws in the frame itself, and imports alphaTab's core, which leaves out the code that starts its worker. Bravura comes in the module, and the frame gives it to alphaTab as a `blob:` URL, which a strict frame's fonts may use.\n\nalphaTab's player makes its synth in a worker too. The pack replaces the one method that makes it (`api.uiFacade.createWorkerPlayer`) with the library's `frameSynth`, a synth on the frame's thread with its SoundFont loaded, then turns the player on. The method isn't documented as a place to hook: a version of alphaTab that changes it stops the playing, which the test page in Chrome and WebKit catches.\n\n## Size\n\n`dist/guitar-tab.js` is 420 KB minified (measured 2026-12-10): the component and Bravura, in one file, so a host can load it by URL or as text. alphaTab is the library's, 2.6 MB with its SoundFont. A host fetches each once per version, and only for documents that import the pack. `@compmd/registry`'s default size cap is 10 MB.\n\n## Licences\n\nThe pack is Apache 2.0. alphaTab (MPL-2.0) comes with the library, which has its notices; `dist/LICENSES.md` lists alphaTab's package, which Bravura comes from. Bravura is under the SIL Open Font License 1.1; `THIRD-PARTY-NOTICES.md` holds its copyright and licence, and says where the demo's songs come from.\n\n## Try it\n\nFrom the repository (`pnpm install` at its root first):\n\n```sh\npnpm --dir compmd-packs/guitar-tab dev     # the test page, demo.comp.md in host mode, each score in a strict frame, with a light and dark switch\npnpm --dir compmd-packs/guitar-tab test    # the build, alphaTab's settings and the score's sound and tempo, and the test page in Chrome and WebKit\npnpm --dir compmd-packs/guitar-tab lint    # the type check\n```\n\nThe build, its checks and the test page are [`@compmd/pack`](https://github.com/comp-markdown/compmd/blob/main/npm-packages/pack/README.md)'s, as for any pack: the pack holds its component (`src/guitar-tab.ts`), its signatures, `demo.comp.md`, the demo's songs and its tests. `node scripts/songs.ts` writes `songs/greensleeves.gp` from alphaTex, with alphaTab's exporter.\n\n## Releases\n\nThe pack has its own version; a new alphaTab is a new version of the library. `cargo make release-packs` tags it `guitar-tab-v<version>` and publishes it from CI (`RELEASING.md`).\n\n- **0.3.0:** the scores play, with alphaTab's player and cursor: `play`, `sound`, `cursor` and `highlight` params, and 100 beats a minute for a score without a tempo.\n- **0.2.0:** alphaTab comes from the library pack `@comp-markdown/guitar-player`, which a host offers, and the module is a quarter of its size.\n- **0.1.1:** a picture for the pack index, `preview.png`.\n- **0.1.0:** the first version.\n",
+  "demo": {
+    "path": "demo.comp.md",
+    "files": [
+      "demo.comp.md"
+    ]
+  },
+  "preview": "preview.png"
+}

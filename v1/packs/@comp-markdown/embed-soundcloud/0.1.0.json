@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "name": "@comp-markdown/embed-soundcloud",
+  "version": "0.1.0",
+  "integrity": "sha512-+QEBvsiJZufCVzBVJzj5eTC2BDEPUooqW5b2tosD7/mPii4rLkCnCwb54BRb8lNGOaUKPMCL9dNPDazMSMH35g==",
+  "published": "2026-12-11T23:08:00.529Z",
+  "unpackedSize": 71967,
+  "description": "A CompMD pack: embed-soundcloud, a SoundCloud track or playlist from its link. A facade the reader clicks opens SoundCloud's player; nothing reaches SoundCloud before. A permissive pack; its fallback is the link.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/comp-markdown/compmd",
+  "homepage": "https://compmd.dev/",
+  "keywords": [
+    "compmd",
+    "compmd-pack",
+    "embed",
+    "soundcloud",
+    "music",
+    "audio"
+  ],
+  "category": "media",
+  "components": [
+    {
+      "name": "embed-soundcloud",
+      "kind": "code",
+      "language": "js",
+      "signature": {
+        "params": [
+          {
+            "name": "url",
+            "type": "url",
+            "optional": false,
+            "default": null,
+            "doc": "The track's link, `https://soundcloud.com/ARTIST/TRACK`, or a playlist's, `https://soundcloud.com/ARTIST/sets/…`,\nas SoundCloud's **Share** copies it.\n"
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "print": "fallback",
+        "doc": "A SoundCloud track or playlist from its link, SoundCloud's player opened by the host in its box: as the page draws\nwhere the host makes the pack permissive, on the reader's confirmation otherwise. Its fallback should be the link,\nwith the track's title and its artist.\n",
+        "examples": [
+          ":: embed-soundcloud[[Flickermood, Forss](https://soundcloud.com/forss/flickermood)]{url=\"https://soundcloud.com/forss/flickermood\"}\n"
+        ],
+        "keywords": [
+          "soundcloud",
+          "music",
+          "audio",
+          "track",
+          "playlist",
+          "embed",
+          "player"
+        ]
+      }
+    }
+  ],
+  "readme": "# @comp-markdown/embed-soundcloud\n\nA [CompMD](https://compmd.dev/) pack: `embed-soundcloud`, a SoundCloud track or playlist from its link. The host opens SoundCloud's player in its box, and the reader presses the player's own button to play. A host that makes the pack permissive opens it as the page draws; another asks the reader first, showing the player's address. Until then the box shows a facade: the author's label, SoundCloud's name and a **Play** button, at the player's height. The design is [the embeds](https://github.com/comp-markdown/compmd/blob/main/docs/embeds.md).\n\n## Use it in a document\n\n```md\n---\nmd:\n  import:\n    - from: \"@comp-markdown/embed-soundcloud@0\"\n      names: [embed-soundcloud]\n---\n\n:: embed-soundcloud[[Flickermood, Forss](https://soundcloud.com/forss/flickermood)]{url=\"https://soundcloud.com/forss/flickermood\"}\n```\n\n- **`url`** is the track's link, `https://soundcloud.com/ARTIST/TRACK`, or a playlist's, `https://soundcloud.com/ARTIST/sets/…`, as SoundCloud's **Share** copies it; its `si` and `utm_` parameters aren't passed on. Another address (an artist's page, a short `on.soundcloud.com` link) shows the fallback, and the host reports why.\n- **Its fallback is the link**, with the track's title and its artist: what a reader without the pack, a plain Markdown reader, a host that renders it in a frame of its own, and paper get. On paper it always prints the link, the player open or not.\n- **Its height** is the player's: 166 px for a track, a row, and 450 px for a playlist, with its list. It is as wide as the column, up to 40rem.\n- **Its controls** are a diagram's: zoom, and **Expand**, which shows the player over the whole window, Escape putting it back. `{controls=expand}` keeps only Expand, and `{controls=false}` takes them away.\n- **No autoplay:** the player opens ready, and the reader plays it.\n- **Nothing of SoundCloud's from the pack:** no title, artwork or script. The host decides when SoundCloud hears of the reader, as its player opens.\n\n## A host offers it\n\nThe player is another origin's page. A host that makes the pack permissive and gives it that origin (`compmd.config.json`) opens the player as the page draws, so SoundCloud sees every reader of the page:\n\n```json\n{ \"packs\": { \"@comp-markdown/embed-soundcloud\": { \"trust\": \"permissive\", \"network\": [\"https://w.soundcloud.com\"] } } }\n```\n\nA host that leaves the pack strict, as it is by default, asks the reader first, in the box: the player's full address and an **Open** button, which opens it. Either way the host's page frames the player with SoundCloud's own origin and the features a player uses, never `autoplay`.\n\n## Size\n\n`dist/embed-soundcloud.js` is 2.5 KB minified (measured 2026-12-10): the facade and SoundCloud's links.\n\n## Licences\n\nThe pack is Apache 2.0, and bundles nothing from npm. SoundCloud's player is SoundCloud's, and credits the artist and SoundCloud, as SoundCloud's terms ask of what streams their sounds ([the embeds](https://github.com/comp-markdown/compmd/blob/main/docs/embeds.md#the-terms-of-the-providers)).\n\n## Try it\n\nFrom the repository (`pnpm install` at its root first):\n\n```sh\npnpm --dir compmd-packs/embed-soundcloud dev     # the test page, demo.comp.md in host mode, the pack permissive with SoundCloud's origin\npnpm --dir compmd-packs/embed-soundcloud test    # the build, the component in happy-dom, and the test page in Chrome and WebKit\npnpm --dir compmd-packs/embed-soundcloud lint    # the type check\n```\n\nThe page tests stand in for SoundCloud: they record every request to SoundCloud's addresses, check only the players' go out, and answer the player's own.\n\n## Releases\n\nThe pack has its own version. `cargo make release-packs` tags it `embed-soundcloud-v<version>` and publishes it from CI (`RELEASING.md`).\n\n- **0.1.0:** the first version.\n",
+  "demo": {
+    "path": "demo.comp.md",
+    "files": [
+      "demo.comp.md"
+    ]
+  },
+  "preview": "preview.png"
+}

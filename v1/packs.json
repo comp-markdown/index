@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "generated": "2026-12-11T20:48:17.863Z",
-  "downloadsCounted": "2026-12-11T20:48:17.863Z",
+  "generated": "2026-12-11T23:11:39.770Z",
+  "downloadsCounted": "2026-12-11T23:11:39.770Z",
   "packs": [
     {
       "name": "@compmd/basics",
@@ -278,6 +278,33 @@
       }
     },
     {
+      "name": "@comp-markdown/before-after",
+      "category": "media",
+      "summary": "A CompMD pack: before-after, two images of one scene compared with a divider the reader drags, in the host's strict sandbox; side by side on paper.",
+      "components": [
+        "before-after"
+      ],
+      "componentSummaries": [
+        {
+          "name": "before-after",
+          "summary": "Two images of one scene, compared with a divider the reader moves: the before on its left, the after on its right.",
+          "keywords": [
+            "before and after",
+            "compare",
+            "comparison",
+            "slider",
+            "image",
+            "photo",
+            "before-after"
+          ]
+        }
+      ],
+      "preview": "packs/@comp-markdown/before-after/0.1.0/preview.png",
+      "versions": [
+        "0.1.0"
+      ]
+    },
+    {
       "name": "@comp-markdown/calendar",
       "category": "data",
       "summary": "A CompMD pack: calendar, a month or several with the days of events marked and the events listed, from data rows, in the document's language, in the host's strict sandbox; its fallback is the author's list of the events.",
@@ -362,7 +389,7 @@
     {
       "name": "@comp-markdown/chord",
       "category": "music",
-      "summary": "A CompMD pack: chord, a guitar or ukulele chord diagram from a chord's name (Am7) or a fingering, drawn by svguitar from chords-db's voicings, transposable, in the host's strict sandbox.",
+      "summary": "A CompMD pack: chord, a guitar or ukulele chord diagram from a chord's name (Am7) or a fingering, drawn by svguitar from chords-db's voicings, transposable, and strummed offline, in the host's strict sandbox.",
       "components": [
         "chord"
       ],
@@ -380,8 +407,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/chord/0.1.1/preview.png",
+      "preview": "packs/@comp-markdown/chord/0.3.0/preview.png",
       "versions": [
+        "0.3.0",
         "0.1.1",
         "0.1.0"
       ],
@@ -393,7 +421,7 @@
     {
       "name": "@comp-markdown/chord-sheet",
       "category": "music",
-      "summary": "A CompMD pack that draws ```chordpro blocks, a song's lyrics in ChordPro, with its chords over the words, transposable, in the host's strict sandbox.",
+      "summary": "A CompMD pack that draws ```chordpro blocks, a song's lyrics in ChordPro, with its chords over the words, transposable, and plays its chords offline, in the host's strict sandbox.",
       "components": [
         "chord-sheet"
       ],
@@ -416,8 +444,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/chord-sheet/0.1.1/preview.png",
+      "preview": "packs/@comp-markdown/chord-sheet/0.2.0/preview.png",
       "versions": [
+        "0.2.0",
         "0.1.1",
         "0.1.0"
       ],
@@ -481,6 +510,316 @@
         "week": 345,
         "month": 853
       }
+    },
+    {
+      "name": "@comp-markdown/embed-bluesky",
+      "category": "media",
+      "summary": "A CompMD pack: embed-bluesky, a Bluesky post from its link. The host opens Bluesky's embed of the post in its box, as the page draws where it makes the pack permissive, on the reader's confirmation otherwise. Its fallback is the link.",
+      "components": [
+        "embed-bluesky"
+      ],
+      "componentSummaries": [
+        {
+          "name": "embed-bluesky",
+          "summary": "A Bluesky post from its link, which names its author's DID, Bluesky's embed of it opened by the host in its box: as",
+          "keywords": [
+            "bluesky",
+            "post",
+            "social",
+            "embed",
+            "atproto"
+          ]
+        }
+      ],
+      "preview": "packs/@comp-markdown/embed-bluesky/0.1.0/preview.png",
+      "versions": [
+        "0.1.0"
+      ]
+    },
+    {
+      "name": "@comp-markdown/embed-codepen",
+      "category": "media",
+      "summary": "A CompMD pack: embed-codepen, a CodePen pen from its link. A facade the reader clicks opens the pen's embed, showing its result; nothing reaches CodePen before. A permissive pack; its fallback is the link.",
+      "components": [
+        "embed-codepen"
+      ],
+      "componentSummaries": [
+        {
+          "name": "embed-codepen",
+          "summary": "A CodePen pen from its link, its result opened by the host in its box: as the page draws where the host makes the",
+          "keywords": [
+            "codepen",
+            "code",
+            "demo",
+            "css",
+            "javascript",
+            "embed"
+          ]
+        }
+      ],
+      "preview": "packs/@comp-markdown/embed-codepen/0.1.0/preview.png",
+      "versions": [
+        "0.1.0"
+      ]
+    },
+    {
+      "name": "@comp-markdown/embed-file",
+      "category": "media",
+      "summary": "A CompMD pack: embed-file, a file the document links shown as an attachment, its name, kind and size, with a Download button, in the host's strict sandbox; the component never reads the file.",
+      "components": [
+        "embed-file"
+      ],
+      "componentSummaries": [
+        {
+          "name": "embed-file",
+          "summary": "A file the document links, as an attachment with a Download button. Its fallback is a link to the file, for a reader",
+          "keywords": [
+            "attachment",
+            "file",
+            "download",
+            "spreadsheet",
+            "document",
+            "embed"
+          ]
+        }
+      ],
+      "preview": "packs/@comp-markdown/embed-file/0.1.0/preview.png",
+      "versions": [
+        "0.1.0"
+      ]
+    },
+    {
+      "name": "@comp-markdown/embed-instagram",
+      "category": "media",
+      "summary": "A CompMD pack: embed-instagram, an Instagram post or reel from its link. The host opens Instagram's embed of the post in its box, as the page draws where it makes the pack permissive, on the reader's confirmation otherwise. Its fallback is the link.",
+      "components": [
+        "embed-instagram"
+      ],
+      "componentSummaries": [
+        {
+          "name": "embed-instagram",
+          "summary": "An Instagram post or reel from its link, Instagram's embed of it opened by the host in its box: as the page draws",
+          "keywords": [
+            "instagram",
+            "post",
+            "reel",
+            "photo",
+            "social",
+            "embed"
+          ]
+        }
+      ],
+      "preview": "packs/@comp-markdown/embed-instagram/0.1.0/preview.png",
+      "versions": [
+        "0.1.0"
+      ]
+    },
+    {
+      "name": "@comp-markdown/embed-mastodon",
+      "category": "media",
+      "summary": "A CompMD pack: embed-mastodon, a Mastodon post from its link, on any server. The host opens the server's embed of the post in its box, as the page draws for the servers it lists, on the reader's confirmation otherwise. Its fallback is the link.",
+      "components": [
+        "embed-mastodon"
+      ],
+      "componentSummaries": [
+        {
+          "name": "embed-mastodon",
+          "summary": "A Mastodon post from its link, on any server, the server's embed of it opened by the host in its box: as the page",
+          "keywords": [
+            "mastodon",
+            "fediverse",
+            "post",
+            "social",
+            "embed"
+          ]
+        }
+      ],
+      "preview": "packs/@comp-markdown/embed-mastodon/0.1.0/preview.png",
+      "versions": [
+        "0.1.0"
+      ]
+    },
+    {
+      "name": "@comp-markdown/embed-page",
+      "category": "media",
+      "summary": "A CompMD pack: embed-page, a web page shown in place from its https address. The host opens it as the page draws where it makes the pack permissive for the page's site, and on the reader's confirmation of the full address otherwise. Its fallback is the link.",
+      "components": [
+        "embed-page"
+      ],
+      "componentSummaries": [
+        {
+          "name": "embed-page",
+          "summary": "A web page in place, from its https address, opened by the host in its box: as the page draws where the host makes",
+          "keywords": [
+            "web page",
+            "page",
+            "site",
+            "iframe",
+            "embed"
+          ]
+        }
+      ],
+      "preview": "packs/@comp-markdown/embed-page/0.1.0/preview.png",
+      "versions": [
+        "0.1.0"
+      ]
+    },
+    {
+      "name": "@comp-markdown/embed-pdf",
+      "category": "media",
+      "summary": "A CompMD pack: embed-pdf, a PDF the document links drawn in place, a page at a time, with pdf.js, in the host's strict sandbox; its fallback is a link to the PDF.",
+      "components": [
+        "embed-pdf"
+      ],
+      "componentSummaries": [
+        {
+          "name": "embed-pdf",
+          "summary": "A PDF as a card: its name, pages and size, a scrolling preview of its first pages, and Expand, Open and Download.",
+          "keywords": [
+            "pdf",
+            "document",
+            "embed",
+            "attachment",
+            "preview",
+            "slides",
+            "minutes",
+            "pdf.js"
+          ]
+        }
+      ],
+      "preview": "packs/@comp-markdown/embed-pdf/0.1.0/preview.png",
+      "versions": [
+        "0.1.0"
+      ]
+    },
+    {
+      "name": "@comp-markdown/embed-soundcloud",
+      "category": "media",
+      "summary": "A CompMD pack: embed-soundcloud, a SoundCloud track or playlist from its link. A facade the reader clicks opens SoundCloud's player; nothing reaches SoundCloud before. A permissive pack; its fallback is the link.",
+      "components": [
+        "embed-soundcloud"
+      ],
+      "componentSummaries": [
+        {
+          "name": "embed-soundcloud",
+          "summary": "A SoundCloud track or playlist from its link, SoundCloud's player opened by the host in its box: as the page draws",
+          "keywords": [
+            "soundcloud",
+            "music",
+            "audio",
+            "track",
+            "playlist",
+            "embed",
+            "player"
+          ]
+        }
+      ],
+      "preview": "packs/@comp-markdown/embed-soundcloud/0.1.0/preview.png",
+      "versions": [
+        "0.1.0"
+      ]
+    },
+    {
+      "name": "@comp-markdown/embed-spotify",
+      "category": "media",
+      "summary": "A CompMD pack: embed-spotify, a Spotify track, album, playlist, episode or show from its share link. A facade the reader clicks opens Spotify's player; nothing reaches Spotify before. A permissive pack; its fallback is the link.",
+      "components": [
+        "embed-spotify"
+      ],
+      "componentSummaries": [
+        {
+          "name": "embed-spotify",
+          "summary": "A Spotify track, album, playlist, episode or show from its share link, Spotify's player opened by the host in its",
+          "keywords": [
+            "spotify",
+            "music",
+            "song",
+            "album",
+            "playlist",
+            "podcast",
+            "embed",
+            "player"
+          ]
+        }
+      ],
+      "preview": "packs/@comp-markdown/embed-spotify/0.1.0/preview.png",
+      "versions": [
+        "0.1.0"
+      ]
+    },
+    {
+      "name": "@comp-markdown/embed-vimeo",
+      "category": "media",
+      "summary": "A CompMD pack: embed-vimeo, a Vimeo video from its link. A facade the reader clicks opens Vimeo's player, asked not to track the reader; nothing reaches Vimeo before. A permissive pack; its fallback is the link.",
+      "components": [
+        "embed-vimeo"
+      ],
+      "componentSummaries": [
+        {
+          "name": "embed-vimeo",
+          "summary": "A Vimeo video from its link, Vimeo's player opened by the host in its box: as the page draws where the host makes",
+          "keywords": [
+            "vimeo",
+            "video",
+            "film",
+            "embed",
+            "player"
+          ]
+        }
+      ],
+      "preview": "packs/@comp-markdown/embed-vimeo/0.1.0/preview.png",
+      "versions": [
+        "0.1.0"
+      ]
+    },
+    {
+      "name": "@comp-markdown/embed-x",
+      "category": "media",
+      "summary": "A CompMD pack: embed-x, an X post from its link. The host opens X's embed of the post in its box, asked not to track the reader, as the page draws where it makes the pack permissive, on the reader's confirmation otherwise. Its fallback is the link.",
+      "components": [
+        "embed-x"
+      ],
+      "componentSummaries": [
+        {
+          "name": "embed-x",
+          "summary": "An X post from its link, X's embed of it opened by the host in its box: as the page draws where the host makes the",
+          "keywords": [
+            "x",
+            "twitter",
+            "post",
+            "social",
+            "embed"
+          ]
+        }
+      ],
+      "preview": "packs/@comp-markdown/embed-x/0.1.0/preview.png",
+      "versions": [
+        "0.1.0"
+      ]
+    },
+    {
+      "name": "@comp-markdown/embed-youtube",
+      "category": "media",
+      "summary": "A CompMD pack: embed-youtube, a YouTube video from its share link. A facade the reader clicks opens YouTube's player (youtube-nocookie.com); nothing reaches YouTube before. A permissive pack; its fallback is the link.",
+      "components": [
+        "embed-youtube"
+      ],
+      "componentSummaries": [
+        {
+          "name": "embed-youtube",
+          "summary": "A YouTube video from its share link, YouTube's player opened by the host in its box: as the page draws where the",
+          "keywords": [
+            "youtube",
+            "video",
+            "embed",
+            "player"
+          ]
+        }
+      ],
+      "preview": "packs/@comp-markdown/embed-youtube/0.1.0/preview.png",
+      "versions": [
+        "0.1.0"
+      ]
     },
     {
       "name": "@comp-markdown/figure",
@@ -568,7 +907,7 @@
     {
       "name": "@comp-markdown/guitar-tab",
       "category": "music",
-      "summary": "A CompMD pack that draws guitar tabs and scores from Guitar Pro files, MusicXML or ```alphatex blocks with alphaTab, in the host's strict sandbox.",
+      "summary": "A CompMD pack that draws guitar tabs and scores from Guitar Pro files, MusicXML or ```alphatex blocks with alphaTab, and plays them offline, in the host's strict sandbox.",
       "components": [
         "alphatex",
         "guitar-tab"
@@ -590,7 +929,7 @@
         },
         {
           "name": "guitar-tab",
-          "summary": "A guitar tab or a score from a Guitar Pro file (versions 3 to 8) or a MusicXML file, drawn with alphaTab. Its fallback",
+          "summary": "A guitar tab or a score from a Guitar Pro file (versions 3 to 8) or a MusicXML file, drawn with alphaTab, with a",
           "keywords": [
             "guitar",
             "tab",
@@ -605,8 +944,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/guitar-tab/0.1.1/preview.png",
+      "preview": "packs/@comp-markdown/guitar-tab/0.3.0/preview.png",
       "versions": [
+        "0.3.0",
         "0.1.1"
       ],
       "downloads": {
@@ -735,15 +1075,12 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/music-abc/0.1.1/preview.png",
+      "preview": "packs/@comp-markdown/music-abc/0.2.0/preview.png",
       "versions": [
+        "0.2.0",
         "0.1.1",
         "0.1.0"
-      ],
-      "downloads": {
-        "week": 640,
-        "month": 640
-      }
+      ]
     },
     {
       "name": "@comp-markdown/qr-code",
@@ -808,11 +1145,7 @@
       "versions": [
         "0.2.0",
         "0.1.0"
-      ],
-      "downloads": {
-        "week": 731,
-        "month": 731
-      }
+      ]
     },
     {
       "name": "@comp-markdown/rating",
@@ -836,11 +1169,7 @@
         "0.3.0",
         "0.2.0",
         "0.1.0"
-      ],
-      "downloads": {
-        "week": 116,
-        "month": 1026
-      }
+      ]
     },
     {
       "name": "@comp-markdown/sticky-note",
@@ -864,11 +1193,7 @@
         "0.4.0",
         "0.3.0",
         "0.2.0"
-      ],
-      "downloads": {
-        "week": 122,
-        "month": 1040
-      }
+      ]
     },
     {
       "name": "@comp-markdown/timeline",
@@ -902,11 +1227,7 @@
         "0.3.0",
         "0.2.0",
         "0.1.0"
-      ],
-      "downloads": {
-        "week": 307,
-        "month": 1184
-      }
+      ]
     },
     {
       "name": "@comp-markdown/weather",

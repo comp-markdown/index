@@ -7,6 +7,9 @@
     "badge": [
       "@comp-markdown/badge"
     ],
+    "before-after": [
+      "@comp-markdown/before-after"
+    ],
     "box": [
       "@compmd/core"
     ],
@@ -36,6 +39,42 @@
     ],
     "each": [
       "@compmd/core"
+    ],
+    "embed-bluesky": [
+      "@comp-markdown/embed-bluesky"
+    ],
+    "embed-codepen": [
+      "@comp-markdown/embed-codepen"
+    ],
+    "embed-file": [
+      "@comp-markdown/embed-file"
+    ],
+    "embed-instagram": [
+      "@comp-markdown/embed-instagram"
+    ],
+    "embed-mastodon": [
+      "@comp-markdown/embed-mastodon"
+    ],
+    "embed-page": [
+      "@comp-markdown/embed-page"
+    ],
+    "embed-pdf": [
+      "@comp-markdown/embed-pdf"
+    ],
+    "embed-soundcloud": [
+      "@comp-markdown/embed-soundcloud"
+    ],
+    "embed-spotify": [
+      "@comp-markdown/embed-spotify"
+    ],
+    "embed-vimeo": [
+      "@comp-markdown/embed-vimeo"
+    ],
+    "embed-x": [
+      "@comp-markdown/embed-x"
+    ],
+    "embed-youtube": [
+      "@comp-markdown/embed-youtube"
     ],
     "event": [
       "@comp-markdown/timeline"

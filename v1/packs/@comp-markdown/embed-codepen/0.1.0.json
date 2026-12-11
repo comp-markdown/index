@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "name": "@comp-markdown/embed-codepen",
+  "version": "0.1.0",
+  "integrity": "sha512-2P/MecrbT+AQTl9KLcZvIWhwG+E0SiZbTFnmiW9VI3K8Vola68fKXICoktK7Uas5x/Kagmmg4+Cu21gC6WSiYw==",
+  "published": "2026-12-11T23:08:06.876Z",
+  "unpackedSize": 63780,
+  "description": "A CompMD pack: embed-codepen, a CodePen pen from its link. A facade the reader clicks opens the pen's embed, showing its result; nothing reaches CodePen before. A permissive pack; its fallback is the link.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/comp-markdown/compmd",
+  "homepage": "https://compmd.dev/",
+  "keywords": [
+    "compmd",
+    "compmd-pack",
+    "embed",
+    "codepen",
+    "code",
+    "demo"
+  ],
+  "category": "media",
+  "components": [
+    {
+      "name": "embed-codepen",
+      "kind": "code",
+      "language": "js",
+      "signature": {
+        "params": [
+          {
+            "name": "url",
+            "type": "url",
+            "optional": false,
+            "default": null,
+            "doc": "The pen's link, `https://codepen.io/USER/pen/…`, or its full page's or its details' address."
+          }
+        ],
+        "slots": null,
+        "headings": "relative",
+        "print": "fallback",
+        "doc": "A CodePen pen from its link, its result opened by the host in its box: as the page draws where the host makes the\npack permissive, on the reader's confirmation otherwise. Its fallback should be the link, with the pen's title and\nits author.\n",
+        "examples": [
+          ":: embed-codepen[[Walkers, by Louis Hoebregts](https://codepen.io/Mamboleoo/pen/XWJPxpZ)]{url=\"https://codepen.io/Mamboleoo/pen/XWJPxpZ\"}\n"
+        ],
+        "keywords": [
+          "codepen",
+          "code",
+          "demo",
+          "css",
+          "javascript",
+          "embed"
+        ]
+      }
+    }
+  ],
+  "readme": "# @comp-markdown/embed-codepen\n\nA [CompMD](https://compmd.dev/) pack: `embed-codepen`, a CodePen pen from its link. The host opens the pen's embed in its box, showing its result, with tabs for its code, 300 px tall, CodePen's own default. A host that makes the pack permissive opens it as the page draws; another asks the reader first, showing the embed's address. Until then the box shows a facade: the author's label, CodePen's name and a **Run** button. The design is [the embeds](https://github.com/comp-markdown/compmd/blob/main/docs/embeds.md).\n\n## Use it in a document\n\n```md\n---\nmd:\n  import:\n    - from: \"@comp-markdown/embed-codepen@0\"\n      names: [embed-codepen]\n---\n\n:: embed-codepen[[Walkers, by Louis Hoebregts](https://codepen.io/Mamboleoo/pen/XWJPxpZ)]{url=\"https://codepen.io/Mamboleoo/pen/XWJPxpZ\"}\n```\n\n- **`url`** is the pen's link, `https://codepen.io/USER/pen/…`, or its full page's or its details' address. Another address (a profile's) shows the fallback, and the host reports why.\n- **Its fallback is the link**, with the pen's title and its author: what a reader without the pack, a plain Markdown reader, a host that renders it in a frame of its own, and paper get. On paper it always prints the link, the pen open or not.\n- **Its size** is 300 px tall, as wide as the column; `max-width` and `width` change its width.\n- **Its controls** are a diagram's: zoom, and **Expand**, which shows the pen over the whole window, Escape putting it back. `{controls=expand}` keeps only Expand, and `{controls=false}` takes them away.\n- **Nothing of CodePen's from the pack:** no preview, title or script. The host decides when CodePen hears of the reader, and when a pen's code runs, as its embed opens.\n\n## A host offers it\n\nThe pen is another origin's page. A host that makes the pack permissive and gives it that origin (`compmd.config.json`) opens the pen as the page draws, so CodePen sees every reader of the page:\n\n```json\n{ \"packs\": { \"@comp-markdown/embed-codepen\": { \"trust\": \"permissive\", \"network\": [\"https://codepen.io\"] } } }\n```\n\nA host that leaves the pack strict, as it is by default, asks the reader first, in the box: the embed's full address and an **Open** button, which opens it. Either way the host's page frames the pen with CodePen's own origin, and `fullscreen` for a pen that asks for it.\n\n## Size\n\n`dist/embed-codepen.js` is 2 KB minified (measured 2026-12-10): the facade and CodePen's links.\n\n## Licences\n\nThe pack is Apache 2.0, and bundles nothing from npm. A pen is its author's, shown by CodePen's own embed.\n\n## Try it\n\nFrom the repository (`pnpm install` at its root first):\n\n```sh\npnpm --dir compmd-packs/embed-codepen dev     # the test page, demo.comp.md in host mode, the pack permissive with CodePen's origin\npnpm --dir compmd-packs/embed-codepen test    # the build, the component in happy-dom, and the test page in Chrome and WebKit\npnpm --dir compmd-packs/embed-codepen lint    # the type check\n```\n\nThe page tests stand in for CodePen: they record every request to CodePen's addresses, check only the embeds' go out, and answer the embed's own. CodePen refuses a headless Chrome, so the real embed is to try in a browser of your own.\n\n## Releases\n\nThe pack has its own version. `cargo make release-packs` tags it `embed-codepen-v<version>` and publishes it from CI (`RELEASING.md`).\n\n- **0.1.0:** the first version.\n",
+  "demo": {
+    "path": "demo.comp.md",
+    "files": [
+      "demo.comp.md"
+    ]
+  },
+  "preview": "preview.png"
+}
