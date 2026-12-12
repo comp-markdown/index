@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "generated": "2026-12-11T23:11:39.770Z",
-  "downloadsCounted": "2026-12-11T23:11:39.770Z",
+  "generated": "2026-12-12T11:02:13.153Z",
+  "downloadsCounted": "2026-12-12T11:02:13.153Z",
   "packs": [
     {
       "name": "@compmd/basics",
@@ -273,8 +273,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 145,
-        "month": 1044
+        "week": 131,
+        "month": 1048
       }
     },
     {
@@ -302,7 +302,11 @@
       "preview": "packs/@comp-markdown/before-after/0.1.0/preview.png",
       "versions": [
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 402,
+        "month": 402
+      }
     },
     {
       "name": "@comp-markdown/calendar",
@@ -326,8 +330,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 173,
-        "month": 654
+        "week": 147,
+        "month": 659
       }
     },
     {
@@ -353,8 +357,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 218,
-        "month": 1474
+        "week": 173,
+        "month": 1485
       }
     },
     {
@@ -382,8 +386,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 254,
-        "month": 1281
+        "week": 244,
+        "month": 1299
       }
     },
     {
@@ -414,8 +418,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 685,
-        "month": 685
+        "week": 858,
+        "month": 858
       }
     },
     {
@@ -451,8 +455,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 662,
-        "month": 662
+        "week": 838,
+        "month": 838
       }
     },
     {
@@ -479,8 +483,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 223,
-        "month": 1389
+        "week": 180,
+        "month": 1403
       }
     },
     {
@@ -507,8 +511,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 345,
-        "month": 853
+        "week": 333,
+        "month": 871
       }
     },
     {
@@ -534,7 +538,11 @@
       "preview": "packs/@comp-markdown/embed-bluesky/0.1.0/preview.png",
       "versions": [
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 413,
+        "month": 413
+      }
     },
     {
       "name": "@comp-markdown/embed-codepen",
@@ -560,7 +568,11 @@
       "preview": "packs/@comp-markdown/embed-codepen/0.1.0/preview.png",
       "versions": [
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 376,
+        "month": 376
+      }
     },
     {
       "name": "@comp-markdown/embed-file",
@@ -586,7 +598,11 @@
       "preview": "packs/@comp-markdown/embed-file/0.1.0/preview.png",
       "versions": [
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 392,
+        "month": 392
+      }
     },
     {
       "name": "@comp-markdown/embed-instagram",
@@ -612,7 +628,11 @@
       "preview": "packs/@comp-markdown/embed-instagram/0.1.0/preview.png",
       "versions": [
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 384,
+        "month": 384
+      }
     },
     {
       "name": "@comp-markdown/embed-mastodon",
@@ -637,7 +657,11 @@
       "preview": "packs/@comp-markdown/embed-mastodon/0.1.0/preview.png",
       "versions": [
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 387,
+        "month": 387
+      }
     },
     {
       "name": "@comp-markdown/embed-page",
@@ -662,7 +686,11 @@
       "preview": "packs/@comp-markdown/embed-page/0.1.0/preview.png",
       "versions": [
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 447,
+        "month": 447
+      }
     },
     {
       "name": "@comp-markdown/embed-pdf",
@@ -690,7 +718,11 @@
       "preview": "packs/@comp-markdown/embed-pdf/0.1.0/preview.png",
       "versions": [
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 381,
+        "month": 381
+      }
     },
     {
       "name": "@comp-markdown/embed-soundcloud",
@@ -717,7 +749,11 @@
       "preview": "packs/@comp-markdown/embed-soundcloud/0.1.0/preview.png",
       "versions": [
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 370,
+        "month": 370
+      }
     },
     {
       "name": "@comp-markdown/embed-spotify",
@@ -745,7 +781,11 @@
       "preview": "packs/@comp-markdown/embed-spotify/0.1.0/preview.png",
       "versions": [
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 366,
+        "month": 366
+      }
     },
     {
       "name": "@comp-markdown/embed-vimeo",
@@ -770,7 +810,11 @@
       "preview": "packs/@comp-markdown/embed-vimeo/0.1.0/preview.png",
       "versions": [
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 371,
+        "month": 371
+      }
     },
     {
       "name": "@comp-markdown/embed-x",
@@ -795,7 +839,11 @@
       "preview": "packs/@comp-markdown/embed-x/0.1.0/preview.png",
       "versions": [
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 371,
+        "month": 371
+      }
     },
     {
       "name": "@comp-markdown/embed-youtube",
@@ -844,11 +892,7 @@
         "0.3.0",
         "0.2.0",
         "0.1.0"
-      ],
-      "downloads": {
-        "week": 305,
-        "month": 1206
-      }
+      ]
     },
     {
       "name": "@comp-markdown/gallery",
@@ -871,11 +915,7 @@
         "0.4.0",
         "0.3.0",
         "0.2.0"
-      ],
-      "downloads": {
-        "week": 113,
-        "month": 1022
-      }
+      ]
     },
     {
       "name": "@comp-markdown/graphviz",
@@ -898,11 +938,7 @@
       "preview": "packs/@comp-markdown/graphviz/0.1.0/preview.png",
       "versions": [
         "0.1.0"
-      ],
-      "downloads": {
-        "week": 579,
-        "month": 579
-      }
+      ]
     },
     {
       "name": "@comp-markdown/guitar-tab",
@@ -948,11 +984,7 @@
       "versions": [
         "0.3.0",
         "0.1.1"
-      ],
-      "downloads": {
-        "week": 704,
-        "month": 704
-      }
+      ]
     },
     {
       "name": "@comp-markdown/jq",
@@ -979,11 +1011,7 @@
       "versions": [
         "0.1.1",
         "0.1.0"
-      ],
-      "downloads": {
-        "week": 693,
-        "month": 693
-      }
+      ]
     },
     {
       "name": "@comp-markdown/link-card",
@@ -1007,11 +1035,7 @@
         "0.3.0",
         "0.2.0",
         "0.1.0"
-      ],
-      "downloads": {
-        "week": 124,
-        "month": 1014
-      }
+      ]
     },
     {
       "name": "@comp-markdown/mermaid",
@@ -1046,11 +1070,7 @@
         "0.1.2",
         "0.1.1",
         "0.1.0"
-      ],
-      "downloads": {
-        "week": 789,
-        "month": 3846
-      }
+      ]
     },
     {
       "name": "@comp-markdown/music-abc",
