@@ -40,6 +40,8 @@ export interface Entry {
   keywords?: string[];
   category?: string;
   languages?: string[];
+  /** The spec version it is written for, `MAJOR.MINOR`: `1.0` when it names none. A built-in has none. */
+  spec?: string;
   peerDependencies?: Record<string, string>;
   components: EntryComponent[];
   fonts?: string[];
@@ -85,10 +87,23 @@ interface CompmdObject {
   preview?: unknown;
   previews?: unknown;
   cards?: unknown;
+  spec?: unknown;
 }
 
 /** The `compmd` field as its object: its string form names the document alone. */
 const compmdOf = (field: Manifest["compmd"]): CompmdObject | undefined => (typeof field === "string" ? { document: field } : typeof field === "object" && field !== null ? field : undefined);
+
+/**
+ * The spec version the pack is written for (the registry companion, section 2): its `compmd.spec`, or `1.0` when it
+ * names none.
+ *
+ * @throws Error when its `compmd.spec` isn't a version `MAJOR.MINOR`, which no processor loads (spec §6.4).
+ */
+export function specOf(compmd: CompmdObject): string {
+  if (compmd.spec === undefined) return "1.0";
+  if (typeof compmd.spec === "string" && /^\d+\.\d+$/.test(compmd.spec)) return compmd.spec;
+  throw new Error(`its compmd.spec, ${JSON.stringify(compmd.spec)}, isn't a spec version MAJOR.MINOR`);
+}
 
 /** A path the manifest names, as the pack's files are keyed: `./index.comp.md` is `index.comp.md`. */
 const inPack = (path: string): string => path.replace(/^\.\//, "");
@@ -181,8 +196,8 @@ export function demoReads(request: Request): string[] {
 /**
  * The entry of `published`, a version of `name`, from its checked files.
  *
- * @throws Error when it can't have one: its `package.json` names another pack or version or has no `compmd` field,
- *   its document is missing or has an F diagnostic.
+ * @throws Error when it can't have one: its `package.json` names another pack or version, has no `compmd` field or a
+ *   `compmd.spec` that isn't a version, its document is missing or has an F diagnostic.
  */
 export function makeEntry(name: string, published: PublishedVersion, checked: CheckedFiles, now: string): Made {
   const { text, binary, packs } = checked;
@@ -190,6 +205,7 @@ export function makeEntry(name: string, published: PublishedVersion, checked: Ch
   if (manifest.name !== name || manifest.version !== published.version) throw new Error(`its package.json is ${String(manifest.name)} ${String(manifest.version)}`);
   const compmd = compmdOf(manifest.compmd);
   if (compmd === undefined) throw new Error("its package.json has no compmd field");
+  const spec = specOf(compmd);
   const document = stringOr(compmd.document) === undefined ? undefined : inPack(compmd.document as string);
   if (document === undefined || text[document] === undefined) throw new Error(`its document, ${String(compmd.document)}, isn't in the pack`);
 
@@ -260,6 +276,7 @@ export function makeEntry(name: string, published: PublishedVersion, checked: Ch
     ...optional("keywords", stringsOr(manifest.keywords)),
     ...optional("category", categoryOr(compmd.category)),
     ...optional("languages", stringsOr(compmd.languages)),
+    spec,
     ...optional("peerDependencies", typeof manifest.peerDependencies === "object" && manifest.peerDependencies !== null ? (manifest.peerDependencies as Record<string, string>) : undefined),
     components,
     ...optional("fonts", exported.fonts.length > 0 ? exported.fonts : undefined),

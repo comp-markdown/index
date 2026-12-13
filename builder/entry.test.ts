@@ -131,4 +131,17 @@ describe("makeEntry", () => {
     assert.equal(withCategory("Maps & places"), undefined);
     assert.equal(withCategory(3), undefined);
   });
+
+  it("gives the spec version the pack is written for, 1.0 when it names none, and makes no entry for one that isn't a version", () => {
+    const withSpec = (spec: unknown) => {
+      const files = checked(undefined);
+      files.text["package.json"] = JSON.stringify({ name: "@kit/badge", version: "1.0.0", compmd: { document: "./index.comp.md", preview: "./preview.png", spec } });
+      return makeEntry("@kit/badge", VERSION, files, NOW).entry.spec;
+    };
+    assert.equal(withSpec("1.2"), "1.2");
+    assert.equal(withSpec(undefined), "1.0");
+    assert.equal(makeEntry("@kit/badge", VERSION, checked(undefined), NOW).entry.spec, "1.0");
+    assert.throws(() => withSpec("1"), /its compmd.spec, "1", isn't a spec version MAJOR.MINOR/);
+    assert.throws(() => withSpec(1.1), /its compmd.spec, 1.1, isn't a spec version MAJOR.MINOR/);
+  });
 });
