@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "generated": "2026-12-13T17:30:21.560Z",
-  "downloadsCounted": "2026-12-13T17:30:21.560Z",
+  "generated": "2026-12-14T07:48:15.669Z",
+  "downloadsCounted": "2026-12-14T07:48:15.669Z",
   "packs": [
     {
       "name": "@compmd/basics",
@@ -273,8 +273,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 107,
-        "month": 1059
+        "week": 96,
+        "month": 1060
       }
     },
     {
@@ -304,8 +304,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 452,
-        "month": 452
+        "week": 471,
+        "month": 471
       }
     },
     {
@@ -330,8 +330,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 102,
-        "month": 664
+        "week": 92,
+        "month": 665
       }
     },
     {
@@ -357,8 +357,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 242,
-        "month": 1594
+        "week": 461,
+        "month": 1829
       }
     },
     {
@@ -386,8 +386,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 197,
-        "month": 1320
+        "week": 153,
+        "month": 1332
       }
     },
     {
@@ -418,8 +418,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 897,
-        "month": 897
+        "week": 906,
+        "month": 906
       }
     },
     {
@@ -455,8 +455,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 872,
-        "month": 872
+        "week": 882,
+        "month": 882
       }
     },
     {
@@ -483,8 +483,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 245,
-        "month": 1517
+        "week": 469,
+        "month": 1758
       }
     },
     {
@@ -511,8 +511,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 298,
-        "month": 883
+        "week": 302,
+        "month": 897
       }
     },
     {
@@ -540,8 +540,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 463,
-        "month": 463
+        "week": 480,
+        "month": 480
       }
     },
     {
@@ -570,8 +570,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 425,
-        "month": 425
+        "week": 454,
+        "month": 454
       }
     },
     {
@@ -600,8 +600,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 441,
-        "month": 441
+        "week": 462,
+        "month": 462
       }
     },
     {
@@ -630,8 +630,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 431,
-        "month": 431
+        "week": 450,
+        "month": 450
       }
     },
     {
@@ -659,8 +659,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 434,
-        "month": 434
+        "week": 453,
+        "month": 453
       }
     },
     {
@@ -688,8 +688,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 502,
-        "month": 502
+        "week": 521,
+        "month": 521
       }
     },
     {
@@ -720,8 +720,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 434,
-        "month": 434
+        "week": 453,
+        "month": 453
       }
     },
     {
@@ -751,8 +751,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 418,
-        "month": 418
+        "week": 439,
+        "month": 439
       }
     },
     {
@@ -783,8 +783,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 414,
-        "month": 414
+        "week": 442,
+        "month": 442
       }
     },
     {
@@ -812,8 +812,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 417,
-        "month": 417
+        "week": 436,
+        "month": 436
       }
     },
     {
@@ -841,8 +841,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 421,
-        "month": 421
+        "week": 441,
+        "month": 441
       }
     },
     {
@@ -867,11 +867,7 @@
       "preview": "packs/@comp-markdown/embed-youtube/0.1.0/preview.png",
       "versions": [
         "0.1.0"
-      ],
-      "downloads": {
-        "week": 426,
-        "month": 426
-      }
+      ]
     },
     {
       "name": "@comp-markdown/figure",
