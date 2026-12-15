@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "generated": "2026-12-14T07:48:15.669Z",
-  "downloadsCounted": "2026-12-14T07:48:15.669Z",
+  "generated": "2026-12-15T05:00:38.499Z",
+  "downloadsCounted": "2026-12-15T05:00:38.499Z",
   "packs": [
     {
       "name": "@compmd/basics",
@@ -266,8 +266,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/badge/0.3.0/preview.png",
+      "preview": "packs/@comp-markdown/badge/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.3.0",
         "0.2.0",
         "0.1.0"
@@ -299,8 +300,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/before-after/0.1.0/preview.png",
+      "preview": "packs/@comp-markdown/before-after/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.1.0"
       ],
       "downloads": {
@@ -325,8 +327,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/calendar/0.1.0/preview.png",
+      "preview": "packs/@comp-markdown/calendar/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.1.0"
       ],
       "downloads": {
@@ -350,8 +353,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/card/0.3.0/preview.png",
+      "preview": "packs/@comp-markdown/card/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.3.0",
         "0.2.0",
         "0.1.0"
@@ -378,8 +382,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/chart/0.2.0/preview.png",
+      "preview": "packs/@comp-markdown/chart/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.2.0",
         "0.1.2",
         "0.1.1",
@@ -411,8 +416,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/chord/0.3.0/preview.png",
+      "preview": "packs/@comp-markdown/chord/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.3.0",
         "0.1.1",
         "0.1.0"
@@ -448,8 +454,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/chord-sheet/0.2.0/preview.png",
+      "preview": "packs/@comp-markdown/chord-sheet/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.2.0",
         "0.1.1",
         "0.1.0"
@@ -476,8 +483,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/columns/0.3.0/preview.png",
+      "preview": "packs/@comp-markdown/columns/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.3.0",
         "0.2.0",
         "0.1.0"
@@ -505,8 +513,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/data-table/0.2.0/preview.png",
+      "preview": "packs/@comp-markdown/data-table/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.2.0",
         "0.1.0"
       ],
@@ -535,8 +544,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/embed-bluesky/0.1.0/preview.png",
+      "preview": "packs/@comp-markdown/embed-bluesky/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.1.0"
       ],
       "downloads": {
@@ -565,8 +575,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/embed-codepen/0.1.0/preview.png",
+      "preview": "packs/@comp-markdown/embed-codepen/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.1.0"
       ],
       "downloads": {
@@ -595,8 +606,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/embed-file/0.1.0/preview.png",
+      "preview": "packs/@comp-markdown/embed-file/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.1.0"
       ],
       "downloads": {
@@ -625,8 +637,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/embed-instagram/0.1.0/preview.png",
+      "preview": "packs/@comp-markdown/embed-instagram/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.1.0"
       ],
       "downloads": {
@@ -654,8 +667,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/embed-mastodon/0.1.0/preview.png",
+      "preview": "packs/@comp-markdown/embed-mastodon/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.1.0"
       ],
       "downloads": {
@@ -683,8 +697,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/embed-page/0.1.0/preview.png",
+      "preview": "packs/@comp-markdown/embed-page/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.1.0"
       ],
       "downloads": {
@@ -715,8 +730,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/embed-pdf/0.1.0/preview.png",
+      "preview": "packs/@comp-markdown/embed-pdf/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.1.0"
       ],
       "downloads": {
@@ -746,8 +762,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/embed-soundcloud/0.1.0/preview.png",
+      "preview": "packs/@comp-markdown/embed-soundcloud/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.1.0"
       ],
       "downloads": {
@@ -778,8 +795,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/embed-spotify/0.1.0/preview.png",
+      "preview": "packs/@comp-markdown/embed-spotify/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.1.0"
       ],
       "downloads": {
@@ -807,8 +825,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/embed-vimeo/0.1.0/preview.png",
+      "preview": "packs/@comp-markdown/embed-vimeo/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.1.0"
       ],
       "downloads": {
@@ -836,8 +855,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/embed-x/0.1.0/preview.png",
+      "preview": "packs/@comp-markdown/embed-x/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.1.0"
       ],
       "downloads": {
@@ -864,8 +884,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/embed-youtube/0.1.0/preview.png",
+      "preview": "packs/@comp-markdown/embed-youtube/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.1.0"
       ]
     },
@@ -886,8 +907,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/figure/0.4.0/preview.png",
+      "preview": "packs/@comp-markdown/figure/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.4.0",
         "0.3.0",
         "0.2.0",
@@ -910,8 +932,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/gallery/0.4.0/preview.png",
+      "preview": "packs/@comp-markdown/gallery/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.4.0",
         "0.3.0",
         "0.2.0"
@@ -935,8 +958,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/graphviz/0.1.0/preview.png",
+      "preview": "packs/@comp-markdown/graphviz/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.1.0"
       ]
     },
@@ -980,8 +1004,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/guitar-tab/0.3.0/preview.png",
+      "preview": "packs/@comp-markdown/guitar-tab/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.3.0",
         "0.1.1"
       ]
@@ -1007,8 +1032,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/jq/0.1.1/preview.png",
+      "preview": "packs/@comp-markdown/jq/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.1.1",
         "0.1.0"
       ]
@@ -1030,8 +1056,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/link-card/0.3.0/preview.png",
+      "preview": "packs/@comp-markdown/link-card/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.3.0",
         "0.2.0",
         "0.1.0"
@@ -1060,8 +1087,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/mermaid/0.4.1/preview.png",
+      "preview": "packs/@comp-markdown/mermaid/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.4.1",
         "0.4.0",
         "0.3.0",
@@ -1095,8 +1123,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/music-abc/0.2.0/preview.png",
+      "preview": "packs/@comp-markdown/music-abc/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.2.0",
         "0.1.1",
         "0.1.0"
@@ -1161,8 +1190,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/qr-code/0.2.0/preview.png",
+      "preview": "packs/@comp-markdown/qr-code/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.2.0",
         "0.1.0"
       ]
@@ -1184,8 +1214,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/rating/0.3.0/preview.png",
+      "preview": "packs/@comp-markdown/rating/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.3.0",
         "0.2.0",
         "0.1.0"
@@ -1208,8 +1239,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/sticky-note/0.4.0/preview.png",
+      "preview": "packs/@comp-markdown/sticky-note/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.4.0",
         "0.3.0",
         "0.2.0"
@@ -1227,7 +1259,7 @@
         {
           "name": "timeline",
           "summary": "Dates and what happened, along a line: a harbour's history in a post, a project's milestones, a trip day by",
-          "preview": "packs/@comp-markdown/timeline/0.3.1/previews/timeline.png",
+          "preview": "packs/@comp-markdown/timeline/1.0.0/previews/timeline.png",
           "parts": [
             "event"
           ],
@@ -1241,8 +1273,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/timeline/0.3.1/preview.png",
+      "preview": "packs/@comp-markdown/timeline/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.3.1",
         "0.3.0",
         "0.2.0",
@@ -1266,8 +1299,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/weather/0.1.0/preview.png",
+      "preview": "packs/@comp-markdown/weather/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.1.0"
       ]
     },
@@ -1293,8 +1327,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/wireframe/0.4.1/preview.png",
+      "preview": "packs/@comp-markdown/wireframe/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.4.1",
         "0.4.0",
         "0.3.0",
@@ -1320,8 +1355,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/word-cloud/0.1.0/preview.png",
+      "preview": "packs/@comp-markdown/word-cloud/1.0.0/preview.png",
       "versions": [
+        "1.0.0",
         "0.1.0"
       ]
     }
