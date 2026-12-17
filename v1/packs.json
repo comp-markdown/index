@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "generated": "2026-12-17T16:30:17.452Z",
-  "downloadsCounted": "2026-12-17T16:30:17.452Z",
+  "generated": "2026-12-17T21:11:01.312Z",
+  "downloadsCounted": "2026-12-17T21:11:01.312Z",
   "packs": [
     {
       "name": "@compmd/basics",
@@ -888,11 +888,7 @@
       "versions": [
         "1.0.0",
         "0.1.0"
-      ],
-      "downloads": {
-        "week": 702,
-        "month": 702
-      }
+      ]
     },
     {
       "name": "@comp-markdown/figure",
@@ -918,11 +914,7 @@
         "0.3.0",
         "0.2.0",
         "0.1.0"
-      ],
-      "downloads": {
-        "week": 292,
-        "month": 1483
-      }
+      ]
     },
     {
       "name": "@comp-markdown/gallery",
