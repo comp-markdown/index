@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "generated": "2026-12-16T21:41:57.828Z",
-  "downloadsCounted": "2026-12-16T21:41:57.828Z",
+  "generated": "2026-12-17T02:20:34.629Z",
+  "downloadsCounted": "2026-12-17T02:20:34.629Z",
   "packs": [
     {
       "name": "@compmd/basics",
@@ -888,7 +888,11 @@
       "versions": [
         "1.0.0",
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 673,
+        "month": 673
+      }
     },
     {
       "name": "@comp-markdown/figure",
