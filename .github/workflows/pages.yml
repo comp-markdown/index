@@ -19,6 +19,11 @@ on:
       - package-lock.json
       - .github/workflows/pages.yml
   workflow_dispatch:
+    inputs:
+      rebuild:
+        description: "Entries to write again, which an older builder got wrong: <name>@<version>, apart by spaces"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -48,11 +53,14 @@ jobs:
             git worktree add --orphan -b published published
           fi
       - name: The pages, then the builder
-        # bash's own, with pipefail: a builder that stops fails the run, whatever `tee` says.
+        # bash's own, with pipefail: a builder that stops fails the run, whatever `tee` says. The input reaches the
+        # builder as one argument, from the environment, never as part of the script; the builder checks each name.
         shell: bash
+        env:
+          REBUILD: ${{ inputs.rebuild }}
         run: |
           cp -R site/. published/
-          node builder/main.ts published/v1 | tee -a "$GITHUB_STEP_SUMMARY"
+          node builder/main.ts published/v1 --rebuild "$REBUILD" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Keep what it published
         run: |
           cd published

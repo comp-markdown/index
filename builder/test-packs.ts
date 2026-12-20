@@ -117,9 +117,13 @@ export const plain: ServedVersion = {
   },
 };
 
+/** A file that isn't UTF-8, so the pack's files have it as bytes, as they have a PDF. */
+export const OLD_SKETCH = Uint8Array.from([0xff, 0xfe, 0x00, 0x01]);
+
 /**
  * A pack of a built module's `sketch`, whose `src` is a writable file param (spec §7.3), with a demo whose example
- * draws `files/plan.sketch`, a file of the pack the host reads, not the processor.
+ * draws `files/plan.sketch` and `files/old.sketch`, files of the pack the host reads, not the processor; the second
+ * one's bytes aren't text.
  */
 export const sketch: ServedVersion = {
   files: {
@@ -160,10 +164,13 @@ export const sketch: ServedVersion = {
       "---",
       "",
       ":: sketch[A plan] {src=./files/plan.sketch}",
+      "",
+      ":: sketch[Last year's plan] {src=./files/old.sketch}",
       "````",
       "",
     ].join("\n"),
     "files/plan.sketch": '{"lines":[]}\n',
+    "files/old.sketch": OLD_SKETCH,
   },
 };
 

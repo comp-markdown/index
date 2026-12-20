@@ -58,10 +58,11 @@ const json = (value: unknown): string => `${JSON.stringify(value, null, 2)}\n`;
 
 /**
  * Builds the index under `root` (`site/v1`) from `listing` and the registry `source` names: writes an entry for each
- * listed pack's version that has none, marks withdrawn what left the listing or the registry, and writes `packs.json`
- * and `names.json` again. Runs no pack code.
+ * listed pack's version that has none, and again for each of `rebuild` (`name@version`) not deprecated, an entry an
+ * older builder got wrong; marks withdrawn what left the listing or the registry, and writes `packs.json` and
+ * `names.json` again. Runs no pack code. A version it can't build again keeps its entry.
  */
-export async function buildIndex(root: string, listing: Listing, source: Source): Promise<Report> {
+export async function buildIndex(root: string, listing: Listing, source: Source, rebuild: ReadonlySet<string> = new Set()): Promise<Report> {
   const report: Report = { built: [], failed: [], notes: [], withdrawn: [], uncounted: [] };
   const entries = readEntries(root);
   const withdraw = (entry: Entry, reason: string) => {
@@ -93,7 +94,7 @@ export async function buildIndex(root: string, listing: Listing, source: Source)
       const existing = entries.get(id);
       if (existing) {
         if (published.deprecated !== undefined) withdraw(existing, `deprecated: ${published.deprecated}`);
-        continue;
+        if (!rebuild.has(id) || published.deprecated !== undefined) continue;
       }
       if (published.deprecated !== undefined) continue;
       try {

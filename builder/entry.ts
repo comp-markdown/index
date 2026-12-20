@@ -190,10 +190,10 @@ function fileParamPaths(expanded: readonly ExpandedNode[], documentPath: string)
 /**
  * The files of the pack the document `request` names reads besides itself: the documents it imports, its data, the
  * files its file params name, and those its examples read, each example read as a document in its place. Only files
- * in the pack.
+ * in the pack: its text files, `request.files`, and `binary`, its others (a PDF a file param names).
  */
-export function demoReads(request: Request): string[] {
-  const inPackFiles = new Set(Object.keys(request.files ?? {}));
+export function demoReads(request: Request, binary: readonly string[] = []): string[] {
+  const inPackFiles = new Set([...Object.keys(request.files ?? {}), ...binary]);
   const readsOf = (text: string): string[] => {
     const document = { ...request, files: { ...request.files, [request.path]: text } };
     const documents = componentsOf(document).groups.flatMap(({ file }) => (file !== undefined ? [file] : []));
@@ -242,8 +242,8 @@ export function makeEntry(name: string, published: PublishedVersion, checked: Ch
   if (demoPath !== undefined && text[demoPath] === undefined) notes.push(`its demo, ${demoPath}, isn't a text file of the pack: left out`);
   else if (demoPath !== undefined) {
     const demoRequest: Request = { path: demoPath, files: text, packs: packs as Record<string, PackRelease[]>, now };
-    demo = { path: demoPath, files: [demoPath, ...demoReads(demoRequest)] };
-    for (const path of demo.files) files[path] = text[path] ?? "";
+    demo = { path: demoPath, files: [demoPath, ...demoReads(demoRequest, Object.keys(binary))] };
+    for (const path of demo.files) files[path] = text[path] ?? binary[path] ?? "";
     demoFailures = failures(process({ ...demoRequest, mode: "strict" }).diagnostics);
   }
   /** `path` as a picture the entry keeps, its file added to `files`; or `undefined`, with a note, when it breaks the rules. */

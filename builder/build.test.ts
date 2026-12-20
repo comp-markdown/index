@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
@@ -8,7 +8,7 @@ import { buildIndex, reportText } from "./build.ts";
 import type { Source } from "./checked-files.ts";
 import type { Entry } from "./entry.ts";
 import type { Listing } from "./listing.ts";
-import { badge, NOW, plain, PNG, sketch, unprocessable } from "./test-packs.ts";
+import { badge, NOW, OLD_SKETCH, plain, PNG, sketch, unprocessable } from "./test-packs.ts";
 import { testRegistry, type TestRegistry } from "./test-registry.ts";
 
 initSync({ module: readFileSync(new URL(import.meta.resolve("@compmd/processor/compmd_wasm_bg.wasm"))) });
@@ -94,12 +94,13 @@ describe("buildIndex", () => {
     assert.deepEqual(readJson(root, "names.json"), { format: 1, names: { badge: ["@kit/badge"], dial: ["@kit/plain"], plain: ["@kit/plain"] } });
   });
 
-  it("gives a demo the file its example's file param names, which the host reads and the processor doesn't", async () => {
+  it("gives a demo the files its example's file params name, which the host reads and the processor doesn't, text or not", async () => {
     const root = freshRoot();
     const report = await buildIndex(root, { packs: [{ name: "@kit/sketch" }], withdrawn: [] }, source);
     assert.deepEqual(report.built, ["@kit/sketch@1.0.0"]);
-    assert.deepEqual(readJson<Entry>(root, "packs/@kit/sketch/1.0.0.json").demo, { path: "demo.comp.md", files: ["demo.comp.md", "files/plan.sketch"] });
+    assert.deepEqual(readJson<Entry>(root, "packs/@kit/sketch/1.0.0.json").demo, { path: "demo.comp.md", files: ["demo.comp.md", "files/plan.sketch", "files/old.sketch"] });
     assert.equal(readFileSync(join(root, "packs/@kit/sketch/1.0.0/files/plan.sketch"), "utf8"), '{"lines":[]}\n');
+    assert.deepEqual([...readFileSync(join(root, "packs/@kit/sketch/1.0.0/files/old.sketch"))], [...OLD_SKETCH]);
   });
 
   it("builds no entry for a version that fails a check or doesn't process, and says why; nor for a deprecated one", async () => {
@@ -123,6 +124,19 @@ describe("buildIndex", () => {
     const again = await buildIndex(root, LISTED, source);
     assert.deepEqual(again.built, []);
     assert.equal(readFileSync(join(root, "packs/@kit/badge/1.0.0.json"), "utf8"), first);
+  });
+
+  it("writes an entry again when asked to, as an older builder's that got it wrong", async () => {
+    const root = freshRoot();
+    await buildIndex(root, LISTED, source);
+    const path = join(root, "packs/@kit/badge/1.0.0.json");
+    const right = readFileSync(path, "utf8");
+    const wrong = { ...(JSON.parse(right) as Entry), demo: { path: "demo.comp.md", files: ["demo.comp.md"] } };
+    writeFileSync(path, JSON.stringify(wrong));
+
+    const again = await buildIndex(root, LISTED, source, new Set(["@kit/badge@1.0.0"]));
+    assert.deepEqual(again.built, ["@kit/badge@1.0.0"]);
+    assert.equal(readFileSync(path, "utf8"), right);
   });
 
   it("marks a withdrawn pack's entries, keeps them, and leaves it out of the lists, which stay, empty", async () => {
