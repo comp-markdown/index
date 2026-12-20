@@ -22,6 +22,7 @@
     { "name": "@comp-markdown/embed-vimeo", "listed": "2026-12-11", "by": "comp-markdown" },
     { "name": "@comp-markdown/embed-x", "listed": "2026-12-11", "by": "comp-markdown" },
     { "name": "@comp-markdown/embed-youtube", "listed": "2026-12-11", "by": "comp-markdown" },
+    { "name": "@comp-markdown/excalidraw", "listed": "2026-12-20", "by": "comp-markdown" },
     { "name": "@comp-markdown/figure", "listed": "2026-12-01", "by": "the first listing" },
     { "name": "@comp-markdown/gallery", "listed": "2026-12-01", "by": "the first listing" },
     { "name": "@comp-markdown/graphviz", "listed": "2026-12-07", "by": "comp-markdown" },
