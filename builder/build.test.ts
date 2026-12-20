@@ -8,7 +8,7 @@ import { buildIndex, reportText } from "./build.ts";
 import type { Source } from "./checked-files.ts";
 import type { Entry } from "./entry.ts";
 import type { Listing } from "./listing.ts";
-import { badge, NOW, plain, PNG, unprocessable } from "./test-packs.ts";
+import { badge, NOW, plain, PNG, sketch, unprocessable } from "./test-packs.ts";
 import { testRegistry, type TestRegistry } from "./test-registry.ts";
 
 initSync({ module: readFileSync(new URL(import.meta.resolve("@compmd/processor/compmd_wasm_bg.wasm"))) });
@@ -19,6 +19,7 @@ const CATALOG = {
   "@kit/bad": { "1.0.0": unprocessable },
   "@kit/plain": { "1.0.0": plain },
   "@kit/old": { "1.0.0": { ...badge("1.0.0"), deprecated: "Use @kit/badge." } },
+  "@kit/sketch": { "1.0.0": sketch },
 };
 
 const LISTED: Listing = { packs: ["@kit/badge", "@kit/broken", "@kit/bad", "@kit/old", "@kit/plain"].map((name) => ({ name })), withdrawn: [] };
@@ -91,6 +92,14 @@ describe("buildIndex", () => {
       ],
     });
     assert.deepEqual(readJson(root, "names.json"), { format: 1, names: { badge: ["@kit/badge"], dial: ["@kit/plain"], plain: ["@kit/plain"] } });
+  });
+
+  it("gives a demo the file its example's file param names, which the host reads and the processor doesn't", async () => {
+    const root = freshRoot();
+    const report = await buildIndex(root, { packs: [{ name: "@kit/sketch" }], withdrawn: [] }, source);
+    assert.deepEqual(report.built, ["@kit/sketch@1.0.0"]);
+    assert.deepEqual(readJson<Entry>(root, "packs/@kit/sketch/1.0.0.json").demo, { path: "demo.comp.md", files: ["demo.comp.md", "files/plan.sketch"] });
+    assert.equal(readFileSync(join(root, "packs/@kit/sketch/1.0.0/files/plan.sketch"), "utf8"), '{"lines":[]}\n');
   });
 
   it("builds no entry for a version that fails a check or doesn't process, and says why; nor for a deprecated one", async () => {

@@ -117,6 +117,56 @@ export const plain: ServedVersion = {
   },
 };
 
+/**
+ * A pack of a built module's `sketch`, whose `src` is a writable file param (spec §7.3), with a demo whose example
+ * draws `files/plan.sketch`, a file of the pack the host reads, not the processor.
+ */
+export const sketch: ServedVersion = {
+  files: {
+    "package.json": JSON.stringify({ name: "@kit/sketch", version: "1.0.0", compmd: { document: "./index.comp.md", demo: "./demo.comp.md", preview: "./preview.png", spec: "1.2" } }),
+    "preview.png": PNG,
+    "index.comp.md": [
+      "---",
+      "md:",
+      "  import:",
+      "    - from: ./dist/sketch.js",
+      "      names: [sketch]",
+      "  export:",
+      '    pack: "@kit/sketch"',
+      '    version: "1.0.0"',
+      "    names: [sketch]",
+      "---",
+      "",
+      "```compmd component=sketch signature",
+      "doc: A drawing the reader draws.",
+      "params:",
+      "  src:",
+      "    type: file",
+      "    write: true",
+      "    accept: [.sketch]",
+      "```",
+      "",
+    ].join("\n"),
+    "dist/sketch.js": "export default function sketch() {}\n",
+    "demo.comp.md": [
+      "A drawing:",
+      "",
+      "````compmd {render=both}",
+      "---",
+      "md:",
+      "  import:",
+      '    - from: "@kit/sketch@1"',
+      "      names: [sketch]",
+      "---",
+      "",
+      ":: sketch[A plan] {src=./files/plan.sketch}",
+      "````",
+      "",
+    ].join("\n"),
+    "files/plan.sketch": '{"lines":[]}\n',
+  },
+};
+
 /** A pack whose document uses a component nothing gives: F002. */
 export const unprocessable: ServedVersion = {
   files: {

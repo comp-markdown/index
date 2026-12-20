@@ -3,6 +3,7 @@
 // component (decision 5).
 
 import { componentsOf, process, type FunctionDefinition, type FunctionHeader, type ListedComponent, type PackRelease, type ParseRoot, type Request, type Signature } from "@compmd/processor";
+import { fileSources, type ExpandedNode } from "@compmd/render";
 import type { CheckedFiles } from "./checked-files.ts";
 import type { PublishedVersion } from "./npm-versions.ts";
 import { pictureProblem } from "./picture.ts";
@@ -177,8 +178,19 @@ function examplesIn(nodes: readonly unknown[]): string[] {
 }
 
 /**
- * The files of the pack the document `request` names reads besides itself: the documents it imports and its data, and
- * those its examples read, each example read as a document in its place. Only files in the pack.
+ * The document's own files its uses' file params name, each as a path from the pack's root: those the host reads when
+ * it renders (a code component's drawing), which processing doesn't load. A pack's own file comes with the pack.
+ */
+function fileParamPaths(expanded: readonly ExpandedNode[], documentPath: string): string[] {
+  return fileSources(expanded)
+    .filter(({ destination, pack }) => destination === "file" && !pack)
+    .map(({ url }) => decodeURIComponent(new URL(url, `file:///${documentPath}`).pathname.slice(1)));
+}
+
+/**
+ * The files of the pack the document `request` names reads besides itself: the documents it imports, its data, the
+ * files its file params name, and those its examples read, each example read as a document in its place. Only files
+ * in the pack.
  */
 export function demoReads(request: Request): string[] {
   const inPackFiles = new Set(Object.keys(request.files ?? {}));
@@ -187,8 +199,9 @@ export function demoReads(request: Request): string[] {
     const documents = componentsOf(document).groups.flatMap(({ file }) => (file !== undefined ? [file] : []));
     const processed = process(document);
     const data = processed.cacheKeys.map(({ key }) => key);
+    const files = fileParamPaths(processed.expanded.children as ExpandedNode[], request.path);
     const nested = examplesIn(processed.parse.children).flatMap(readsOf);
-    return [...documents, ...data, ...nested];
+    return [...documents, ...data, ...files, ...nested];
   };
   return [...new Set(readsOf(request.files?.[request.path] ?? ""))].filter((path) => path !== request.path && inPackFiles.has(path));
 }
