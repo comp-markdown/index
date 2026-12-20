@@ -20,6 +20,7 @@
     "alphatex"
   ],
   "category": "music",
+  "spec": "1.0",
   "components": [
     {
       "name": "alphatex",
@@ -105,7 +106,9 @@
   "demo": {
     "path": "demo.comp.md",
     "files": [
-      "demo.comp.md"
+      "demo.comp.md",
+      "songs/greensleeves.gp",
+      "songs/pentatonic.musicxml"
     ]
   },
   "preview": "preview.png"

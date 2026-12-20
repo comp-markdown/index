@@ -55,7 +55,9 @@
   "demo": {
     "path": "demo.comp.md",
     "files": [
-      "demo.comp.md"
+      "demo.comp.md",
+      "files/budget.csv",
+      "files/minutes.txt"
     ]
   },
   "preview": "preview.png"

@@ -20,6 +20,7 @@
     "alphatex"
   ],
   "category": "music",
+  "spec": "1.0",
   "peerDependencies": {
     "@comp-markdown/guitar-player": "^1.9.0"
   },
@@ -180,7 +181,9 @@
   "demo": {
     "path": "demo.comp.md",
     "files": [
-      "demo.comp.md"
+      "demo.comp.md",
+      "songs/greensleeves.gp",
+      "songs/pentatonic.musicxml"
     ]
   },
   "preview": "preview.png"

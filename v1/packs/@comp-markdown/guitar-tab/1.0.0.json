@@ -181,7 +181,9 @@
   "demo": {
     "path": "demo.comp.md",
     "files": [
-      "demo.comp.md"
+      "demo.comp.md",
+      "songs/greensleeves.gp",
+      "songs/pentatonic.musicxml"
     ]
   },
   "preview": "preview.png"

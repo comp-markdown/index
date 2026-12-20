@@ -18,6 +18,7 @@
     "document"
   ],
   "category": "media",
+  "spec": "1.0",
   "components": [
     {
       "name": "embed-pdf",
@@ -59,7 +60,8 @@
   "demo": {
     "path": "demo.comp.md",
     "files": [
-      "demo.comp.md"
+      "demo.comp.md",
+      "files/programme.pdf"
     ]
   },
   "preview": "preview.png"

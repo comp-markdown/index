@@ -39,7 +39,8 @@
             "accept": [
               ".excalidraw",
               "application/vnd.excalidraw+json"
-            ]
+            ],
+            "write": true
           },
           {
             "name": "read-only",
@@ -73,7 +74,8 @@
   "demo": {
     "path": "demo.comp.md",
     "files": [
-      "demo.comp.md"
+      "demo.comp.md",
+      "files/garden-plan.excalidraw"
     ]
   },
   "preview": "preview.png"
