@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "generated": "2026-12-20T06:14:20.456Z",
-  "downloadsCounted": "2026-12-20T06:14:20.456Z",
+  "generated": "2026-12-20T06:37:01.382Z",
+  "downloadsCounted": "2026-12-20T06:37:01.382Z",
   "packs": [
     {
       "name": "@compmd/basics",
@@ -17,7 +17,7 @@
         {
           "name": "foldable",
           "summary": "A section the reader folds and unfolds, its content under its summary.",
-          "preview": "packs/@compmd/basics/0.18.0/previews/foldable.png",
+          "preview": "packs/@compmd/basics/1.3.0/previews/foldable.png",
           "category": "layout",
           "keywords": [
             "collapse",
@@ -31,7 +31,7 @@
         {
           "name": "steps",
           "summary": "Numbered steps, for a how-to. An ordered list in it is drawn as steps, each item a number on the line that joins them; its fallback is the list itself.",
-          "preview": "packs/@compmd/basics/0.18.0/previews/steps.png",
+          "preview": "packs/@compmd/basics/1.3.0/previews/steps.png",
           "category": "layout",
           "keywords": [
             "numbered",
@@ -45,7 +45,7 @@
         {
           "name": "tabs",
           "summary": "Tabs, one shown at a time, the reader choosing which by its label. Each `tab` in it is one; a code group is tabs that each hold a code block.",
-          "preview": "packs/@compmd/basics/0.18.0/previews/tabs.png",
+          "preview": "packs/@compmd/basics/1.3.0/previews/tabs.png",
           "category": "layout",
           "parts": [
             "tab"
@@ -60,8 +60,9 @@
           ]
         }
       ],
-      "preview": "packs/@compmd/basics/0.18.0/preview.png",
+      "preview": "packs/@compmd/basics/1.3.0/preview.png",
       "versions": [
+        "1.3.0",
         "0.18.0",
         "0.17.0",
         "0.15.0"
@@ -89,7 +90,7 @@
         {
           "name": "box",
           "summary": "A box around blocks, laid out by `display`: one after another (`block`), in a row or a column (`flex`), or on a",
-          "preview": "packs/@compmd/core/0.18.0/previews/box.png",
+          "preview": "packs/@compmd/core/1.3.0/previews/box.png",
           "category": "layout",
           "keywords": [
             "border",
@@ -103,7 +104,7 @@
         {
           "name": "date-input",
           "summary": "A date the reader picks, for the input it is bound to: a field on an interactive page, the value as text",
-          "preview": "packs/@compmd/core/0.18.0/previews/date-input.png",
+          "preview": "packs/@compmd/core/1.3.0/previews/date-input.png",
           "category": "logic",
           "keywords": [
             "input",
@@ -116,7 +117,7 @@
         {
           "name": "each",
           "summary": "Repeats its blocks once for each item of `in`, which they read by its `as` name, with `md.loop` (`index`,",
-          "preview": "packs/@compmd/core/0.18.0/previews/each.png",
+          "preview": "packs/@compmd/core/1.3.0/previews/each.png",
           "category": "logic",
           "keywords": [
             "loop",
@@ -129,7 +130,7 @@
         {
           "name": "grid",
           "summary": "Blocks on a grid: as many to a row as fit, each column at least `min` wide, or on the columns and areas you give.",
-          "preview": "packs/@compmd/core/0.18.0/previews/grid.png",
+          "preview": "packs/@compmd/core/1.3.0/previews/grid.png",
           "category": "layout",
           "keywords": [
             "columns",
@@ -142,7 +143,7 @@
         {
           "name": "if",
           "summary": "Shows its blocks when `when` is true, and its `else` slot when it is false. When only a value differs, an",
-          "preview": "packs/@compmd/core/0.18.0/previews/if.png",
+          "preview": "packs/@compmd/core/1.3.0/previews/if.png",
           "category": "logic",
           "keywords": [
             "condition",
@@ -154,7 +155,7 @@
         {
           "name": "number-input",
           "summary": "A number the reader sets, for the input it is bound to: a field on an interactive page, the value as text",
-          "preview": "packs/@compmd/core/0.18.0/previews/number-input.png",
+          "preview": "packs/@compmd/core/1.3.0/previews/number-input.png",
           "category": "logic",
           "keywords": [
             "input",
@@ -167,7 +168,7 @@
         {
           "name": "row",
           "summary": "Blocks side by side, wrapping onto a new line when there isn't room.",
-          "preview": "packs/@compmd/core/0.18.0/previews/row.png",
+          "preview": "packs/@compmd/core/1.3.0/previews/row.png",
           "category": "layout",
           "keywords": [
             "columns",
@@ -180,7 +181,7 @@
         {
           "name": "select-input",
           "summary": "One of an enum's members, which the reader picks, for the input it is bound to: a list of choices on an",
-          "preview": "packs/@compmd/core/0.18.0/previews/select-input.png",
+          "preview": "packs/@compmd/core/1.3.0/previews/select-input.png",
           "category": "logic",
           "keywords": [
             "input",
@@ -193,7 +194,7 @@
         {
           "name": "stack",
           "summary": "Blocks top to bottom, with a space between them.",
-          "preview": "packs/@compmd/core/0.18.0/previews/stack.png",
+          "preview": "packs/@compmd/core/1.3.0/previews/stack.png",
           "category": "layout",
           "keywords": [
             "vertical",
@@ -206,7 +207,7 @@
         {
           "name": "text-input",
           "summary": "Text the reader writes, for the input it is bound to: a field on an interactive page, the value as text",
-          "preview": "packs/@compmd/core/0.18.0/previews/text-input.png",
+          "preview": "packs/@compmd/core/1.3.0/previews/text-input.png",
           "category": "logic",
           "keywords": [
             "input",
@@ -219,7 +220,7 @@
         {
           "name": "toggle-input",
           "summary": "Yes or no, which the reader switches, for the input it is bound to: a switch on an interactive page, the value",
-          "preview": "packs/@compmd/core/0.18.0/previews/toggle-input.png",
+          "preview": "packs/@compmd/core/1.3.0/previews/toggle-input.png",
           "category": "logic",
           "keywords": [
             "input",
@@ -232,7 +233,7 @@
         {
           "name": "value",
           "summary": "Computed text in prose: what an expression gives, where `{{…}}` takes only paths. The text in `[…]` is what a",
-          "preview": "packs/@compmd/core/0.18.0/previews/value.png",
+          "preview": "packs/@compmd/core/1.3.0/previews/value.png",
           "category": "data",
           "keywords": [
             "computed",
@@ -243,8 +244,9 @@
           ]
         }
       ],
-      "preview": "packs/@compmd/core/0.18.0/preview.png",
+      "preview": "packs/@compmd/core/1.3.0/preview.png",
       "versions": [
+        "1.3.0",
         "0.18.0",
         "0.17.0",
         "0.15.0"

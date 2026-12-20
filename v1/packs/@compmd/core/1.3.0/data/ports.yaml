@@ -1,0 +1,6 @@
+- name: Lisbon
+  tide: "06:12"
+- name: Porto
+  tide: "06:40"
+- name: Faro
+  tide: "05:58"
