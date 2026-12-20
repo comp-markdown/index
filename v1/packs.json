@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "generated": "2026-12-20T00:54:00.703Z",
-  "downloadsCounted": "2026-12-20T00:54:00.703Z",
+  "generated": "2026-12-20T04:30:12.396Z",
+  "downloadsCounted": "2026-12-20T04:30:12.396Z",
   "packs": [
     {
       "name": "@compmd/basics",
@@ -891,6 +891,32 @@
       ]
     },
     {
+      "name": "@comp-markdown/excalidraw",
+      "category": "diagrams",
+      "summary": "A CompMD pack: excalidraw, a drawing the reader draws in the document, kept in a .excalidraw file beside it, with Excalidraw 0.18.1 bundled in, in the host's strict sandbox; its fallback is a line of text.",
+      "components": [
+        "excalidraw"
+      ],
+      "componentSummaries": [
+        {
+          "name": "excalidraw",
+          "summary": "A drawing the reader draws in place, kept in the `.excalidraw` file `src` names, which the first stroke creates.",
+          "keywords": [
+            "drawing",
+            "whiteboard",
+            "sketch",
+            "diagram",
+            "excalidraw",
+            "plan"
+          ]
+        }
+      ],
+      "preview": "packs/@comp-markdown/excalidraw/1.0.0/preview.png",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    {
       "name": "@comp-markdown/figure",
       "category": "media",
       "summary": "A CompMD pack: figure, an image with its caption under it, the caption its text alternative too. A compmd definition, with no code.",
@@ -1067,7 +1093,7 @@
     {
       "name": "@comp-markdown/mermaid",
       "category": "diagrams",
-      "summary": "A CompMD pack that draws Mermaid diagrams, ```mermaid blocks and diagrams computed from data, with Mermaid 12.2.0 bundled in, in the host's strict sandbox.",
+      "summary": "A CompMD pack that draws Mermaid diagrams, ```mermaid blocks and diagrams computed from data, with Mermaid 13.0.0 and its first-party plugins bundled in, in the host's strict sandbox.",
       "components": [
         "mermaid"
       ],
@@ -1087,8 +1113,9 @@
           ]
         }
       ],
-      "preview": "packs/@comp-markdown/mermaid/1.0.0/preview.png",
+      "preview": "packs/@comp-markdown/mermaid/2.0.0/preview.png",
       "versions": [
+        "2.0.0",
         "1.0.0",
         "0.4.1",
         "0.4.0",

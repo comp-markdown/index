@@ -79,6 +79,9 @@
     "event": [
       "@comp-markdown/timeline"
     ],
+    "excalidraw": [
+      "@comp-markdown/excalidraw"
+    ],
     "figure": [
       "@comp-markdown/figure"
     ],
