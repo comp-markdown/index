@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "generated": "2026-12-23T01:20:16.276Z",
-  "downloadsCounted": "2026-12-23T01:20:16.276Z",
+  "generated": "2026-12-23T08:43:21.799Z",
+  "downloadsCounted": "2026-12-23T08:43:21.799Z",
   "packs": [
     {
       "name": "@compmd/basics",
@@ -890,7 +890,11 @@
       "versions": [
         "1.0.0",
         "0.1.0"
-      ]
+      ],
+      "downloads": {
+        "week": 177,
+        "month": 813
+      }
     },
     {
       "name": "@comp-markdown/excalidraw",
