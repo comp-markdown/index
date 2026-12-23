@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "generated": "2026-12-23T08:43:21.799Z",
-  "downloadsCounted": "2026-12-23T08:43:21.799Z",
+  "generated": "2026-12-23T16:33:52.810Z",
+  "downloadsCounted": "2026-12-23T16:33:52.810Z",
   "packs": [
     {
       "name": "@compmd/basics",
@@ -276,8 +276,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 96,
-        "month": 1341
+        "week": 60,
+        "month": 1343
       }
     },
     {
@@ -308,8 +308,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 152,
-        "month": 804
+        "week": 117,
+        "month": 812
       }
     },
     {
@@ -335,8 +335,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 93,
-        "month": 936
+        "week": 67,
+        "month": 940
       }
     },
     {
@@ -363,8 +363,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 3214,
-        "month": 5611
+        "week": 3116,
+        "month": 5873
       }
     },
     {
@@ -393,8 +393,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 137,
-        "month": 1665
+        "week": 95,
+        "month": 1670
       }
     },
     {
@@ -426,8 +426,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 144,
-        "month": 1220
+        "week": 95,
+        "month": 1224
       }
     },
     {
@@ -464,8 +464,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 157,
-        "month": 1230
+        "week": 111,
+        "month": 1234
       }
     },
     {
@@ -493,8 +493,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 3275,
-        "month": 5587
+        "week": 3176,
+        "month": 5852
       }
     },
     {
@@ -522,8 +522,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 151,
-        "month": 1230
+        "week": 135,
+        "month": 1237
       }
     },
     {
@@ -552,8 +552,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 155,
-        "month": 809
+        "week": 123,
+        "month": 818
       }
     },
     {
@@ -583,8 +583,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 145,
-        "month": 785
+        "week": 124,
+        "month": 794
       }
     },
     {
@@ -614,8 +614,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 155,
-        "month": 792
+        "week": 122,
+        "month": 801
       }
     },
     {
@@ -645,8 +645,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 140,
-        "month": 779
+        "week": 123,
+        "month": 788
       }
     },
     {
@@ -675,8 +675,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 140,
-        "month": 785
+        "week": 121,
+        "month": 794
       }
     },
     {
@@ -705,8 +705,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 136,
-        "month": 846
+        "week": 119,
+        "month": 856
       }
     },
     {
@@ -738,8 +738,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 143,
-        "month": 785
+        "week": 122,
+        "month": 794
       }
     },
     {
@@ -770,8 +770,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 144,
-        "month": 760
+        "week": 125,
+        "month": 769
       }
     },
     {
@@ -803,8 +803,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 167,
-        "month": 794
+        "week": 144,
+        "month": 804
       }
     },
     {
@@ -833,8 +833,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 154,
-        "month": 764
+        "week": 129,
+        "month": 773
       }
     },
     {
@@ -863,8 +863,8 @@
         "0.1.0"
       ],
       "downloads": {
-        "week": 135,
-        "month": 767
+        "week": 120,
+        "month": 777
       }
     },
     {
@@ -890,11 +890,7 @@
       "versions": [
         "1.0.0",
         "0.1.0"
-      ],
-      "downloads": {
-        "week": 177,
-        "month": 813
-      }
+      ]
     },
     {
       "name": "@comp-markdown/excalidraw",
